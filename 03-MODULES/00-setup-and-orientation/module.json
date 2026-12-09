@@ -6,7 +6,7 @@
   "phase": 0,
   "level": "beginner",
   "estimatedHours": 6,
-  "contentStatus": "planned",
+  "contentStatus": "complete",
   "summary": "Set up a reproducible, secure development environment for the whole course: uv-managed Python, VS Code, git/GitHub, OpenAI and Gemini API access with billing limits, secrets handling, optional Ollama and Docker. Make your first API calls to both providers and learn how the course repo, dashboard and checkpoint workflow fit together.",
   "whyItMatters": "Most early failures in AI engineering are environment, credential and cost problems, not model problems. A clean, repeatable setup with safe secret handling saves hours and prevents leaked keys or surprise bills.",
   "prerequisites": [],
@@ -43,7 +43,7 @@
       ],
       "whenToUse": "At the start of every study session to know where you are and how to resume with Claude.",
       "build": "Fill in your first checkpoint in progress.json and see it appear on the dashboard.",
-      "lesson": null
+      "lesson": "lessons/00.01-how-this-course-works.md"
     },
     {
       "id": "00.02",
@@ -58,7 +58,7 @@
       ],
       "whenToUse": "Whenever a tool 'is installed but not found' or an env var does not load.",
       "build": "A shell checklist script that prints versions of python, uv, git, docker and verifies PATH.",
-      "lesson": null
+      "lesson": "lessons/00.02-terminal-shell-basics.md"
     },
     {
       "id": "00.03",
@@ -74,7 +74,7 @@
       ],
       "whenToUse": "For every project in this course; uv replaces pip, venv, pip-tools and pyenv in one fast tool.",
       "build": "Initialise the course workspace project with a pinned Python version and a dev dependency group.",
-      "lesson": null
+      "lesson": "lessons/00.03-python-toolchain-uv.md"
     },
     {
       "id": "00.04",
@@ -90,7 +90,7 @@
       ],
       "whenToUse": "When you want fast feedback (lint, types, debugging) instead of print-driven development.",
       "build": "Configure workspace settings so format-on-save, linting and debugging work for the course project.",
-      "lesson": null
+      "lesson": "lessons/00.04-vscode-setup.md"
     },
     {
       "id": "00.05",
@@ -105,7 +105,7 @@
       ],
       "whenToUse": "Every time lessons or progress change; the dashboard only sees what is pushed.",
       "build": "Push the course repo, enable GitHub Pages, and create a fine-grained token scoped to this repo only.",
-      "lesson": null
+      "lesson": "lessons/00.05-git-github-workflow.md"
     },
     {
       "id": "00.06",
@@ -120,7 +120,7 @@
       ],
       "whenToUse": "Before writing any code that calls a hosted model, so you know what you pay for and what data is retained.",
       "build": "Create project-scoped API keys for OpenAI and Gemini and set monthly budget alerts on both.",
-      "lesson": null
+      "lesson": "lessons/00.06-api-access-vs-subscriptions.md"
     },
     {
       "id": "00.07",
@@ -136,7 +136,7 @@
       ],
       "whenToUse": "Any time a program needs a credential: API keys, tokens, OAuth secrets.",
       "build": "Load keys from .env, add a secret-scanning pre-commit hook, and prove a fake key is blocked from committing.",
-      "lesson": null
+      "lesson": "lessons/00.07-secrets-management.md"
     },
     {
       "id": "00.08",
@@ -151,7 +151,7 @@
       ],
       "whenToUse": "To verify credentials and learn the shape of real responses before building abstractions.",
       "build": "A hello_llm.py script that sends the same prompt to both providers and prints text, latency and token usage.",
-      "lesson": null
+      "lesson": "lessons/00.08-first-llm-calls.md"
     },
     {
       "id": "00.09",
@@ -166,7 +166,7 @@
       ],
       "whenToUse": "When you need offline work, private data experiments, or zero-cost iteration on small tasks.",
       "build": "Run a small local model and call it from Python through its OpenAI-compatible endpoint.",
-      "lesson": null
+      "lesson": "lessons/00.09-ollama-local-models.md"
     },
     {
       "id": "00.10",
@@ -180,7 +180,7 @@
       ],
       "whenToUse": "When a module needs a service such as Postgres/pgvector, Qdrant, n8n or Langfuse.",
       "build": "Start a Postgres container with a volume and connect to it from the host.",
-      "lesson": null
+      "lesson": "lessons/00.10-docker-fundamentals.md"
     },
     {
       "id": "00.11",
@@ -194,7 +194,7 @@
       ],
       "whenToUse": "Throughout the course to make learning cumulative and reviewable.",
       "build": "Create a personal lab journal template and log your first experiment with its token cost.",
-      "lesson": null
+      "lesson": "lessons/00.11-learning-system.md"
     }
   ],
   "labs": [

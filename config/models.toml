@@ -1,0 +1,14 @@
+# Logical model names → provider model IDs.
+# Code asks for a role ("cheap", "smart"); this file decides which model that means.
+# Change models HERE, never in code. Re-check IDs when a provider announces deprecations:
+#   OpenAI: https://developers.openai.com/api/docs/models
+#   Gemini: https://ai.google.dev/gemini-api/docs/models
+# Last verified: 2026-12-09
+
+[openai]
+cheap = "gpt-6-luna"        # cheapest current GPT model, for labs
+smart = "gpt-6.2-sol"       # balanced default for agents
+
+[gemini]
+cheap = "gemini-3.5-flash-lite"
+smart = "gemini-3.8-flash"

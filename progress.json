@@ -4,10 +4,15 @@
   "checkpoint": {
     "module": "00-setup-and-orientation",
     "topic": "00.01",
-    "note": "Course restructured. Ready to start Module 00.",
-    "updatedAt": "2026-12-09T00:00:00Z"
+    "note": "Module 00 lessons are written. Start with 00.01, then work through 00.02 to 00.08 in order; 00.09 and 00.10 are optional.",
+    "updatedAt": "2026-12-09T13:00:00Z"
   },
-  "topics": {},
+  "topics": {
+    "00.01": {
+      "status": "in-progress",
+      "updatedAt": "2026-12-09T13:00:00Z"
+    }
+  },
   "labs": {},
   "log": [
     {
@@ -29,6 +34,11 @@
       "at": "2026-12-09T12:00:00Z",
       "by": "claude",
       "event": "Course v2.1: compared with Ed Donner's Core/Agentic/Production tracks; added modules 09 (open models), 13 (fine-tuning), 33 (full-stack products), 34 (cloud & IaC); renumbered to 37 modules, 451 topics, 35 templates. See 08-REFERENCES/COURSE-COMPARISON.md."
+    },
+    {
+      "at": "2026-12-09T13:00:00Z",
+      "by": "claude",
+      "event": "Module 00: wrote 11 lessons, labs page, doctor starter, hello_llm.py and config/models.toml. Checkpoint 00.01."
     }
   ]
 }

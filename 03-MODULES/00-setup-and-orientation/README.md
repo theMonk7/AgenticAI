@@ -2,7 +2,7 @@
 
 # 00 · Setup & Orientation: Your Agentic AI Workbench
 
-**Phase 0: Orientation & Setup** · Level: **beginner** · Est. **6 h** · Content: `planned`
+**Phase 0: Orientation & Setup** · Level: **beginner** · Est. **6 h** · Content: `complete`
 
 Set up a reproducible, secure development environment for the whole course: uv-managed Python, VS Code, git/GitHub, OpenAI and Gemini API access with billing limits, secrets handling, optional Ollama and Docker. Make your first API calls to both providers and learn how the course repo, dashboard and checkpoint workflow fit together.
 
@@ -22,7 +22,7 @@ Set up a reproducible, secure development environment for the whole course: uv-m
 
 ## Topics
 
-### 00.01 How this course works: modules, lessons, checkpoints and the dashboard · _lesson not written yet_
+### 00.01 How this course works: modules, lessons, checkpoints and the dashboard · [lesson](lessons/00.01-how-this-course-works.md)
 
 **Concepts:** course repo as database · module.json and progress.json · topic IDs (MM.TT) · checkpoint workflow · teaching contract · generic vs engineering examples
 
@@ -30,7 +30,7 @@ Set up a reproducible, secure development environment for the whole course: uv-m
 
 **You will build:** Fill in your first checkpoint in progress.json and see it appear on the dashboard.
 
-### 00.02 Terminal, shell and macOS developer basics · _lesson not written yet_
+### 00.02 Terminal, shell and macOS developer basics · [lesson](lessons/00.02-terminal-shell-basics.md)
 
 **Concepts:** zsh and PATH · Homebrew · environment variables · shell profiles (~/.zshrc) · which/where · file permissions
 
@@ -38,7 +38,7 @@ Set up a reproducible, secure development environment for the whole course: uv-m
 
 **You will build:** A shell checklist script that prints versions of python, uv, git, docker and verifies PATH.
 
-### 00.03 Python toolchain with uv · _lesson not written yet_
+### 00.03 Python toolchain with uv · [lesson](lessons/00.03-python-toolchain-uv.md)
 
 **Concepts:** uv python install · uv init / uv add / uv run · pyproject.toml · uv.lock and reproducibility · virtual environments (.venv) · dependency groups (dev) · uvx for one-off tools
 
@@ -46,7 +46,7 @@ Set up a reproducible, secure development environment for the whole course: uv-m
 
 **You will build:** Initialise the course workspace project with a pinned Python version and a dev dependency group.
 
-### 00.04 Editor setup: VS Code for Python and AI work · _lesson not written yet_
+### 00.04 Editor setup: VS Code for Python and AI work · [lesson](lessons/00.04-vscode-setup.md)
 
 **Concepts:** Python interpreter selection · Ruff extension · type-checker extension · debugger and breakpoints · launch.json · Jupyter in VS Code · AI coding assistants in the editor
 
@@ -54,7 +54,7 @@ Set up a reproducible, secure development environment for the whole course: uv-m
 
 **You will build:** Configure workspace settings so format-on-save, linting and debugging work for the course project.
 
-### 00.05 Git and GitHub workflow for this course · _lesson not written yet_
+### 00.05 Git and GitHub workflow for this course · [lesson](lessons/00.05-git-github-workflow.md)
 
 **Concepts:** commits and branches · .gitignore · remote/push/pull · personal access tokens (fine-grained) · GitHub Pages · commit hygiene
 
@@ -62,7 +62,7 @@ Set up a reproducible, secure development environment for the whole course: uv-m
 
 **You will build:** Push the course repo, enable GitHub Pages, and create a fine-grained token scoped to this repo only.
 
-### 00.06 API access vs consumer subscriptions: OpenAI and Gemini accounts · _lesson not written yet_
+### 00.06 API access vs consumer subscriptions: OpenAI and Gemini accounts · [lesson](lessons/00.06-api-access-vs-subscriptions.md)
 
 **Concepts:** ChatGPT Plus/Gemini plans vs API billing · OpenAI Platform projects · Google AI Studio API keys · free vs paid tier and data use · rate limits and quotas · spend limits and alerts
 
@@ -70,7 +70,7 @@ Set up a reproducible, secure development environment for the whole course: uv-m
 
 **You will build:** Create project-scoped API keys for OpenAI and Gemini and set monthly budget alerts on both.
 
-### 00.07 Secrets management basics · _lesson not written yet_
+### 00.07 Secrets management basics · [lesson](lessons/00.07-secrets-management.md)
 
 **Concepts:** .env and .env.example · python-dotenv · never commit keys · macOS Keychain · pre-commit secret scanning · key rotation · redacting secrets from logs
 
@@ -78,7 +78,7 @@ Set up a reproducible, secure development environment for the whole course: uv-m
 
 **You will build:** Load keys from .env, add a secret-scanning pre-commit hook, and prove a fake key is blocked from committing.
 
-### 00.08 First calls: OpenAI Responses API and Gemini Interactions API · _lesson not written yet_
+### 00.08 First calls: OpenAI Responses API and Gemini Interactions API · [lesson](lessons/00.08-first-llm-calls.md)
 
 **Concepts:** SDK clients · request/response objects · output text extraction · usage and token counts · model ID from config · error types (auth, rate limit)
 
@@ -86,7 +86,7 @@ Set up a reproducible, secure development environment for the whole course: uv-m
 
 **You will build:** A hello_llm.py script that sends the same prompt to both providers and prints text, latency and token usage.
 
-### 00.09 Optional: local models with Ollama · _lesson not written yet_
+### 00.09 Optional: local models with Ollama · [lesson](lessons/00.09-ollama-local-models.md)
 
 **Concepts:** local inference · model pull and quantization · hardware/RAM limits · Ollama REST API · OpenAI-compatible endpoint · privacy and offline use
 
@@ -94,7 +94,7 @@ Set up a reproducible, secure development environment for the whole course: uv-m
 
 **You will build:** Run a small local model and call it from Python through its OpenAI-compatible endpoint.
 
-### 00.10 Optional: Docker fundamentals for later modules · _lesson not written yet_
+### 00.10 Optional: Docker fundamentals for later modules · [lesson](lessons/00.10-docker-fundamentals.md)
 
 **Concepts:** images vs containers · docker run and ports · volumes · docker compose · environment files in containers
 
@@ -102,7 +102,7 @@ Set up a reproducible, secure development environment for the whole course: uv-m
 
 **You will build:** Start a Postgres container with a volume and connect to it from the host.
 
-### 00.11 Learning system: notes, lab journal and cost log · _lesson not written yet_
+### 00.11 Learning system: notes, lab journal and cost log · [lesson](lessons/00.11-learning-system.md)
 
 **Concepts:** lab journal · decision log · cost tracking per experiment · spaced review · asking good questions to an AI tutor
 
