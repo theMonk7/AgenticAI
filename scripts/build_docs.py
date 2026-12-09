@@ -85,12 +85,21 @@ def module_readme(m: dict, phases: dict, tpls: dict) -> str:
             L.append(f"**You will build:** {t['build']}")
             L.append("")
     if m.get("labs"):
-        L += ["## Labs", ""] + [f"- **{l['id']} {l['title']}**: {l.get('description', '')}" for l in m["labs"]] + [""]
+        L += ["## Labs (do each one after the lesson it builds on)", ""]
+        for l in m["labs"]:
+            after = f" · _after {l['after']}_" if l.get("after") else ""
+            g = l.get("guide") or {}
+            gl = found.get(g.get("lesson", ""), None) or next((t.get("lesson") for t in m.get("topics", []) if t["id"] == g.get("lesson")), None)
+            guide = f" · [instructions]({gl})" if gl else ""
+            L.append(f"- **{l['id']} {l['title']}**{after}{guide}: {l.get('description', '')}")
+        L.append("")
     if m.get("assignment"):
         L += ["## Independent assignment", "", m["assignment"], ""]
     mp = m.get("miniProject")
     if mp:
         L += ["## Mini-project", "", f"**{mp.get('title', '')}**: {mp.get('description', '')}", ""]
+        if mp.get("files"):
+            L += ["Files: " + ", ".join(f"[{f.split('/')[-1]}]({f})" for f in mp["files"]), ""]
     if m.get("templates"):
         L += ["## Reusable templates produced", ""]
         for tid in m["templates"]:

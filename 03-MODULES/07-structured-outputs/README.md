@@ -120,7 +120,7 @@ Turn free-form model output into validated, typed data. Covers JSON mode vs stri
 
 **You will build:** A field-level evaluation report for your incident extractor on 30 labelled tickets.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **07.L1 Incident extractor on two providers**: Extract a nested DeviceIncident model from free-text tickets using OpenAI and Gemini native structured outputs; compare accuracy and failure modes.
 - **07.L2 Repair loop and router**: Implement a validation/repair loop with business-rule validators, and a ticket router with confidence and abstain class.

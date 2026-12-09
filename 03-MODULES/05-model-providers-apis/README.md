@@ -128,7 +128,7 @@ Learn the current provider APIs in depth and hide them behind a clean, provider-
 
 **You will build:** Submit a small batch classification job and compare cost with synchronous calls.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **05.L1 Same task, two providers**: Implement a ticket summariser against both the OpenAI Responses API and the Gemini Interactions API, with streaming and multi-turn follow-ups; record differences.
 - **05.L2 LLM gateway v1**: Build a provider-neutral gateway with a models.yaml registry, adapters, fallback, retries and usage tracking. All unit tests use fakes.

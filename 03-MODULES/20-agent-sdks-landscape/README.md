@@ -144,7 +144,7 @@ Survey and use the major agent SDKs beyond LangChain/LangGraph: the OpenAI Agent
 
 **You will build:** A script that runs a coding-agent harness headless to triage failing tests and open a draft PR.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **20.L1 One agent, three SDKs**: Port the same helpdesk agent (shared tools package, shared eval set) to OpenAI Agents SDK, Google ADK and Pydantic AI; compare code, traces, latency and success.
 - **20.L2 Managed agents spike**: Run a Gemini Deep Research background interaction and an OpenAI Agents SDK handoff flow; document data retention, cost and when you would use managed agents.

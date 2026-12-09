@@ -144,7 +144,7 @@ Learn what an agent actually is by building every core pattern in plain Python w
 
 **You will build:** A deployed chat agent that answers questions about your work history, notifies your phone on new contacts and logs questions it couldn't answer.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **14.L1 Five workflow patterns**: Implement chaining, routing, parallelization, orchestrator-workers and evaluator-optimizer over the same ticket dataset and compare quality, latency and cost.
 - **14.L2 ReAct agent from a blank file**: Build a framework-free tool-calling agent with budgets, error recovery and JSONL tracing; it must work with both OpenAI and Gemini via your gateway.

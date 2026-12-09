@@ -120,7 +120,7 @@ Move beyond naive retrieve-then-generate. Learn query transformation, hybrid sea
 
 **You will build:** A CI job that runs the golden set and blocks merges when recall@5 or faithfulness drops.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **12.L1 Retrieval ablation study**: Run baseline, +hybrid, +rerank, +query rewriting and +parent-child configurations against one golden set; produce a table of recall@5, faithfulness, latency and cost.
 - **12.L2 Corrective agentic RAG graph**: Implement a LangGraph agent that retrieves, grades relevance, rewrites queries, falls back to a second source and verifies groundedness with a max-iteration budget.

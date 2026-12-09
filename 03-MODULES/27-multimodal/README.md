@@ -112,7 +112,7 @@ Work with images, PDFs, audio and video as first-class inputs and outputs: nativ
 
 **You will build:** A redaction step that detects and blurs emails and names in screenshots before they reach a hosted model.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **27.L1 Screenshot-to-ticket**: Turn device error screenshots into structured tickets with error code, OS, app, severity and suggested KB article.
 - **27.L2 Visual admin guide RAG**: Index a PDF admin guide including figures; answer questions with page and figure citations.

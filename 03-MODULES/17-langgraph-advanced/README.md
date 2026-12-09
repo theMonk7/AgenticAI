@@ -120,7 +120,7 @@ Make graphs durable and production-ready: checkpointers (SQLite, Postgres), thre
 
 **You will build:** A runbook for finding, inspecting and safely resuming or cancelling a stuck thread.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **17.L1 Crash-safe incident graph**: Persist the incident workflow in Postgres, kill the process mid-run, resume, and prove with tests that completed steps and side effects are not repeated.
 - **17.L2 Approval workflow**: Add approve/edit/reject interrupts before remediation actions, a CLI approver that resumes threads from another process, and an audit log.

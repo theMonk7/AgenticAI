@@ -74,8 +74,20 @@ for d in sorted(p for p in mod_dir.iterdir() if p.is_dir()):
         topic_ids.add(tid)
         if t.get("lesson") and not (d / t["lesson"]).exists():
             errors.append(f"{rel}: topic {tid} lesson file missing: {t['lesson']}")
+    mod_topics = {tp.get("id") for tp in m.get("topics", [])}
     for lab in m.get("labs", []):
         lab_ids.add(lab.get("id"))
+        if lab.get("after") and lab["after"] not in mod_topics:
+            errors.append(f"{rel}: lab {lab.get('id')} 'after' topic {lab['after']} not in this module")
+        g = lab.get("guide") or {}
+        if g.get("lesson") and g["lesson"] not in mod_topics:
+            errors.append(f"{rel}: lab {lab.get('id')} guide lesson {g['lesson']} not in this module")
+    mp = m.get("miniProject") or {}
+    if mp.get("after") and mp["after"] not in mod_topics:
+        errors.append(f"{rel}: miniProject 'after' topic {mp['after']} not in this module")
+    for f in mp.get("files", []):
+        if not (d / f).exists():
+            errors.append(f"{rel}: miniProject file missing: {f}")
     for tid in m.get("templates", []):
         if tid not in templates:
             errors.append(f"{rel}: unknown template '{tid}'")

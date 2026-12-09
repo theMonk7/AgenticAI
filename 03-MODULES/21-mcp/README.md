@@ -120,7 +120,7 @@ Learn MCP as of the 2026-07-28 specification: hosts, clients and servers; the st
 
 **You will build:** Inspector session notes plus an automated test suite for every tool and resource.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **21.L1 MDM MCP server**: Build a FastMCP server with tools, resources and prompts over a mock MDM API; test with MCP Inspector and pytest; run over stdio and HTTP.
 - **21.L2 Agents consuming MCP**: Connect the server to a LangGraph agent and an OpenAI Agents SDK agent; add elicitation for destructive actions.

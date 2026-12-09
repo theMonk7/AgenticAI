@@ -120,7 +120,7 @@ Build an accurate mental model of large language models: tokens and tokenization
 
 **You will build:** A model selection matrix and a config-based model registry with cost estimates.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **04.L1 Token and cost explorer**: Build a script that tokenizes sample workloads (logs, JSON, chats), estimates monthly cost under different models from a config price table, and charts the results.
 - **04.L2 Sampling and reasoning experiments**: Run controlled experiments on temperature and reasoning effort for a classification task and a planning task; record accuracy, latency and cost.

@@ -112,7 +112,7 @@ Design agent memory deliberately: short-term conversation state versus long-term
 
 **You will build:** A scripted multi-session test that measures fact recall, contradictions and success uplift.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **18.L1 Summarizing chat memory**: Implement trimming plus rolling summaries in a LangGraph chat agent and test that 10 planted facts survive 50 turns.
 - **18.L2 Long-term memory with policy**: Add profile and episodic memory via LangGraph Store with a write policy, PII redaction and user-facing view/delete commands.

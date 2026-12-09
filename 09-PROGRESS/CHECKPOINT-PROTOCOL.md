@@ -19,7 +19,7 @@ Tip: the dashboard has a **Copy checkpoint prompt** button that writes this mess
 1. Read `progress.json`, the module's `module.json` and the existing lesson files.
 2. Create `03-MODULES/<module>/lessons/<MM.TT>-<slug>.md` following `02-LEARNING-CONTRACT/LESSON-TEMPLATE.md`.
 3. Put runnable code in `03-MODULES/<module>/code/<MM.TT>-<slug>/` and lab material in `labs/`.
-4. Set the topic's `"lesson"` field in `module.json` (optional, because filename matching also works), and set `contentStatus` to `in-progress`, or `complete` when all lessons exist.
+4. Set each lab's `after` and `guide` (and the mini-project's `after`/`files`) in `module.json` so practice appears in the right place. Set the topic's `"lesson"` field in `module.json` (optional, because filename matching also works), and set `contentStatus` to `in-progress`, or `complete` when all lessons exist.
 5. Update `progress.json`: `checkpoint` → this topic, `topics[MM.TT].status` → `in-progress`, and append a `log` entry.
 6. If the topic builds a template, add code under `12-TEMPLATES-TOOLKIT/<tpl-id>/` and bump its `status`.
 7. Run `python3 scripts/validate.py && python3 scripts/build_docs.py`.

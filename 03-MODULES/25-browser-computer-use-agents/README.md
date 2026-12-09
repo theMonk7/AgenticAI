@@ -120,7 +120,7 @@ Agents that operate websites and desktop UIs: scripted Playwright automation fir
 
 **You will build:** A 10-task eval suite for your browser agent with a results table.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **25.L1 Scripted portal export**: Deterministic Playwright script with session reuse that exports a report from a demo admin console, with tracing enabled.
 - **25.L2 Browser agent with MCP**: Agent uses Playwright MCP to look up three devices in a portal and return structured status; includes step budget and verification.

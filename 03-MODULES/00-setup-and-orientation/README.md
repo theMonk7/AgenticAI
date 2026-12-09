@@ -110,11 +110,11 @@ Set up a reproducible, secure development environment for the whole course: uv-m
 
 **You will build:** Create a personal lab journal template and log your first experiment with its token cost.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
-- **00.L1 Reproducible workspace**: From an empty folder, create the course workspace with uv, pinned Python, ruff and pytest; delete .venv and rebuild it from uv.lock to prove reproducibility.
-- **00.L2 Two-provider hello world**: Call OpenAI and Gemini with keys loaded from .env and model IDs loaded from a config file; print text, latency and token usage side by side.
-- **00.L3 Secret leak drill**: Install a secret-scanning pre-commit hook, try to commit a fake API key, confirm it is blocked, and document the rotation steps you would follow for a real leak.
+- **00.L1 Reproducible workspace** · _after 00.03_ · [instructions](lessons/00.03-python-toolchain-uv.md): From an empty folder, create the course workspace with uv, pinned Python, ruff and pytest; delete .venv and rebuild it from uv.lock to prove reproducibility.
+- **00.L2 Two-provider hello world** · _after 00.08_ · [instructions](lessons/00.08-first-llm-calls.md): Call OpenAI and Gemini with keys loaded from .env and model IDs loaded from a config file; print text, latency and token usage side by side.
+- **00.L3 Secret leak drill** · _after 00.07_ · [instructions](lessons/00.07-secrets-management.md): Install a secret-scanning pre-commit hook, try to commit a fake API key, confirm it is blocked, and document the rotation steps you would follow for a real leak.
 
 ## Independent assignment
 
@@ -123,6 +123,8 @@ Write a SETUP.md for your own machine that a teammate could follow to reproduce 
 ## Mini-project
 
 **Workbench doctor**: A `doctor.py` CLI that checks Python/uv/git versions, verifies .env keys are present (without printing them), pings OpenAI and Gemini with a tiny request, optionally checks Ollama and Docker, and prints a green/red readiness report.
+
+Files: [README.md](labs/README.md), [doctor_starter.py](labs/doctor_starter.py)
 
 ## Reusable templates produced
 

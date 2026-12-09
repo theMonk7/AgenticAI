@@ -2,11 +2,11 @@
 
 | Lab | Where the steps are | Done when |
 |---|---|---|
-| **00.L1 Reproducible workspace** | Lesson 00.03, section 10 | `rm -rf .venv && uv sync` rebuilds the env and `uv run python -c "import openai, google.genai"` works |
-| **00.L2 Two-provider hello world** | Lesson 00.08, section 10 | `hello_llm.py` exits 0 for both providers, and each deliberate break gives a clear fix-it message |
-| **00.L3 Secret leak drill** | Lesson 00.07, sections 6 and 10 | gitleaks blocks a fake token commit; your rotation runbook is in the lab journal |
+| **00.L1 Reproducible workspace** | Lesson 00.03 → **Guided lab** section | `rm -rf .venv && uv sync` rebuilds the env and `uv run python -c "import openai, google.genai"` works |
+| **00.L2 Two-provider hello world** | Lesson 00.08 → **Guided lab** section | `hello_llm.py` exits 0 for both providers, and each deliberate break gives a clear fix-it message |
+| **00.L3 Secret leak drill** | Lesson 00.07 → **Engineering example** (steps 1–4) and **Guided lab** sections | gitleaks blocks a fake token commit; your rotation runbook is in the lab journal |
 
-Mark each lab in the dashboard (module page, Labs panel) when you finish it.
+Mark each lab in the dashboard when you finish it: module page → **Practice** section, below the topics.
 
 ## Mini-project: Workbench doctor
 

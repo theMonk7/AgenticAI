@@ -128,7 +128,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** Turn your utilities into an installable package with a console script entry point.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **01.L1 Log stream processor**: Build a generator-based pipeline that parses a synthetic device log file, validates each record with Pydantic, and writes valid/invalid records to separate JSONL files.
 - **01.L2 Tool registry from decorators**: Write a decorator that registers functions as 'tools' and auto-generates a JSON Schema for their parameters from type hints, mirroring how LangChain's @tool works.

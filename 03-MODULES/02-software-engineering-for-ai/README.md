@@ -128,7 +128,7 @@ Learn to structure AI projects so they stay maintainable: project layout, config
 
 **You will build:** Use a coding agent to scaffold this course's project skeleton from a written spec, then review and fix its diff.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **02.L1 Reusable project skeleton**: Build the course project skeleton: src layout, pydantic-settings config, structlog logging, Typer CLI, pytest, ruff, pre-commit and .env.example.
 - **02.L2 Provider-swappable classifier**: Implement an IT-ticket classifier behind a ChatProvider interface with a fake provider for tests and a real provider selected via config.

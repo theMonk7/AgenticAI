@@ -128,7 +128,7 @@ Make LLM systems measurable: golden datasets, deterministic tests vs LLM-as-judg
 
 **You will build:** A notebook that bootstraps confidence intervals for two prompt variants.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **29.L1 Golden set + deterministic tests**: Build a 50-item golden set and a mocked pytest suite for a ticket classifier.
 - **29.L2 RAG and judge evals**: Run Ragas and a calibrated LLM judge on your RAG assistant; compare two configurations with confidence intervals.

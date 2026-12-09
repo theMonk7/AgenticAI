@@ -128,7 +128,7 @@ Build production-quality retrieval-augmented generation end to end: RAG architec
 
 **You will build:** Expose ask(question, filters) as a typed service function with streaming and sources.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **11.L1 End-to-end RAG baseline**: Ingest an MDM admin guide (PDF) with Docling, chunk, embed into pgvector or Qdrant, and answer questions with cited sources.
 - **11.L2 Improve with reranking and better chunking**: Add heading-aware chunking, hybrid retrieval and a cross-encoder reranker; show metric improvements on a labelled set.

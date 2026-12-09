@@ -113,7 +113,7 @@ Deploy agents to real cloud infrastructure, repeatably. Start with cloud account
 
 **You will build:** Dashboards for errors, latency and cost per agent, plus an alert when daily spend exceeds a threshold.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **34.L1 Agent API on AWS with Terraform**: Deploy the FastAPI agent to Lambda (container image) with API Gateway, S3 + CloudFront frontend and Bedrock models, all in Terraform.
 - **34.L2 OIDC pipeline**: GitHub Actions workflow that tests, builds, pushes and deploys using OIDC role assumption, with a manual approval for production.

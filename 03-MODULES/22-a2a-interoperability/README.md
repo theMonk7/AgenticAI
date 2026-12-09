@@ -112,7 +112,7 @@ Learn how independent agents talk to each other with the Agent2Agent (A2A) proto
 
 **You will build:** A standards watchlist note with current versions and how you will track changes.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **22.L1 A2A server and client**: Expose a LangGraph agent via A2A with an agent card and streaming; call it from a Python client handling input-required and long-running tasks.
 - **22.L2 Cross-framework collaboration**: Make an ADK or OpenAI Agents SDK agent delegate to your LangGraph A2A agent; add auth, input validation and interop tests.

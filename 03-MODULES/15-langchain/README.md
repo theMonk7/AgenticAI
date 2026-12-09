@@ -128,7 +128,7 @@ Learn modern LangChain (1.x): provider-agnostic chat models, messages and conten
 
 **You will build:** A written comparison of your plain-Python agent vs the LangChain version on lines of code, latency and debuggability.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **15.L1 Provider-portable agent**: Build a create_agent helpdesk agent that runs unchanged on OpenAI and Gemini, with structured TriageResult output and LangSmith traces.
 - **15.L2 Middleware stack**: Compose HITL approval, PII redaction, summarization, model fallback and one custom role-based tool selection middleware; test each in isolation.

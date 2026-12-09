@@ -113,7 +113,7 @@ Turn an agent into a product people can sign in to and use. Go from Gradio/Strea
 
 **You will build:** A completed launch checklist and a short demo video script for the product.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **33.L1 Prototype to product**: Ship the MDM assistant as a Gradio prototype, then rebuild it as Next.js + FastAPI with streaming and tool-call cards.
 - **33.L2 Accounts and plans**: Add sign-in, per-user threads and a premium plan that unlocks a stronger model and higher limits.

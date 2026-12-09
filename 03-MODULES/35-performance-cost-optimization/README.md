@@ -112,7 +112,7 @@ Make agents fast and affordable without losing quality: token accounting, provid
 
 **You will build:** A before/after report showing cost, latency and quality for all optimizations applied.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **35.L1 Cost tracker + caching**: Attribute cost per step; restructure prompts for provider caching and measure savings.
 - **35.L2 Router and cascade**: Build a cheap-first cascade with escalation and prove quality holds on the golden set.

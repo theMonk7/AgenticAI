@@ -128,7 +128,7 @@ Ship agents as real services: FastAPI endpoints, streaming over SSE and WebSocke
 
 **You will build:** Health endpoints, a backup/restore drill and a runbook for common failures.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **32.L1 Streaming agent API**: FastAPI service with SSE streaming of LangGraph events, JWT auth and typed contracts.
 - **32.L2 Compose stack with Postgres checkpointer**: API + worker + Postgres/pgvector + Redis in docker compose; kill the API mid-run and resume.

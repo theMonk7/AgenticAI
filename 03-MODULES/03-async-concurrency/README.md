@@ -120,7 +120,7 @@ Master asyncio for AI workloads: coroutines, tasks, gather and TaskGroup, semaph
 
 **You will build:** Async tests for the rate limiter and pipeline, including a cancellation test.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **03.L1 Concurrent device status fetcher**: Query 100 simulated device endpoints concurrently with a semaphore, timeouts and retries; report success, timeouts and failures.
 - **03.L2 Streaming console chat**: Build a console chat that streams model tokens via an async generator, measures time-to-first-token, and supports Ctrl+C cancellation that cleanly closes the stream.

@@ -121,7 +121,7 @@ Learn when fine-tuning beats prompting and RAG, and how to do it properly end to
 
 **You will build:** A small distillation experiment: frontier-labeled data used to tune a small model for ticket routing.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **13.L1 Baseline leaderboard**: Curate and split an IT-ticket dataset, then build and score six baselines from rules to a zero-shot frontier model.
 - **13.L2 Frontier fine-tune vs open QLoRA**: Fine-tune a hosted model via API and an open model with QLoRA on the same data; track both and compare on the test split.

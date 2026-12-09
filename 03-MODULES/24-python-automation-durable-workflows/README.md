@@ -120,7 +120,7 @@ Build automations in plain Python that run on schedules, react to events, surviv
 
 **You will build:** An ADR choosing an engine for three real automations from your work.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **24.L1 Scheduled log digest**: APScheduler job that collects yesterday's device logs, summarizes anomalies with an LLM and posts the digest; prove no overlap and correct timezone behaviour.
 - **24.L2 Idempotent webhook-to-queue pipeline**: Signed webhook → arq/Celery worker → LLM triage → create ticket, with idempotency keys, retries with jitter and a DLQ. Replay the same event 5 times and show one ticket.

@@ -196,7 +196,10 @@ function buildModule(dir, base, json, files) {
 
 function normalizeProgress(p) {
   p = p && !p.__error ? p : {};
-  return { schema: "agentic-course/progress@1", learner: p.learner || "", checkpoint: p.checkpoint || {}, topics: p.topics || {}, labs: p.labs || {}, log: Array.isArray(p.log) ? p.log : [], ...p };
+  const out = { schema: "agentic-course/progress@1", learner: p.learner || "", checkpoint: p.checkpoint || {}, topics: p.topics || {}, labs: p.labs || {}, log: Array.isArray(p.log) ? p.log : [], ...p };
+  out.work = out.work || {};     // assignment / mini-project status per module: { "<moduleId>": { assignment: "done", miniProject: "in-progress" } }
+  out.gates = out.gates || {};   // quality-gate checklist per module: { "<moduleId>": [0, 2] } = indices ticked
+  return out;
 }
 
 /* ---------- derived stats ---------- */
@@ -229,6 +232,8 @@ function applyOps(p, ops) {
     if (op.type === "topic") { p.topics[op.id] = { ...(p.topics[op.id] || {}), status: op.status, updatedAt: op.at }; if (op.status === "todo") delete p.topics[op.id]; }
     if (op.type === "lab") { p.labs[op.id] = { status: op.status, updatedAt: op.at }; if (op.status === "todo") delete p.labs[op.id]; }
     if (op.type === "checkpoint") p.checkpoint = { module: op.module, topic: op.topic, note: op.note || "", updatedAt: op.at };
+    if (op.type === "work") { p.work = p.work || {}; p.work[op.module] = { ...(p.work[op.module] || {}), [op.kind]: op.status }; }
+    if (op.type === "gate") { p.gates = p.gates || {}; const s = new Set(p.gates[op.module] || []); op.checked ? s.add(op.index) : s.delete(op.index); p.gates[op.module] = [...s].sort((x, y) => x - y); }
     if (op.log) { p.log.push({ at: op.at, by: "dashboard", event: op.log }); if (p.log.length > 500) p.log = p.log.slice(-500); }
   }
   return p;
@@ -261,6 +266,10 @@ async function flush() {
 }
 function setTopic(id, status) { const x = S.topicIndex.get(id); queue({ type: "topic", id, status, log: `${id} → ${STATUS_LABEL[status]}${x ? " (" + x.topic.title + ")" : ""}` }); }
 function setLab(id, status) { queue({ type: "lab", id, status, log: `Lab ${id} → ${STATUS_LABEL[status]}` }); }
+function setWork(moduleId, kind, status) { queue({ type: "work", module: moduleId, kind, status, log: `${moduleId} ${kind === "miniProject" ? "mini-project" : kind} → ${STATUS_LABEL[status]}` }); }
+function setGate(moduleId, index, checked) { queue({ type: "gate", module: moduleId, index, checked, log: `${moduleId} quality gate ${index + 1} ${checked ? "ticked" : "unticked"}` }); }
+const workStatus = (moduleId, kind) => ((S.progress.work || {})[moduleId] || {})[kind] || "todo";
+const gateTicked = (moduleId) => new Set((S.progress.gates || {})[moduleId] || []);
 function setCheckpoint(moduleId, topicId, note) { queue({ type: "checkpoint", module: moduleId, topic: topicId, note, log: `Checkpoint → ${topicId}` }); }
 function doneAndAdvance() {
   const cp = S.progress.checkpoint || {}; if (!cp.topic) return;

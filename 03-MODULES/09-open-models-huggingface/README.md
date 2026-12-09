@@ -113,7 +113,7 @@ Work hands-on with open-weight models instead of only calling hosted APIs. Use t
 
 **You will build:** Generate 500 realistic, anonymized device-incident records with controlled variety for later RAG and fine-tuning labs.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **09.L1 Model zoo on a free GPU**: Load three open models in 4-bit in Colab, apply their chat templates correctly, and record memory, speed and quality on 20 prompts.
 - **09.L2 Self-hosted model behind the gateway**: Serve an open model with vLLM or Ollama, register it in models.yaml, and run the same test suite against it and a hosted model.

@@ -120,7 +120,7 @@ See inside your AI systems in production: traces and spans for LLM calls and age
 
 **You will build:** A runbook and a simulated incident (bad prompt rollout) resolved using traces.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **30.L1 Instrument an agent**: Add OTel spans and LangSmith or Langfuse tracing to your LangGraph agent; identify slowest and most expensive steps.
 - **30.L2 Self-hosted Langfuse with redaction**: Run Langfuse locally, add a redaction processor and verify no PII is exported.

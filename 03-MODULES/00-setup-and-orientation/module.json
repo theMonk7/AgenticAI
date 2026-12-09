@@ -201,23 +201,43 @@
     {
       "id": "00.L1",
       "title": "Reproducible workspace",
-      "description": "From an empty folder, create the course workspace with uv, pinned Python, ruff and pytest; delete .venv and rebuild it from uv.lock to prove reproducibility."
+      "description": "From an empty folder, create the course workspace with uv, pinned Python, ruff and pytest; delete .venv and rebuild it from uv.lock to prove reproducibility.",
+      "after": "00.03",
+      "guide": {
+        "lesson": "00.03",
+        "section": "guided-lab"
+      }
     },
     {
       "id": "00.L2",
       "title": "Two-provider hello world",
-      "description": "Call OpenAI and Gemini with keys loaded from .env and model IDs loaded from a config file; print text, latency and token usage side by side."
+      "description": "Call OpenAI and Gemini with keys loaded from .env and model IDs loaded from a config file; print text, latency and token usage side by side.",
+      "after": "00.08",
+      "guide": {
+        "lesson": "00.08",
+        "section": "guided-lab"
+      }
     },
     {
       "id": "00.L3",
       "title": "Secret leak drill",
-      "description": "Install a secret-scanning pre-commit hook, try to commit a fake API key, confirm it is blocked, and document the rotation steps you would follow for a real leak."
+      "description": "Install a secret-scanning pre-commit hook, try to commit a fake API key, confirm it is blocked, and document the rotation steps you would follow for a real leak.",
+      "after": "00.07",
+      "guide": {
+        "lesson": "00.07",
+        "section": "guided-lab"
+      }
     }
   ],
   "assignment": "Write a SETUP.md for your own machine that a teammate could follow to reproduce your environment, including how API billing and spend limits are configured, and verify it by rebuilding the environment from scratch.",
   "miniProject": {
     "title": "Workbench doctor",
-    "description": "A `doctor.py` CLI that checks Python/uv/git versions, verifies .env keys are present (without printing them), pings OpenAI and Gemini with a tiny request, optionally checks Ollama and Docker, and prints a green/red readiness report."
+    "description": "A `doctor.py` CLI that checks Python/uv/git versions, verifies .env keys are present (without printing them), pings OpenAI and Gemini with a tiny request, optionally checks Ollama and Docker, and prints a green/red readiness report.",
+    "after": "00.08",
+    "files": [
+      "labs/README.md",
+      "labs/doctor_starter.py"
+    ]
   },
   "templates": [
     "tpl-project-skeleton"

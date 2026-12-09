@@ -128,7 +128,7 @@ Use n8n 2.x as a visual automation layer around your Python services: self-hosti
 
 **You will build:** A decision guide applied to five automations in your personal-agent backlog.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **23.L1 Ticket triage automation**: Webhook-triggered workflow with an AI Agent node, KB and device tools, structured output, and a call to your FastAPI service; error workflow included.
 - **23.L2 Daily compliance digest**: Scheduled workflow that pulls device data, summarizes it with an LLM, and posts to Telegram or Slack with retries and dedupe.

@@ -120,7 +120,7 @@ Learn how models call functions and how to execute those calls safely. Covers th
 
 **You will build:** Refactor a bloated 15-tool set into 6 clearer tools and measure accuracy.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **08.L1 Raw tool loop on both providers**: Implement a framework-free tool-calling loop with three device-management tools on OpenAI and Gemini, including parallel calls and max-iteration limits.
 - **08.L2 Safe tool registry**: Build a registry with permission classes, approval prompts for write tools, timeouts, idempotency keys and an audit log; test each safety property.

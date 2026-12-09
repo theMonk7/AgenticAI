@@ -112,7 +112,7 @@ Learn when splitting work across agents helps and how to do it: supervisor, hier
 
 **You will build:** An eval suite comparing your supervisor system to the single-agent baseline on success, cost and latency.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **19.L1 Supervisor vs swarm**: Implement the same IT-support task with a supervisor and with handoffs; compare traces, cost and success on a shared test set.
 - **19.L2 Deep research agent**: Build a deep agent with a todo planner, virtual filesystem and two subagents that produces a cited impact report, with global budgets.

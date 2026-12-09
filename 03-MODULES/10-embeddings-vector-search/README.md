@@ -120,7 +120,7 @@ Understand and engineer semantic search: embedding models (including OpenAI text
 
 **You will build:** An embedding cache keyed by content hash plus a re-index script.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **10.L1 Semantic ticket search**: Build NumPy brute-force search, then pgvector with HNSW, over a synthetic IT ticket corpus; compare latency and recall.
 - **10.L2 Hybrid search for error codes**: Implement BM25 + dense hybrid retrieval with reciprocal rank fusion and evaluate on queries containing MDM error codes.

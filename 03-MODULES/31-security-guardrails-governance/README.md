@@ -120,7 +120,7 @@ Secure agentic systems end to end: OWASP Top 10 for LLM applications and agentic
 
 **You will build:** A security eval suite in CI that fails on any successful injection-triggered action.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **31.L1 Attack your own agent**: Craft direct and indirect prompt injections against your RAG and tool agent; record attack success rate.
 - **31.L2 Defense in depth**: Add permission tiers, approvals, guardrails and sandboxing; rerun attacks and compare.

@@ -120,7 +120,7 @@ Go beyond prompt tricks to systematic prompt and context engineering: writing cl
 
 **You will build:** A pytest-based prompt regression suite with 20 cases and pass/fail thresholds.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **06.L1 Helpdesk system prompt**: Design, version and test a system prompt for an MDM helpdesk assistant across 20 realistic queries, iterating at least three times with measured results.
 - **06.L2 Context assembler**: Build a component that assembles context from instructions, user profile, retrieved snippets and history under a token budget, with ordering rules and tests.

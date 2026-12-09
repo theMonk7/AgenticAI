@@ -128,7 +128,7 @@ Design and build your own always-on personal agent: OAuth2 against Google and Mi
 
 **You will build:** An ambient email assistant that drafts replies, asks you when unsure, and queues sends for approval.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **26.L1 OAuth + Gmail read-only triage**: Implement OAuth with read-only Gmail scope, classify the last 50 emails and produce a triage summary.
 - **26.L2 Telegram approval bot**: Telegram bot that relays agent proposals (drafts, meeting proposals) with approve/reject buttons and logs decisions.

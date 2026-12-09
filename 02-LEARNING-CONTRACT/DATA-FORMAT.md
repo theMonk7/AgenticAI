@@ -44,9 +44,10 @@ Topic IDs are `MM.TT` (module number, topic number, both zero-padded): `00.01`, 
       "lesson": null
     }
   ],
-  "labs": [{ "id": "16.L1", "title": "Ticket triage graph", "description": "..." }],
+  "labs": [{ "id": "16.L1", "title": "Ticket triage graph", "description": "...",
+             "after": "16.03", "guide": { "lesson": "16.03", "section": "guided-lab" } }],
   "assignment": "Independent assignment description.",
-  "miniProject": { "title": "...", "description": "..." },
+  "miniProject": { "title": "...", "description": "...", "after": "16.12", "files": ["labs/README.md", "labs/starter.py"] },
   "templates": ["tpl-langgraph-react"],
   "qualityGate": ["Can explain checkpointer vs store", "..."],
   "references": [{ "title": "LangGraph docs", "url": "https://docs.langchain.com/oss/python/langgraph/overview" }]
@@ -59,6 +60,11 @@ Field rules:
 - `level`: `beginner` | `intermediate` | `advanced` | `expert`.
 - `contentStatus` (authoring state, not learner state): `planned` | `in-progress` | `complete`.
 - `lesson`: path relative to the module folder, set when the lesson file is created. The dashboard also auto-matches by filename prefix, so `null` is safe.
+- `labs[].after`: the topic the lab follows. The dashboard shows the lab right after that topic ("Then: Lab …"), in the module's **Practice** section in that order, in the overview's "Up next" list, and at the end of that lesson. Labs without `after` are listed after all lessons.
+- `labs[].guide`: where the step-by-step instructions are. `lesson` is a topic id; `section` is the start of a heading's slug inside that lesson (headings get ids like `sec-guided-lab-00l1-…`), so `"guided-lab"` jumps to the "Guided lab" section.
+- `miniProject.after` and `miniProject.files` (paths relative to the module folder) work the same way.
+
+Progress also stores `work` (assignment / mini-project status per module) and `gates` (ticked quality-gate items per module), written by the dashboard.
 
 ## 3. `progress.json`
 

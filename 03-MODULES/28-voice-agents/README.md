@@ -120,7 +120,7 @@ Build voice-first assistants: audio fundamentals, cascaded STT→LLM→TTS vs sp
 
 **You will build:** A scripted evaluation of 15 conversations covering interruptions, noise and tool confirmations.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **28.L1 Cascaded push-to-talk assistant**: Mic capture, STT, LLM with one tool, streaming TTS; measure time-to-first-audio.
 - **28.L2 Realtime speech-to-speech with barge-in**: OpenAI Realtime or Gemini Live agent with server VAD, interruption handling and a tool call; prove cancellation works.

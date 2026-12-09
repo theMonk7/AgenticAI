@@ -120,7 +120,7 @@ Learn LangGraph (1.2.x) as a low-level orchestration runtime: typed state, reduc
 
 **You will build:** A pytest suite covering each node, each route and one full run with mocked LLM responses.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **16.L1 Ticket triage graph**: Build a typed StateGraph with validation, classification, conditional routing, a bounded revise loop and full node-level tests.
 - **16.L2 Fleet analysis map-reduce**: Use Send to analyze a variable number of device log bundles in parallel and reduce findings with a proper reducer; stream progress to the console.

@@ -128,7 +128,7 @@ Integrate everything into one production-grade system. Default track: a voice-fi
 
 **You will build:** The capstone running behind a real frontend with accounts, deployed to the cloud with Terraform and an OIDC pipeline.
 
-## Labs
+## Labs (do each one after the lesson it builds on)
 
 - **36.L1 Walking skeleton**: End-to-end thin slice: voice/text in → router → graph → one tool → response, deployed with docker compose and traced.
 - **36.L2 Feature-complete integration**: All required components integrated with approvals, memory, MCP and n8n automation.
