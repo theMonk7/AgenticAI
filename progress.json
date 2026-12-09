@@ -5,7 +5,7 @@
     "module": "00-setup-and-orientation",
     "topic": "00.01",
     "note": "",
-    "updatedAt": "2026-12-09T12:26:43.472Z"
+    "updatedAt": "2026-12-09T17:58:42.743Z"
   },
   "topics": {
     "00.01": {
@@ -44,6 +44,13 @@
       "at": "2026-12-09T12:26:43.472Z",
       "by": "dashboard",
       "event": "Checkpoint → 00.01"
+    },
+    {
+      "at": "2026-12-09T17:58:42.743Z",
+      "by": "dashboard",
+      "event": "Checkpoint → 00.01"
     }
-  ]
+  ],
+  "work": {},
+  "gates": {}
 }
