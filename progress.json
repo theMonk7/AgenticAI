@@ -41,6 +41,10 @@
     "00.L1": {
       "status": "done",
       "updatedAt": "2026-12-09T18:44:27.380Z"
+    },
+    "00.L3": {
+      "status": "done",
+      "updatedAt": "2026-12-09T20:41:54.358Z"
     }
   },
   "log": [
@@ -118,6 +122,11 @@
       "at": "2026-12-09T20:40:58.204Z",
       "by": "dashboard",
       "event": "00.07 → Done (Secrets management basics)"
+    },
+    {
+      "at": "2026-12-09T20:41:54.358Z",
+      "by": "dashboard",
+      "event": "Lab 00.L3 → Done"
     }
   ],
   "work": {},
