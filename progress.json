@@ -7,12 +7,7 @@
     "note": "Course restructured. Ready to start Module 00.",
     "updatedAt": "2026-12-09T00:00:00Z"
   },
-  "topics": {
-    "00.01": {
-      "status": "in-progress",
-      "updatedAt": "2026-12-09T05:30:12.228Z"
-    }
-  },
+  "topics": {},
   "labs": {},
   "log": [
     {
@@ -24,6 +19,11 @@
       "at": "2026-12-09T05:30:12.228Z",
       "by": "dashboard",
       "event": "00.01 → In progress (How this course works: modules, lessons, checkpoints and the dashboard)"
+    },
+    {
+      "at": "2026-12-09T05:30:20.244Z",
+      "by": "dashboard",
+      "event": "00.01 → To do (How this course works: modules, lessons, checkpoints and the dashboard)"
     }
   ]
 }
