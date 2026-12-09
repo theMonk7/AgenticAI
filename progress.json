@@ -21,7 +21,12 @@
       "updatedAt": "2026-12-09T18:39:37.101Z"
     }
   },
-  "labs": {},
+  "labs": {
+    "00.L1": {
+      "status": "done",
+      "updatedAt": "2026-12-09T18:44:27.380Z"
+    }
+  },
   "log": [
     {
       "at": "2026-12-09T00:00:00Z",
@@ -72,6 +77,11 @@
       "at": "2026-12-09T18:39:37.101Z",
       "by": "dashboard",
       "event": "00.03 → Done (Python toolchain with uv)"
+    },
+    {
+      "at": "2026-12-09T18:44:27.380Z",
+      "by": "dashboard",
+      "event": "Lab 00.L1 → Done"
     }
   ],
   "work": {},
