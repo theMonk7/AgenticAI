@@ -296,7 +296,15 @@ a.pc-after:hover{color:var(--accent)}
 .gate-row input{margin:3px 0 0;width:15px;height:15px;accent-color:var(--accent)}
 .gate-row input:checked + span{color:var(--fg);text-decoration:line-through;text-decoration-color:var(--fg-3)}
 .pager a.go{border-color:var(--accent);background:var(--tint)}
-.upnext{padding-top:22px;border-top:1px solid var(--line);gap:12px}
+.upnext{gap:12px}
+.finish-lesson{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding:18px 20px;border:1px solid color-mix(in oklab,var(--accent) 30%,var(--line));background:var(--tint);border-radius:var(--r)}
+.finish-lesson.is-done{border-color:color-mix(in oklab,var(--ok) 35%,var(--line));background:color-mix(in oklab,var(--ok) 8%,var(--panel))}
+.fl-text{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.fl-text b{display:block;font-weight:600;font-size:14.5px}
+.fl-text > div > span{display:block;font-size:13px;color:var(--fg-2);margin-top:2px}
+.fl-check{width:26px;height:26px;border-radius:50%;background:var(--ok);color:var(--bg);display:grid;place-items:center;flex:none}
+.fl-check svg.i{width:15px;height:15px;stroke-width:2.6}
+.fl-acts{display:flex;gap:8px;flex-wrap:wrap}
 .prose .flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%{background:var(--tint)}100%{background:transparent}}
 @media (max-width:640px){ .finish{grid-template-columns:minmax(0,1fr)} }
@@ -704,6 +712,9 @@ async function vLesson(id) {
   const labs = labsAfter(m, id);
   const mini = m.miniProject && m.miniProject.after === id;
   const isLastInModule = m.topics[m.topics.length - 1] && m.topics[m.topics.length - 1].id === id;
+  const nextHref = labs.length ? `#/module/${encodeURIComponent(m.id)}#lab-${encodeURIComponent(labs[0].id)}`
+    : isLastInModule ? `#/module/${encodeURIComponent(m.id)}#finish`
+    : next ? `#/lesson/${encodeURIComponent(next.t.id)}` : null;
   const up = [
     ...labs.map(l => { const g = guideHref(l); const same = l.guide && l.guide.lesson === id;
       return `<div class="pcard"><div class="pc-head"><span class="pc-kind">Lab</span><span class="mono faint">${esc(l.id)}</span><span class="pc-title">${esc(l.title)}</span><span class="grow"></span>${statusCtl(l.id, lStatus(l.id), "lab")}</div>${l.description ? `<p class="pc-desc">${esc(l.description)}</p>` : ""}<div class="pc-foot"><span class="pc-after">${same ? "The steps are in the Guided lab section of this lesson" : "Do this lab now, before the next lesson"}</span>${g ? `<a class="btn ${same ? "" : "primary"}" href="${g}">${same ? "Jump to steps" : "Open instructions"}${ICON.arrow}</a>` : ""}</div></div>`; }),
@@ -714,9 +725,16 @@ async function vLesson(id) {
   <header>
     <div class="crumbs"><a href="#/roadmap">Roadmap</a><span>/</span><a href="#/module/${esc(m.id)}">${pad2(m.order)} · ${esc(m.title)}</a><span>/</span><span>${esc(id)}</span></div>
     <div class="reader-bar"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${statusCtl(id, st)}<a class="btn ghost" href="${esc(S.src.fileUrl(x.topic.lessonPath))}" target="_blank" rel="noopener">${ICON.ext}View on GitHub</a></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">${here ? "" : `<button class="btn" data-cp="${esc(id)}" data-mod="${esc(m.id)}">${ICON.pin}Set checkpoint</button>`}${st !== "done" ? `<button class="btn primary" data-done="${esc(id)}">${ICON.check}Mark done</button>` : ""}</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${here ? "" : `<button class="btn" data-cp="${esc(id)}" data-mod="${esc(m.id)}">${ICON.pin}Set checkpoint</button>`}</div></div>
   </header>
   <article class="prose">${body}</article>
+  <section class="finish-lesson ${st === "done" ? "is-done" : ""}">
+    ${st === "done"
+      ? `<div class="fl-text"><span class="fl-check">${ICON.check}</span><div><b>Lesson done</b><span>Marked done in progress.json. Change it with the status control at the top if you want to revisit it.</span></div></div>
+         ${nextHref ? `<a class="btn primary" href="${nextHref}">Continue${ICON.arrow}</a>` : ""}`
+      : `<div class="fl-text"><div><b>Finished ${esc(id)}?</b><span>Did the guided lab and can answer the knowledge check? Mark it done.</span></div></div>
+         <div class="fl-acts"><button class="btn" data-done="${esc(id)}">${ICON.check}Mark done</button>${nextHref ? `<button class="btn primary" data-done="${esc(id)}" data-then="${esc(nextHref)}">Mark done and continue${ICON.arrow}</button>` : ""}</div>`}
+  </section>
   <section class="sec upnext"><div class="label">Up next</div>
     ${up.join("")}
     <nav class="pager">${prev ? `<a href="#/lesson/${esc(prev.t.id)}"><span>Previous lesson</span><b>${esc(prev.t.id)} · ${esc(prev.t.title)}</b></a>` : "<span></span>"}${next ? `<a class="next" href="#/lesson/${esc(next.t.id)}"><span>${up.length ? "Then the next lesson" : "Next lesson"}</span><b>${esc(next.t.id)} · ${esc(next.t.title)}</b></a>` : ""}</nav>
@@ -882,7 +900,7 @@ document.addEventListener("click", e => {
   else if (t.dataset.act === "copy-cp") copy(checkpointPrompt((S.progress.checkpoint || {}).topic));
   else if (t.dataset.act === "done-advance") doneAndAdvance();
   else if (t.dataset.cp) { setCheckpoint(t.dataset.mod, t.dataset.cp, ""); if (tStatus(t.dataset.cp) === "todo") setTopic(t.dataset.cp, "in-progress"); }
-  else if (t.dataset.done) setTopic(t.dataset.done, "done");
+  else if (t.dataset.done) { setTopic(t.dataset.done, "done"); if (t.dataset.then) location.hash = t.dataset.then; }
   else if (t.dataset.lv) { filt.level = t.dataset.lv; store.set("tracker.filter", filt); render(); }
 });
 window.addEventListener("hashchange", render);
