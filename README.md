@@ -37,7 +37,7 @@ A Python course that takes you from beginner to building production-grade AI age
 | `10-ARCHITECTURE-DECISIONS/` | ADRs you write as you build |
 | `11-SETUP/` | Machine + API key + dashboard setup |
 | `12-TEMPLATES-TOOLKIT/` | Reusable, plug-anywhere modules (built during the course) |
-| `dashboard/` | Static progress dashboard (GitHub repo = database) |
+| `dashboard/` | Static progress dashboard (index.html = UI, core.js = GitHub data engine) |
 | `scripts/` | `build_docs.py` (regenerate READMEs) and `validate.py` (check data) |
 | `progress.json` | Your checkpoint + per-topic status (the dashboard writes this) |
 | `course-manifest.json` | Course meta, phases, levels, scan paths |
