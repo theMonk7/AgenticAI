@@ -1,0 +1,19 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-scheduled-agent",
+  "title": "Scheduled & Durable Agent Jobs",
+  "category": "automation",
+  "builtIn": "22-python-automation-durable-workflows",
+  "status": "planned",
+  "description": "Run agents on cron or events, with queues, idempotency keys, retries, a dead-letter queue and an optional Temporal workflow.",
+  "pluginPoints": [
+    "Add a job",
+    "Change schedule",
+    "Move to Temporal for durability"
+  ],
+  "stack": [
+    "apscheduler",
+    "arq",
+    "temporalio"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-personal-assistant",
+  "title": "Personal Assistant Kit",
+  "category": "integration",
+  "builtIn": "24-personal-agents-integrations",
+  "status": "planned",
+  "description": "OAuth connectors (Gmail, Calendar, Slack/Telegram, Notion, GitHub), a daily brief, inbox triage and notification routing with least-privilege scopes.",
+  "pluginPoints": [
+    "Add a connector",
+    "Add a scheduled routine",
+    "Change notification channel"
+  ],
+  "stack": [
+    "google-api-python-client",
+    "python-telegram-bot",
+    "slack-sdk"
+  ]
+}

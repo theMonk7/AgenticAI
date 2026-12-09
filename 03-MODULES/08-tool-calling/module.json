@@ -1,0 +1,139 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "08-tool-calling",
+  "order": 8,
+  "title": "Tool Calling & Safe Execution",
+  "phase": 2,
+  "level": "intermediate",
+  "estimatedHours": 14,
+  "contentStatus": "planned",
+  "summary": "Learn how models call functions and how to execute those calls safely. Covers the full tool-calling lifecycle, JSON Schema tool definitions, parallel tool calls and tool choice, hosted built-in tools (web search, file search, code execution, computer use), a typed tool registry, permissioning read vs write actions, idempotency, timeouts, audit logging, returning errors as observations, and sandboxed execution.",
+  "whyItMatters": "Tool calling is the moment an LLM stops talking and starts acting. Every agent is built on it, and almost every serious agent incident comes from unsafe tool execution.",
+  "prerequisites": ["03-async-concurrency", "05-model-providers-apis", "07-structured-outputs"],
+  "outcomes": [
+    "Can implement the full tool-calling loop on OpenAI and Gemini without a framework",
+    "Can define tools with precise schemas and descriptions models use correctly",
+    "Can build a tool registry with permission classes, approvals and audit logs",
+    "Can make side-effecting tools idempotent, time-bounded and retry-safe",
+    "Can decide when to use hosted built-in tools vs your own tools"
+  ],
+  "tools": ["openai", "google-genai>=2.3", "pydantic v2", "httpx", "tenacity", "sqlite3", "docker (sandbox, optional)"],
+  "topics": [
+    {
+      "id": "08.01",
+      "title": "The tool-calling lifecycle",
+      "concepts": ["tool definitions sent with the request", "model emits a function call (name + JSON args)", "your code executes", "tool result returned to the model", "loop until final answer", "call IDs"],
+      "whenToUse": "Whenever a model needs live data or must take actions beyond text.",
+      "build": "A minimal loop where a model calls `get_device_status(device_id)` and answers with the result.",
+      "lesson": null
+    },
+    {
+      "id": "08.02",
+      "title": "Defining tools: schemas, names and descriptions",
+      "concepts": ["JSON Schema parameters", "strict function schemas", "descriptive names", "descriptions as prompts", "argument constraints and enums", "generating schemas from Pydantic/type hints"],
+      "whenToUse": "Every time you expose a function to a model.",
+      "build": "Generate tool schemas from Pydantic models and compare call accuracy with vague vs precise descriptions.",
+      "lesson": null
+    },
+    {
+      "id": "08.03",
+      "title": "Tool calling on OpenAI and Gemini",
+      "concepts": ["Responses API function tools and function_call_output", "Gemini function declarations and function_result steps", "provider differences", "normalising calls in the gateway"],
+      "whenToUse": "When implementing tool use directly on provider APIs or extending your gateway.",
+      "build": "Add normalised tool-call support for both providers to your LLM gateway.",
+      "lesson": null
+    },
+    {
+      "id": "08.04",
+      "title": "Tool choice, parallel calls and multi-step loops",
+      "concepts": ["tool_choice auto/required/none/specific", "parallel tool calls", "sequential dependencies", "max iterations", "stopping conditions", "loop detection"],
+      "whenToUse": "When an assistant may need several tools, possibly at once, to answer.",
+      "build": "An assistant that checks status for multiple devices in parallel and then summarises.",
+      "lesson": null
+    },
+    {
+      "id": "08.05",
+      "title": "Hosted built-in tools",
+      "concepts": ["web search", "file search", "code execution / code interpreter", "computer use", "URL context (Gemini)", "remote MCP tools awareness", "pricing and data implications"],
+      "whenToUse": "When a provider-hosted tool solves the need faster than building one, and data policy allows it.",
+      "build": "Answer a question needing fresh info with hosted web search on both providers and compare citations.",
+      "lesson": null
+    },
+    {
+      "id": "08.06",
+      "title": "Building a typed tool registry",
+      "concepts": ["registry with metadata", "decorator registration", "input/output models", "versioning tools", "discovery and listing", "dependency injection into tools"],
+      "whenToUse": "As soon as you have more than a couple of tools or reuse tools across agents.",
+      "build": "A registry where tools declare schema, permission class, timeout and owner.",
+      "lesson": null
+    },
+    {
+      "id": "08.07",
+      "title": "Errors as observations and robust tool results",
+      "concepts": ["returning errors to the model", "actionable error messages", "result truncation", "structured results", "distinguishing retryable failures"],
+      "whenToUse": "Always; tools fail, and the model can often recover if told why.",
+      "build": "Make tools return structured errors and show the model self-correcting bad arguments.",
+      "lesson": null
+    },
+    {
+      "id": "08.08",
+      "title": "Permissions: read vs write, least privilege and approvals",
+      "concepts": ["capability classes (read, write, destructive)", "allow-lists per agent", "human approval gates", "scoped credentials", "user consent", "dry-run mode"],
+      "whenToUse": "Whenever a tool changes state: sending email, wiping a device, editing records.",
+      "build": "Require approval for a `lock_device` tool and auto-allow `get_device_status`.",
+      "lesson": null
+    },
+    {
+      "id": "08.09",
+      "title": "Idempotency, timeouts and retries for side effects",
+      "concepts": ["idempotency keys", "at-least-once vs exactly-once", "timeouts per tool", "safe retries", "compensating actions", "duplicate detection"],
+      "whenToUse": "For every side-effecting tool, especially in loops and resumable workflows.",
+      "build": "An idempotent `create_ticket` tool that never creates duplicates on retry.",
+      "lesson": null
+    },
+    {
+      "id": "08.10",
+      "title": "Audit logging and traceability",
+      "concepts": ["who/what/when/args/result", "redacting sensitive args", "append-only audit store", "linking to run IDs", "replaying an incident"],
+      "whenToUse": "In any system where tools act on real data or users.",
+      "build": "An append-only SQLite audit log for all tool executions.",
+      "lesson": null
+    },
+    {
+      "id": "08.11",
+      "title": "Sandboxed code and command execution",
+      "concepts": ["never exec untrusted code in-process", "containers and resource limits", "network egress control", "filesystem isolation", "hosted code execution vs self-hosted sandboxes"],
+      "whenToUse": "When a model generates code or shell commands that must run.",
+      "build": "Run model-generated Python in a locked-down container with CPU/memory/time limits.",
+      "lesson": null
+    },
+    {
+      "id": "08.12",
+      "title": "Tool design guidelines and anti-patterns",
+      "concepts": ["fewer, well-scoped tools", "avoiding overlapping tools", "token-efficient results", "pagination in tools", "tool count vs accuracy", "naming conventions"],
+      "whenToUse": "When designing toolsets for agents and MCP servers.",
+      "build": "Refactor a bloated 15-tool set into 6 clearer tools and measure accuracy.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "08.L1", "title": "Raw tool loop on both providers", "description": "Implement a framework-free tool-calling loop with three device-management tools on OpenAI and Gemini, including parallel calls and max-iteration limits." },
+    { "id": "08.L2", "title": "Safe tool registry", "description": "Build a registry with permission classes, approval prompts for write tools, timeouts, idempotency keys and an audit log; test each safety property." },
+    { "id": "08.L3", "title": "Sandbox runner", "description": "Execute model-generated analysis code on a CSV inside a resource-limited container and return results as a tool observation." }
+  ],
+  "assignment": "Build an 'IT ops assistant' with at least five tools (mix of read and write) on your gateway. Demonstrate approval gates, idempotent retries, structured errors the model recovers from, and a complete audit trail for one conversation.",
+  "miniProject": { "title": "Safe tool-using assistant", "description": "A reusable tool registry + execution engine (schemas, permissions, approvals, timeouts, idempotency, audit, sandbox) powering a CLI assistant for device and ticket operations. It becomes the base tool layer for agents and MCP servers." },
+  "templates": ["tpl-tool-registry"],
+  "qualityGate": [
+    "No write/destructive tool executes without passing a permission check (tested)",
+    "Retrying a side-effecting tool never duplicates the effect (tested with idempotency keys)",
+    "Every tool call appears in the audit log with redacted arguments",
+    "Agent loop has a max-iteration limit and loop detection"
+  ],
+  "references": [
+    { "title": "OpenAI platform docs", "url": "https://platform.openai.com/docs" },
+    { "title": "Gemini API docs", "url": "https://ai.google.dev/gemini-api/docs" },
+    { "title": "JSON Schema", "url": "https://json-schema.org" },
+    { "title": "OWASP GenAI Security Project", "url": "https://genai.owasp.org" }
+  ]
+}

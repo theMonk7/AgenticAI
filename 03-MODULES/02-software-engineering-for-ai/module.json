@@ -1,0 +1,140 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "02-software-engineering-for-ai",
+  "order": 2,
+  "title": "Software Engineering Foundations for AI Systems",
+  "phase": 1,
+  "level": "beginner",
+  "estimatedHours": 14,
+  "contentStatus": "planned",
+  "summary": "Learn to structure AI projects so they stay maintainable: project layout, configuration with pydantic-settings, dependency injection, the design patterns that recur in every agent system (adapter, strategy, registry, pipeline, repository), testing with pytest including mocking LLMs, linting and type checking, CLIs with Typer, structured logging, git workflow and architecture decision records.",
+  "whyItMatters": "LLM calls are non-deterministic and expensive, so AI code that is not modular and testable quickly becomes impossible to change safely. These patterns are what make templates reusable across projects.",
+  "prerequisites": ["01-python-for-ai"],
+  "outcomes": [
+    "Can scaffold a project with src layout, config, logging, tests and CLI in minutes",
+    "Can apply adapter, strategy, registry and pipeline patterns to AI components",
+    "Can test LLM-dependent code deterministically using fakes and recorded responses",
+    "Can configure an app for dev/test/prod purely through environment and config files",
+    "Can document architectural trade-offs in ADRs"
+  ],
+  "tools": ["uv", "pydantic-settings", "pytest", "pytest-mock", "respx", "ruff", "pyright or mypy", "typer", "structlog", "pre-commit"],
+  "topics": [
+    {
+      "id": "02.01",
+      "title": "Project layout for AI applications",
+      "concepts": ["src layout", "domain vs infrastructure folders", "prompts as files", "tests mirror structure", "scripts vs library code", "README and .env.example"],
+      "whenToUse": "At the start of every project and whenever a single script grows past ~200 lines.",
+      "build": "Scaffold the reusable project skeleton you will copy into every later project.",
+      "lesson": null
+    },
+    {
+      "id": "02.02",
+      "title": "Configuration with pydantic-settings",
+      "concepts": ["BaseSettings", "env vars and .env files", "nested settings", "SecretStr", "per-environment config", "validation at startup", "12-factor config"],
+      "whenToUse": "Whenever behaviour must change between environments without code changes, such as model IDs, URLs and limits.",
+      "build": "A typed Settings class with provider keys, a model registry section and fail-fast validation.",
+      "lesson": null
+    },
+    {
+      "id": "02.03",
+      "title": "Dependency injection and composition roots",
+      "concepts": ["constructor injection", "composition root", "factories", "avoiding global singletons", "swappable dependencies", "FastAPI Depends preview"],
+      "whenToUse": "When components (LLM client, vector store, tools) must be swapped for fakes in tests or other providers in prod.",
+      "build": "Wire an app where the LLM client is injected, then swap a fake in for tests.",
+      "lesson": null
+    },
+    {
+      "id": "02.04",
+      "title": "Adapter and Strategy patterns",
+      "concepts": ["adapter wraps a vendor API", "strategy selects behaviour at runtime", "common interface (Protocol)", "provider-neutral design", "capability flags"],
+      "whenToUse": "When integrating multiple vendors (OpenAI, Gemini, Ollama) or multiple algorithms (chunkers, retrievers).",
+      "build": "Two adapters behind one `ChatProvider` interface, selected by config.",
+      "lesson": null
+    },
+    {
+      "id": "02.05",
+      "title": "Registry, Plugin and Factory patterns",
+      "concepts": ["registry dict", "decorator-based registration", "plugin discovery via entry points", "factory functions", "name-to-implementation mapping"],
+      "whenToUse": "For tool catalogs, prompt libraries, model registries and anything users extend by name.",
+      "build": "A plugin registry where new tools register themselves and are listed by a CLI.",
+      "lesson": null
+    },
+    {
+      "id": "02.06",
+      "title": "Pipeline and Repository patterns",
+      "concepts": ["pipeline stages", "composable steps", "repository abstracts storage", "unit of work", "separating I/O from logic", "pure functions for testability"],
+      "whenToUse": "For ingestion/ETL, RAG flows and persistence where storage technology may change.",
+      "build": "A ticket-processing pipeline (parse → classify → store) with an in-memory and SQLite repository.",
+      "lesson": null
+    },
+    {
+      "id": "02.07",
+      "title": "Testing with pytest",
+      "concepts": ["test functions and assertions", "fixtures and scopes", "parametrize", "tmp_path", "markers", "coverage", "arrange-act-assert"],
+      "whenToUse": "For every module; tests are the safety net that lets you refactor agent code.",
+      "build": "A parametrized test suite for the ticket pipeline with fixtures.",
+      "lesson": null
+    },
+    {
+      "id": "02.08",
+      "title": "Testing LLM-dependent code",
+      "concepts": ["fake/stub LLM clients", "mocking with pytest-mock", "HTTP mocking with respx", "recorded responses (cassettes)", "golden files", "contract tests for schemas", "separating unit tests from live tests"],
+      "whenToUse": "Whenever code calls a model; unit tests must be fast, free and deterministic.",
+      "build": "Test a classifier that uses an LLM by injecting a fake model and recording one live response as a fixture.",
+      "lesson": null
+    },
+    {
+      "id": "02.09",
+      "title": "Code quality: Ruff, type checking and pre-commit",
+      "concepts": ["ruff lint and format", "rule selection", "pyright/mypy strictness", "pre-commit hooks", "CI-friendly checks", "fixing vs ignoring"],
+      "whenToUse": "On every commit; catching errors before runtime saves expensive debugging later.",
+      "build": "A pre-commit config running ruff, a type checker and a secret scanner.",
+      "lesson": null
+    },
+    {
+      "id": "02.10",
+      "title": "Command-line interfaces with Typer",
+      "concepts": ["commands and subcommands", "options and arguments", "type-driven parsing", "rich output", "exit codes", "CLI as a test harness"],
+      "whenToUse": "To give scripts, agents and admin tasks a clean, discoverable interface.",
+      "build": "A `course` CLI with commands to run labs, list tools and show config.",
+      "lesson": null
+    },
+    {
+      "id": "02.11",
+      "title": "Structured logging and correlation IDs",
+      "concepts": ["structlog", "key-value logs", "request/run IDs", "context variables", "log sampling", "logs vs traces vs metrics preview"],
+      "whenToUse": "When you need to follow one agent run or request across many functions and services.",
+      "build": "Add run-ID-correlated structured logs to the ticket pipeline.",
+      "lesson": null
+    },
+    {
+      "id": "02.12",
+      "title": "Git workflow, code review and ADRs",
+      "concepts": ["feature branches", "small commits", "pull requests", "conventional commits", "architecture decision records", "changelogs"],
+      "whenToUse": "To make decisions traceable and changes reviewable, especially as projects grow.",
+      "build": "Write your first ADR choosing between two vector stores and open a PR against your repo.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "02.L1", "title": "Reusable project skeleton", "description": "Build the course project skeleton: src layout, pydantic-settings config, structlog logging, Typer CLI, pytest, ruff, pre-commit and .env.example." },
+    { "id": "02.L2", "title": "Provider-swappable classifier", "description": "Implement an IT-ticket classifier behind a ChatProvider interface with a fake provider for tests and a real provider selected via config." },
+    { "id": "02.L3", "title": "Testing LLM code", "description": "Write unit tests with fakes, an HTTP-mocked test with respx, and one opt-in live test marked so it is skipped by default." }
+  ],
+  "assignment": "Take the Module 01 mini-project and restructure it using the skeleton, adding DI, a repository, config-driven behaviour and at least 15 tests. Write one ADR explaining a trade-off you made.",
+  "miniProject": { "title": "Ticket triage service core", "description": "A testable core library that ingests IT support tickets, classifies them with a pluggable model provider (fake by default), stores results through a repository, and exposes a Typer CLI. This becomes the base for later modules." },
+  "templates": ["tpl-project-skeleton", "tpl-config-secrets"],
+  "qualityGate": [
+    "Unit test suite runs in under 5 seconds with zero network calls",
+    "Switching provider requires only a config/env change",
+    "Pre-commit passes: ruff, type check and secret scan",
+    "At least one ADR exists and explains alternatives considered"
+  ],
+  "references": [
+    { "title": "pytest documentation", "url": "https://docs.pytest.org" },
+    { "title": "Pydantic documentation", "url": "https://docs.pydantic.dev/latest/" },
+    { "title": "Ruff documentation", "url": "https://docs.astral.sh/ruff/" },
+    { "title": "Typer documentation", "url": "https://typer.tiangolo.com" },
+    { "title": "uv documentation", "url": "https://docs.astral.sh/uv/" }
+  ]
+}

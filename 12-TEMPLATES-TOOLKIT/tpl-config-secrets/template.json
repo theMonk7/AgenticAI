@@ -1,0 +1,18 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-config-secrets",
+  "title": "Config & Secrets",
+  "category": "foundation",
+  "builtIn": "02-software-engineering-for-ai",
+  "status": "planned",
+  "description": "Typed settings loaded from env/.env with validation, per-environment profiles and secret redaction in logs.",
+  "pluginPoints": [
+    "Add a field to Settings",
+    "Swap .env for a secrets manager",
+    "Inject settings via dependency"
+  ],
+  "stack": [
+    "pydantic-settings",
+    "python-dotenv"
+  ]
+}

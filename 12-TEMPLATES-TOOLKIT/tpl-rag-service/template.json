@@ -1,0 +1,19 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-rag-service",
+  "title": "RAG Service",
+  "category": "rag",
+  "builtIn": "11-advanced-agentic-rag",
+  "status": "planned",
+  "description": "Retrieval (hybrid + rerank) plus a grounded, cited answer generator with an eval hook. Exposed as a function, a tool and an API.",
+  "pluginPoints": [
+    "Plug any retriever",
+    "Add query rewriting",
+    "Expose as tool to agents"
+  ],
+  "stack": [
+    "langchain",
+    "rank-bm25",
+    "ragas"
+  ]
+}

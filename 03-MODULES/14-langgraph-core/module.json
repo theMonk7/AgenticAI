@@ -1,0 +1,139 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "14-langgraph-core",
+  "order": 14,
+  "title": "LangGraph Core: Stateful Graphs",
+  "phase": 4,
+  "level": "intermediate",
+  "estimatedHours": 16,
+  "contentStatus": "planned",
+  "summary": "Learn LangGraph (1.2.x) as a low-level orchestration runtime: typed state, reducers, nodes and edges, conditional routing, loops, map-reduce with the Send API, Command for combined updates and routing, prebuilt ToolNode and ReAct agents, the Functional API, streaming modes, visualization and testing.",
+  "whyItMatters": "Real agents need explicit, inspectable control flow: loops with limits, branches, parallel fan-out and deterministic steps mixed with LLM decisions. LangGraph makes that flow a graph you can test, visualize, stream and later persist.",
+  "prerequisites": ["12-agent-patterns-from-scratch", "13-langchain"],
+  "outcomes": [
+    "Can model a workflow or agent as typed state, nodes and edges",
+    "Can choose correct reducers for concurrent state updates",
+    "Can implement routing, loops and map-reduce fan-out",
+    "Can build a ReAct agent both with prebuilts and by hand in LangGraph",
+    "Can unit test individual nodes and full graph runs"
+  ],
+  "tools": ["langgraph 1.2.x", "langchain 1.x", "pydantic v2", "pytest", "langsmith"],
+  "topics": [
+    {
+      "id": "14.01",
+      "title": "The graph mental model: state, nodes, edges",
+      "concepts": ["StateGraph", "node as function of state", "edges", "START and END", "compile()", "super-steps"],
+      "whenToUse": "When you need explicit, inspectable control flow instead of a free-running agent loop.",
+      "build": "A 3-node graph that validates, enriches and routes a support ticket.",
+      "lesson": null
+    },
+    {
+      "id": "14.02",
+      "title": "Typed state: TypedDict, dataclasses and Pydantic",
+      "concepts": ["state schema", "TypedDict vs Pydantic", "input/output schemas", "private state", "partial updates", "state validation"],
+      "whenToUse": "Every graph; the state schema is the contract between nodes.",
+      "build": "A TicketState schema with separate input, output and internal fields.",
+      "lesson": null
+    },
+    {
+      "id": "14.03",
+      "title": "Reducers and messages state",
+      "concepts": ["reducer functions", "Annotated state keys", "operator.add", "add_messages", "MessagesState", "overwrite vs append semantics"],
+      "whenToUse": "Whenever more than one node writes the same key or you keep chat history.",
+      "build": "A graph where parallel nodes append findings without overwriting each other.",
+      "lesson": null
+    },
+    {
+      "id": "14.04",
+      "title": "Conditional edges and routing",
+      "concepts": ["add_conditional_edges", "router functions", "path maps", "LLM-driven routing", "deterministic guards", "default routes"],
+      "whenToUse": "When the next step depends on data or an LLM decision.",
+      "build": "A triage graph routing tickets to enrollment, compliance or escalation branches.",
+      "lesson": null
+    },
+    {
+      "id": "14.05",
+      "title": "Loops, cycles and recursion limits",
+      "concepts": ["cycles", "loop exit conditions", "recursion_limit", "GraphRecursionError", "counters in state", "remaining steps"],
+      "whenToUse": "For retry, refine and agent loops that must terminate safely.",
+      "build": "A draft-review-revise loop that stops on approval or after N iterations.",
+      "lesson": null
+    },
+    {
+      "id": "14.06",
+      "title": "Parallel branches and map-reduce with Send",
+      "concepts": ["fan-out / fan-in", "Send API", "dynamic parallelism", "join semantics", "deferred nodes", "parallel error behavior"],
+      "whenToUse": "When the number of parallel subtasks is known only at runtime.",
+      "build": "A graph that fans out one analysis per device in a group and reduces into a fleet report.",
+      "lesson": null
+    },
+    {
+      "id": "14.07",
+      "title": "Command: update state and route together",
+      "concepts": ["Command(update, goto)", "routing from inside nodes", "graph=Command.PARENT", "edgeless graphs", "Command vs conditional edges", "handoff foundations"],
+      "whenToUse": "When a node must decide the next node and update state in one step.",
+      "build": "A node that classifies severity and jumps straight to the paging or queueing node.",
+      "lesson": null
+    },
+    {
+      "id": "14.08",
+      "title": "Tools in graphs: ToolNode and the ReAct agent",
+      "concepts": ["bind_tools", "ToolNode", "tools_condition", "prebuilt ReAct agent", "hand-written agent graph", "tool error handling"],
+      "whenToUse": "When the graph includes an LLM that chooses tools.",
+      "build": "A hand-written agent graph equivalent to your Module 12 loop, then the prebuilt version for comparison.",
+      "lesson": null
+    },
+    {
+      "id": "14.09",
+      "title": "The Functional API: @entrypoint and @task",
+      "concepts": ["@entrypoint", "@task", "futures", "plain control flow", "Functional vs Graph API", "mixing both"],
+      "whenToUse": "When ordinary Python control flow is clearer than drawing a graph.",
+      "build": "Re-implement the triage workflow with the Functional API and compare readability.",
+      "lesson": null
+    },
+    {
+      "id": "14.10",
+      "title": "Streaming modes",
+      "concepts": ["stream_mode values/updates/messages/custom/debug", "token streaming from nodes", "custom progress events", "multiple stream modes", "async streaming", "subgraph streaming"],
+      "whenToUse": "Whenever users or UIs need live progress from a graph.",
+      "build": "A CLI that shows node progress, tokens and custom status messages during a run.",
+      "lesson": null
+    },
+    {
+      "id": "14.11",
+      "title": "Visualizing and debugging graphs",
+      "concepts": ["get_graph().draw_mermaid()", "LangSmith traces", "state inspection per step", "debug stream mode", "common wiring errors", "LangGraph Studio overview"],
+      "whenToUse": "When a graph behaves unexpectedly or you need to explain it to others.",
+      "build": "Mermaid diagrams of every lab graph committed beside the code, plus one debugged wiring bug.",
+      "lesson": null
+    },
+    {
+      "id": "14.12",
+      "title": "Testing graphs",
+      "concepts": ["unit testing nodes", "fake/mocked models", "testing routers", "end-to-end graph tests", "snapshot of state transitions", "deterministic seeds"],
+      "whenToUse": "For every graph that will run unattended or be changed by others.",
+      "build": "A pytest suite covering each node, each route and one full run with mocked LLM responses.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "14.L1", "title": "Ticket triage graph", "description": "Build a typed StateGraph with validation, classification, conditional routing, a bounded revise loop and full node-level tests." },
+    { "id": "14.L2", "title": "Fleet analysis map-reduce", "description": "Use Send to analyze a variable number of device log bundles in parallel and reduce findings with a proper reducer; stream progress to the console." },
+    { "id": "14.L3", "title": "Hand-built ReAct graph", "description": "Implement a ReAct agent graph by hand, compare it to the prebuilt agent, and document differences in state and traces." }
+  ],
+  "assignment": "Design and implement a LangGraph workflow for 'device compliance investigation' with at least one conditional route, one loop with a limit, one parallel fan-out and tests for every node and route. Include its Mermaid diagram.",
+  "miniProject": {
+    "title": "LangGraph ReAct agent template",
+    "description": "A reusable tpl-langgraph-react: typed state, configurable model and tools, hand-written agent graph, streaming, recursion safety and a test harness with mocked models."
+  },
+  "templates": ["tpl-langgraph-react"],
+  "qualityGate": [
+    "Can draw the state, nodes and edges for a described workflow before coding",
+    "Parallel writes use reducers and a test proves no lost updates",
+    "Every loop has an explicit exit and a recursion-limit test",
+    "Graph test suite runs without network access"
+  ],
+  "references": [
+    { "title": "LangGraph docs", "url": "https://docs.langchain.com" }
+  ]
+}

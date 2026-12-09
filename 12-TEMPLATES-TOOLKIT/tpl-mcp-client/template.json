@@ -1,0 +1,18 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-mcp-client",
+  "title": "MCP Client Adapter",
+  "category": "protocols",
+  "builtIn": "19-mcp",
+  "status": "planned",
+  "description": "Connect any agent (LangGraph, OpenAI, Gemini) to one or many MCP servers, with tool filtering and approval.",
+  "pluginPoints": [
+    "Allow-list tools",
+    "Multi-server config",
+    "Convert to framework tools"
+  ],
+  "stack": [
+    "mcp",
+    "langchain-mcp-adapters"
+  ]
+}

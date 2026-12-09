@@ -1,0 +1,19 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-langgraph-hitl-workflow",
+  "title": "Durable HITL Workflow",
+  "category": "agents",
+  "builtIn": "15-langgraph-advanced",
+  "status": "planned",
+  "description": "Checkpointed workflow with interrupt-for-approval, resume, idempotent side effects and Postgres/SQLite persistence.",
+  "pluginPoints": [
+    "Mark a node as needing approval",
+    "Swap checkpointer",
+    "Resume from any thread id"
+  ],
+  "stack": [
+    "langgraph>=1.2",
+    "langgraph-checkpoint-postgres",
+    "langgraph-checkpoint-sqlite"
+  ]
+}

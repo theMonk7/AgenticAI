@@ -1,0 +1,19 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-observability",
+  "title": "Observability Kit",
+  "category": "ops",
+  "builtIn": "28-observability-llmops",
+  "status": "planned",
+  "description": "OpenTelemetry GenAI tracing plus Langfuse/LangSmith exporters, PII-safe logging, and cost and latency dashboards.",
+  "pluginPoints": [
+    "Switch backend",
+    "Add custom spans",
+    "Redaction rules"
+  ],
+  "stack": [
+    "opentelemetry-sdk",
+    "langfuse",
+    "langsmith"
+  ]
+}

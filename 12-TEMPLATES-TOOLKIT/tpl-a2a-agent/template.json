@@ -1,0 +1,17 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-a2a-agent",
+  "title": "A2A Agent",
+  "category": "protocols",
+  "builtIn": "20-a2a-interoperability",
+  "status": "planned",
+  "description": "Expose an agent as an A2A server (agent card, tasks, streaming) and call remote A2A agents as tools.",
+  "pluginPoints": [
+    "Wrap any agent",
+    "Publish agent card",
+    "Remote agent as tool"
+  ],
+  "stack": [
+    "a2a-sdk"
+  ]
+}

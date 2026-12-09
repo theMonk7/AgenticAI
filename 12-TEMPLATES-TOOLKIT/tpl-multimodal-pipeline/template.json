@@ -1,0 +1,19 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-multimodal-pipeline",
+  "title": "Multimodal Pipeline",
+  "category": "multimodal",
+  "builtIn": "25-multimodal",
+  "status": "planned",
+  "description": "Image, PDF, audio and video in, structured data out. Includes media preprocessing, token/cost control and multimodal embeddings.",
+  "pluginPoints": [
+    "Swap output schema",
+    "Add a modality",
+    "Batch processing"
+  ],
+  "stack": [
+    "google-genai",
+    "openai",
+    "pillow"
+  ]
+}

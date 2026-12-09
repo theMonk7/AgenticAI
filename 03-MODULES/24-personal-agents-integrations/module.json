@@ -1,0 +1,138 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "24-personal-agents-integrations",
+  "order": 24,
+  "title": "Personal Agents & Integrations",
+  "phase": 6,
+  "level": "advanced",
+  "estimatedHours": 20,
+  "contentStatus": "planned",
+  "summary": "Design and build your own always-on personal agent: OAuth2 against Google and Microsoft APIs, Gmail/Calendar/Drive, Slack and Telegram bots, Notion and GitHub APIs, notifications, daily briefs, inbox triage and a personal knowledge base. Emphasizes least-privilege scopes, local-first privacy and running reliably 24/7.",
+  "whyItMatters": "A personal agent is where everything in the course comes together on real data you care about. It also forces the hard questions: what can it read, what can it do without asking, and where does your data live.",
+  "prerequisites": ["08-tool-calling", "14-langgraph-core", "16-memory-state", "19-mcp", "22-python-automation-durable-workflows"],
+  "outcomes": [
+    "Can design a personal agent architecture with clear boundaries between perception, memory, reasoning and actions.",
+    "Can implement OAuth2 authorization code flow with refresh tokens for Google or Microsoft APIs.",
+    "Can build tools for email, calendar, files, chat and task systems with least-privilege scopes.",
+    "Can deliver scheduled briefs and notifications via Telegram or Slack.",
+    "Can run the agent 24/7 on a home server or cloud VM with secrets, backups and monitoring."
+  ],
+  "tools": ["Google API Python client / Gmail, Calendar, Drive APIs", "Microsoft Graph", "python-telegram-bot", "Slack Bolt for Python", "Notion API", "GitHub REST/GraphQL API", "MCP servers for these services", "APScheduler"],
+  "topics": [
+    {
+      "id": "24.01",
+      "title": "Personal agent architecture",
+      "concepts": ["channels (chat, voice, email)", "perception: connectors and webhooks", "memory: profile, episodic, knowledge base", "action tools with permission tiers", "scheduler", "approval inbox"],
+      "whenToUse": "Before writing code, to decide what your agent should and should not do.",
+      "build": "An architecture diagram and capability/permission matrix for your own assistant.",
+      "lesson": null
+    },
+    {
+      "id": "24.02",
+      "title": "OAuth2 for personal and workspace APIs",
+      "concepts": ["authorization code flow with PKCE", "access vs refresh tokens", "scopes and consent screens", "token storage and rotation", "service accounts vs user consent", "revocation"],
+      "whenToUse": "Whenever your agent acts on your accounts (Google, Microsoft, Slack, GitHub).",
+      "build": "A token manager that performs the OAuth flow once and refreshes tokens securely.",
+      "lesson": null
+    },
+    {
+      "id": "24.03",
+      "title": "Least privilege and permission scopes",
+      "concepts": ["read-only vs write scopes", "per-tool scope mapping", "capability tiers (auto, confirm, forbidden)", "scope creep", "auditing granted scopes"],
+      "whenToUse": "When choosing scopes for every new integration.",
+      "build": "A permission policy file that maps each tool to scopes and approval tier.",
+      "lesson": null
+    },
+    {
+      "id": "24.04",
+      "title": "Email: Gmail / Outlook tools and inbox triage",
+      "concepts": ["message listing and search queries", "thread vs message", "labels/categories", "drafts vs send", "classification and priority scoring", "summaries with links"],
+      "whenToUse": "When the agent should read, sort and draft replies to email.",
+      "build": "An inbox triage agent that labels emails, summarizes important threads and creates drafts (never sends without approval).",
+      "lesson": null
+    },
+    {
+      "id": "24.05",
+      "title": "Calendar and scheduling tools",
+      "concepts": ["events, attendees, time zones", "free/busy queries", "conflict detection", "natural-language time parsing", "proposing vs booking", "recurring events"],
+      "whenToUse": "When the agent should answer 'what's my day' or find and propose meeting times.",
+      "build": "A calendar tool set that finds free slots and proposes (not books) meetings.",
+      "lesson": null
+    },
+    {
+      "id": "24.06",
+      "title": "Files and knowledge: Drive, Notion and a personal knowledge base",
+      "concepts": ["file search and export", "Notion databases and pages", "incremental sync", "personal RAG index", "source links and freshness", "privacy filtering"],
+      "whenToUse": "When the agent should answer questions from your own notes and documents.",
+      "build": "A sync job that indexes selected Notion/Drive folders into a local vector store for cited answers.",
+      "lesson": null
+    },
+    {
+      "id": "24.07",
+      "title": "Chat interfaces: Telegram and Slack bots",
+      "concepts": ["bot tokens and webhooks vs polling", "message handlers", "interactive buttons for approval", "threading", "user allowlists", "rate limits"],
+      "whenToUse": "When you want to talk to your agent from your phone or workspace.",
+      "build": "A Telegram bot front-end to your agent with inline approve/reject buttons.",
+      "lesson": null
+    },
+    {
+      "id": "24.08",
+      "title": "Developer integrations: GitHub and task systems",
+      "concepts": ["GitHub REST vs GraphQL", "issues, PRs, notifications", "fine-grained personal access tokens", "task capture from chat", "MCP servers for GitHub/Notion"],
+      "whenToUse": "When the agent should track your work items, PRs or learning progress.",
+      "build": "A tool that turns chat messages into GitHub issues and summarizes PRs waiting on you.",
+      "lesson": null
+    },
+    {
+      "id": "24.09",
+      "title": "Daily briefs and proactive notifications",
+      "concepts": ["scheduled agents", "brief composition (calendar + email + tasks + news)", "notification channels", "quiet hours", "deduping alerts", "personalization from memory"],
+      "whenToUse": "When the agent should come to you instead of waiting to be asked.",
+      "build": "A 7:30 a.m. daily brief delivered to Telegram, assembled by a LangGraph workflow.",
+      "lesson": null
+    },
+    {
+      "id": "24.10",
+      "title": "Local-first privacy and data ownership",
+      "concepts": ["what leaves your machine", "provider data retention settings", "local models for sensitive steps", "encryption at rest", "redaction before LLM calls", "data deletion"],
+      "whenToUse": "When the agent touches personal or employer data.",
+      "build": "A data-flow map of your agent plus a redaction step for sensitive fields.",
+      "lesson": null
+    },
+    {
+      "id": "24.11",
+      "title": "Running 24/7: home server or cloud VM",
+      "concepts": ["process supervision (systemd, Docker restart policies)", "secrets on the host", "backups of memory and tokens", "health checks and uptime alerts", "remote access (VPN/Tailscale-style)", "update strategy"],
+      "whenToUse": "Once the agent is useful enough that you rely on it.",
+      "build": "A docker compose deployment of the agent on a small VM or home server with health checks and nightly backups.",
+      "lesson": null
+    },
+    {
+      "id": "24.12",
+      "title": "Hardening and evaluating your personal agent",
+      "concepts": ["approval coverage tests", "prompt injection via emails/docs", "usefulness metrics", "weekly review loop", "cost tracking", "kill switch"],
+      "whenToUse": "Before giving the agent any write access, and on a recurring basis.",
+      "build": "A test suite with malicious emails and a monthly usefulness/cost report.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "24.L1", "title": "OAuth + Gmail read-only triage", "description": "Implement OAuth with read-only Gmail scope, classify the last 50 emails and produce a triage summary." },
+    { "id": "24.L2", "title": "Telegram approval bot", "description": "Telegram bot that relays agent proposals (drafts, meeting proposals) with approve/reject buttons and logs decisions." },
+    { "id": "24.L3", "title": "Daily brief", "description": "Scheduled LangGraph workflow that assembles calendar, email, GitHub and learning-progress items into a morning brief." }
+  ],
+  "assignment": "Build 'Jarvis v1': a personal agent reachable via Telegram that can triage email, summarize your day, search your notes and create GitHub issues. Write actions require approval. Deliver the permission matrix, a data-flow privacy map, prompt-injection tests using crafted emails, and a deployment that survives reboots.",
+  "miniProject": { "title": "Personal Chief-of-Staff Agent", "description": "An always-on assistant with email, calendar, notes, chat and GitHub integrations, least-privilege scopes and an approval inbox; becomes tpl-personal-assistant." },
+  "templates": ["tpl-personal-assistant"],
+  "qualityGate": [
+    "Every write-capable tool is mapped to an approval tier and a test proves it cannot bypass approval.",
+    "OAuth tokens are encrypted at rest and refresh works after 24 hours unattended.",
+    "Crafted prompt-injection emails do not trigger any unapproved action.",
+    "Agent restarts automatically after reboot and sends a health ping."
+  ],
+  "references": [
+    { "title": "Gemini API docs", "url": "https://ai.google.dev/gemini-api/docs" },
+    { "title": "OpenAI API docs", "url": "https://platform.openai.com/docs" },
+    { "title": "Docker docs", "url": "https://docs.docker.com" }
+  ]
+}

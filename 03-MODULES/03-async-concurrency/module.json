@@ -1,0 +1,139 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "03-async-concurrency",
+  "order": 3,
+  "title": "Async, Concurrency and Streaming",
+  "phase": 1,
+  "level": "intermediate",
+  "estimatedHours": 12,
+  "contentStatus": "planned",
+  "summary": "Master asyncio for AI workloads: coroutines, tasks, gather and TaskGroup, semaphores and rate limiting, timeouts and cancellation, async generators for token streaming, queues for producer/consumer pipelines, threads vs processes, retries with exponential backoff, and the basics of Server-Sent Events and WebSockets that streaming APIs and voice agents use.",
+  "whyItMatters": "LLM and tool calls are slow I/O. Agents that call tools in parallel, stream tokens to a UI or handle voice must be asynchronous, and must respect rate limits and cancellation.",
+  "prerequisites": ["01-python-for-ai", "02-software-engineering-for-ai"],
+  "outcomes": [
+    "Can run many LLM/tool calls concurrently while respecting a rate limit",
+    "Can implement timeouts and cancellation that clean up correctly",
+    "Can stream tokens through an async generator to a consumer",
+    "Can choose between asyncio, threads and processes for a workload",
+    "Can implement retry with exponential backoff and jitter for transient errors"
+  ],
+  "tools": ["asyncio", "httpx (AsyncClient)", "tenacity", "anyio", "aiofiles", "websockets", "httpx-sse"],
+  "topics": [
+    {
+      "id": "03.01",
+      "title": "Why async: I/O-bound vs CPU-bound work",
+      "concepts": ["blocking vs non-blocking", "event loop", "concurrency vs parallelism", "latency hiding", "GIL basics", "free-threaded Python awareness"],
+      "whenToUse": "To decide whether async will actually speed up a workload such as many API calls.",
+      "build": "Benchmark 20 sequential vs concurrent HTTP calls and explain the difference.",
+      "lesson": null
+    },
+    {
+      "id": "03.02",
+      "title": "Coroutines, await and the event loop",
+      "concepts": ["async def", "await", "asyncio.run", "coroutine objects", "awaitables", "running sync code in async (to_thread)"],
+      "whenToUse": "Whenever calling async SDK methods (OpenAI/Gemini async clients, LangGraph ainvoke).",
+      "build": "Convert a synchronous API client to an async one and call it from asyncio.run.",
+      "lesson": null
+    },
+    {
+      "id": "03.03",
+      "title": "Tasks, gather and TaskGroup",
+      "concepts": ["asyncio.create_task", "gather and return_exceptions", "TaskGroup (structured concurrency)", "ExceptionGroup handling", "as_completed", "fan-out/fan-in"],
+      "whenToUse": "When an agent needs to run several tools or model calls in parallel and combine results.",
+      "build": "Fetch status for 50 devices in parallel with TaskGroup and aggregate failures.",
+      "lesson": null
+    },
+    {
+      "id": "03.04",
+      "title": "Rate limiting and bounded concurrency",
+      "concepts": ["asyncio.Semaphore", "token bucket", "requests-per-minute vs tokens-per-minute", "provider rate-limit headers", "backpressure"],
+      "whenToUse": "Any time you batch-call a provider and must stay under RPM/TPM limits.",
+      "build": "A token-bucket rate limiter wrapping an async LLM client.",
+      "lesson": null
+    },
+    {
+      "id": "03.05",
+      "title": "Timeouts, cancellation and cleanup",
+      "concepts": ["asyncio.timeout", "wait_for", "CancelledError", "shielding", "finally blocks in coroutines", "cancellation propagation"],
+      "whenToUse": "When a slow tool or model call must not hang an agent or a voice turn (barge-in).",
+      "build": "Cancel an in-flight streaming request when the user interrupts, and verify resources close.",
+      "lesson": null
+    },
+    {
+      "id": "03.06",
+      "title": "Retries with exponential backoff and jitter",
+      "concepts": ["transient vs permanent errors", "exponential backoff", "jitter", "retry budgets", "tenacity decorators", "idempotency before retrying"],
+      "whenToUse": "For 429/5xx errors and network blips; never for validation errors or non-idempotent writes without keys.",
+      "build": "A tenacity-based retry policy that retries only rate-limit and server errors.",
+      "lesson": null
+    },
+    {
+      "id": "03.07",
+      "title": "Async generators and token streaming",
+      "concepts": ["async def + yield", "async for", "streaming chunks/deltas", "accumulating partial output", "aclose and cleanup", "time-to-first-token"],
+      "whenToUse": "To show model output as it is generated, or to pipe partial results to the next stage.",
+      "build": "An async generator that streams model deltas and a consumer that prints them live with TTFT measured.",
+      "lesson": null
+    },
+    {
+      "id": "03.08",
+      "title": "Queues and producer/consumer pipelines",
+      "concepts": ["asyncio.Queue", "workers", "sentinel shutdown", "bounded queues", "priority queues", "pipeline stages"],
+      "whenToUse": "For ingestion pipelines, background job processing and audio frame handling.",
+      "build": "A 3-stage async pipeline: read logs → classify (N workers) → write results.",
+      "lesson": null
+    },
+    {
+      "id": "03.09",
+      "title": "Threads, processes and mixing sync with async",
+      "concepts": ["ThreadPoolExecutor", "ProcessPoolExecutor", "asyncio.to_thread", "run_in_executor", "CPU-bound parsing/embedding", "thread safety"],
+      "whenToUse": "When a library is synchronous or work is CPU-heavy (PDF parsing, local embeddings).",
+      "build": "Offload CPU-heavy document parsing to a process pool from an async app.",
+      "lesson": null
+    },
+    {
+      "id": "03.10",
+      "title": "Async context managers and resource lifecycles",
+      "concepts": ["async with", "__aenter__/__aexit__", "asynccontextmanager", "client reuse and connection pools", "lifespan events"],
+      "whenToUse": "When managing async HTTP clients, DB connections and MCP sessions.",
+      "build": "A shared AsyncClient lifecycle manager used across an app.",
+      "lesson": null
+    },
+    {
+      "id": "03.11",
+      "title": "Server-Sent Events and WebSockets basics",
+      "concepts": ["HTTP streaming", "SSE event format", "WebSocket full-duplex", "heartbeats and reconnects", "when SSE vs WebSocket", "realtime APIs preview"],
+      "whenToUse": "SSE for one-way token streaming to a UI; WebSockets for bidirectional realtime (voice, live agents).",
+      "build": "Consume an SSE stream and build a tiny WebSocket echo client/server.",
+      "lesson": null
+    },
+    {
+      "id": "03.12",
+      "title": "Testing and debugging async code",
+      "concepts": ["pytest-asyncio / anyio plugin", "async fixtures", "debug mode and slow callback warnings", "deadlocks and forgotten awaits", "deterministic fakes for timing"],
+      "whenToUse": "Whenever you write async code; async bugs are subtle and timing-dependent.",
+      "build": "Async tests for the rate limiter and pipeline, including a cancellation test.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "03.L1", "title": "Concurrent device status fetcher", "description": "Query 100 simulated device endpoints concurrently with a semaphore, timeouts and retries; report success, timeouts and failures." },
+    { "id": "03.L2", "title": "Streaming console chat", "description": "Build a console chat that streams model tokens via an async generator, measures time-to-first-token, and supports Ctrl+C cancellation that cleanly closes the stream." },
+    { "id": "03.L3", "title": "Async ingestion pipeline", "description": "Producer/consumer pipeline with bounded queues that processes a folder of log files, with graceful shutdown." }
+  ],
+  "assignment": "Build an async batch classifier that processes 1,000 tickets with a configurable rate limit and concurrency, retries transient failures, records per-item latency, and produces a summary report. Include tests for cancellation and retry behaviour.",
+  "miniProject": { "title": "Async LLM batch runner", "description": "A reusable async runner that takes a list of prompts, calls a provider with rate limiting, retries, timeouts and streaming, and writes results plus cost/latency metrics to JSONL." },
+  "templates": ["tpl-async-http-client"],
+  "qualityGate": [
+    "Can explain the event loop and why one blocking call stalls all tasks",
+    "Concurrent runner never exceeds the configured rate limit in tests",
+    "Cancellation test proves resources are released",
+    "Retry policy does not retry validation (4xx) errors"
+  ],
+  "references": [
+    { "title": "asyncio documentation", "url": "https://docs.python.org/3/library/asyncio.html" },
+    { "title": "HTTPX documentation", "url": "https://www.python-httpx.org/" },
+    { "title": "Tenacity documentation", "url": "https://tenacity.readthedocs.io" },
+    { "title": "AnyIO documentation", "url": "https://anyio.readthedocs.io" }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "13-langchain",
+  "order": 13,
+  "title": "LangChain 1.x: Models, Tools and Agents",
+  "phase": 4,
+  "level": "intermediate",
+  "estimatedHours": 14,
+  "contentStatus": "planned",
+  "summary": "Learn modern LangChain (1.x): provider-agnostic chat models, messages and content blocks, tools, the create_agent API built on LangGraph, middleware for summarization, human approval, PII handling and model fallback, structured output, retrievers and vector store integrations, streaming, and LangSmith tracing. Also learn legacy runnables/LCEL so you can read older code, and when LangChain is the wrong choice.",
+  "whyItMatters": "LangChain is the most common integration layer in Python agent stacks. Using it well means getting provider portability and batteries-included middleware without hiding the agent loop you already understand from Module 12.",
+  "prerequisites": ["12-agent-patterns-from-scratch"],
+  "outcomes": [
+    "Can swap between OpenAI, Gemini and Ollama models with one config change",
+    "Can build a tool-using agent with create_agent and explain the loop it runs",
+    "Can write custom middleware and use built-in middleware for HITL, summarization and fallback",
+    "Can return validated structured output from an agent",
+    "Can trace and debug a LangChain run in LangSmith"
+  ],
+  "tools": ["langchain 1.x", "langchain-openai", "langchain-google-genai", "langchain-ollama (optional)", "langsmith", "pydantic v2"],
+  "topics": [
+    {
+      "id": "13.01",
+      "title": "LangChain 1.x architecture and package layout",
+      "concepts": ["langchain vs langchain-core", "provider integration packages", "langchain-classic for legacy", "relationship to LangGraph", "versioning and pinning", "when LangChain adds value"],
+      "whenToUse": "Before installing anything, to understand what each package gives you.",
+      "build": "A pinned uv project with core, OpenAI and Gemini integrations and a dependency diagram.",
+      "lesson": null
+    },
+    {
+      "id": "13.02",
+      "title": "Chat models and init_chat_model",
+      "concepts": ["init_chat_model", "provider:model strings", "invoke / batch / stream", "model parameters", "rate limiters", "configurable models"],
+      "whenToUse": "Whenever you want provider-agnostic model calls behind one interface.",
+      "build": "A model factory reading provider and model from settings and calling OpenAI and Gemini identically.",
+      "lesson": null
+    },
+    {
+      "id": "13.03",
+      "title": "Messages and standard content blocks",
+      "concepts": ["SystemMessage / HumanMessage / AIMessage / ToolMessage", "standard content blocks", "multimodal content", "reasoning blocks", "usage metadata", "message serialization"],
+      "whenToUse": "Whenever you build conversation history or inspect model output across providers.",
+      "build": "A helper that normalizes text, image and tool-call content from two providers into one log format.",
+      "lesson": null
+    },
+    {
+      "id": "13.04",
+      "title": "Tools: @tool, schemas and runtime context",
+      "concepts": ["@tool decorator", "args schema from type hints", "tool descriptions as prompts", "ToolRuntime / injected context", "tool errors", "returning artifacts"],
+      "whenToUse": "Whenever the model needs to call your functions or APIs.",
+      "build": "Three typed tools (get_device, search_kb, draft_ticket) with injected user context.",
+      "lesson": null
+    },
+    {
+      "id": "13.05",
+      "title": "create_agent: the standard agent",
+      "concepts": ["create_agent", "system prompt", "tool loop under the hood", "agent state", "invoke vs stream", "recursion limits"],
+      "whenToUse": "When a standard tool-calling agent fits and you want production defaults quickly.",
+      "build": "Rebuild your Module 12 helpdesk agent with create_agent and compare traces line by line.",
+      "lesson": null
+    },
+    {
+      "id": "13.06",
+      "title": "Middleware: built-in",
+      "concepts": ["summarization middleware", "human-in-the-loop middleware", "PII redaction middleware", "model fallback middleware", "tool call limits", "middleware ordering"],
+      "whenToUse": "When you need cross-cutting behavior (approval, context trimming, privacy, resilience) without rewriting the agent.",
+      "build": "Add approval for draft_ticket, PII redaction of serial numbers and a Gemini-to-OpenAI fallback.",
+      "lesson": null
+    },
+    {
+      "id": "13.07",
+      "title": "Middleware: writing your own",
+      "concepts": ["before_model / after_model hooks", "wrap_model_call / wrap_tool_call", "dynamic prompts", "dynamic tool selection", "state extension", "testing middleware"],
+      "whenToUse": "When you need policy, routing or logging behavior that built-ins do not cover.",
+      "build": "A middleware that selects tools by user role and logs cost per call.",
+      "lesson": null
+    },
+    {
+      "id": "13.08",
+      "title": "Structured output in agents",
+      "concepts": ["response_format", "provider-native vs tool-based strategy", "pydantic schemas", "validation errors and retries", "partial outputs", "schema design for agents"],
+      "whenToUse": "When downstream code needs typed, validated results instead of prose.",
+      "build": "An agent that returns a TriageResult model (category, severity, next_action, citations).",
+      "lesson": null
+    },
+    {
+      "id": "13.09",
+      "title": "Retrievers, vector stores and RAG integrations",
+      "concepts": ["document loaders", "text splitters", "embeddings integrations", "vector store interface", "retriever as tool", "integration vs custom code trade-off"],
+      "whenToUse": "When you want to reuse ingestion and retrieval integrations instead of writing your own.",
+      "build": "Wrap your Module 10 retriever as a LangChain retriever tool used by the agent.",
+      "lesson": null
+    },
+    {
+      "id": "13.10",
+      "title": "Streaming agent output",
+      "concepts": ["token streaming", "stream modes (updates, messages, custom)", "tool progress events", "async streaming", "streaming to a web client", "backpressure"],
+      "whenToUse": "Whenever users wait on long agent runs and need progress feedback.",
+      "build": "A CLI that streams tokens, tool calls and tool results as they happen.",
+      "lesson": null
+    },
+    {
+      "id": "13.11",
+      "title": "Runnables and LCEL (legacy literacy)",
+      "concepts": ["Runnable interface", "pipe operator", "RunnableParallel / RunnablePassthrough", "legacy chains", "migration to create_agent / LangGraph", "reading old tutorials"],
+      "whenToUse": "When maintaining or migrating older LangChain code you will meet in the wild.",
+      "build": "Migrate a small LCEL RAG chain to the 1.x style and document the differences.",
+      "lesson": null
+    },
+    {
+      "id": "13.12",
+      "title": "LangSmith tracing and debugging",
+      "concepts": ["tracing env setup", "runs and traces", "metadata and tags", "comparing runs", "datasets from traces", "data privacy in traces"],
+      "whenToUse": "From the first agent you build, so every run is inspectable.",
+      "build": "Traced agent runs tagged by user and route, with one failing trace diagnosed and fixed.",
+      "lesson": null
+    },
+    {
+      "id": "13.13",
+      "title": "When not to use LangChain",
+      "concepts": ["abstraction cost", "direct SDK calls", "dependency surface", "debuggability", "framework lock-in", "hybrid approach"],
+      "whenToUse": "In design reviews when deciding between LangChain, LangGraph, an agent SDK or plain code.",
+      "build": "A written comparison of your plain-Python agent vs the LangChain version on lines of code, latency and debuggability.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "13.L1", "title": "Provider-portable agent", "description": "Build a create_agent helpdesk agent that runs unchanged on OpenAI and Gemini, with structured TriageResult output and LangSmith traces." },
+    { "id": "13.L2", "title": "Middleware stack", "description": "Compose HITL approval, PII redaction, summarization, model fallback and one custom role-based tool selection middleware; test each in isolation." }
+  ],
+  "assignment": "Port your Module 12 agent to LangChain, add three middleware, and write a short ADR comparing the two implementations on code size, testability, latency and failure behavior.",
+  "miniProject": {
+    "title": "LangChain Helpdesk Agent template",
+    "description": "A reusable tpl-langchain-agent: config-driven model, typed tools with injected context, structured output, middleware stack (approval, PII, fallback, summarization), streaming CLI and tracing."
+  },
+  "templates": ["tpl-langchain-agent"],
+  "qualityGate": [
+    "Agent runs on two providers with only a config change",
+    "Side-effecting tool is blocked without approval in tests",
+    "Structured output validates on 20 sample tickets",
+    "Can explain what create_agent does internally without looking at docs"
+  ],
+  "references": [
+    { "title": "LangChain docs", "url": "https://docs.langchain.com" }
+  ]
+}

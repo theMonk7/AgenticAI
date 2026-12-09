@@ -1,0 +1,135 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "00-setup-and-orientation",
+  "order": 0,
+  "title": "Setup & Orientation: Your Agentic AI Workbench",
+  "phase": 0,
+  "level": "beginner",
+  "estimatedHours": 6,
+  "contentStatus": "planned",
+  "summary": "Set up a reproducible, secure development environment for the whole course: uv-managed Python, VS Code, git/GitHub, OpenAI and Gemini API access with billing limits, secrets handling, optional Ollama and Docker. Make your first API calls to both providers and learn how the course repo, dashboard and checkpoint workflow fit together.",
+  "whyItMatters": "Most early failures in AI engineering are environment, credential and cost problems, not model problems. A clean, repeatable setup with safe secret handling saves hours and prevents leaked keys or surprise bills.",
+  "prerequisites": [],
+  "outcomes": [
+    "Can create and run a uv-managed Python project from a blank folder in under five minutes",
+    "Can explain the difference between a ChatGPT/Gemini consumer subscription and API billing",
+    "Can store API keys safely and prove they never reach git history",
+    "Can make a first text call to OpenAI and Gemini and read usage/token metadata",
+    "Can use the checkpoint workflow and dashboard to track and resume progress"
+  ],
+  "tools": ["uv", "python 3.12/3.13", "git", "gh (GitHub CLI)", "VS Code", "python-dotenv", "openai", "google-genai>=2.3", "Ollama (optional)", "Docker Desktop (optional)"],
+  "topics": [
+    {
+      "id": "00.01",
+      "title": "How this course works: modules, lessons, checkpoints and the dashboard",
+      "concepts": ["course repo as database", "module.json and progress.json", "topic IDs (MM.TT)", "checkpoint workflow", "teaching contract", "generic vs engineering examples"],
+      "whenToUse": "At the start of every study session to know where you are and how to resume with Claude.",
+      "build": "Fill in your first checkpoint in progress.json and see it appear on the dashboard.",
+      "lesson": null
+    },
+    {
+      "id": "00.02",
+      "title": "Terminal, shell and macOS developer basics",
+      "concepts": ["zsh and PATH", "Homebrew", "environment variables", "shell profiles (~/.zshrc)", "which/where", "file permissions"],
+      "whenToUse": "Whenever a tool 'is installed but not found' or an env var does not load.",
+      "build": "A shell checklist script that prints versions of python, uv, git, docker and verifies PATH.",
+      "lesson": null
+    },
+    {
+      "id": "00.03",
+      "title": "Python toolchain with uv",
+      "concepts": ["uv python install", "uv init / uv add / uv run", "pyproject.toml", "uv.lock and reproducibility", "virtual environments (.venv)", "dependency groups (dev)", "uvx for one-off tools"],
+      "whenToUse": "For every project in this course; uv replaces pip, venv, pip-tools and pyenv in one fast tool.",
+      "build": "Initialise the course workspace project with a pinned Python version and a dev dependency group.",
+      "lesson": null
+    },
+    {
+      "id": "00.04",
+      "title": "Editor setup: VS Code for Python and AI work",
+      "concepts": ["Python interpreter selection", "Ruff extension", "type-checker extension", "debugger and breakpoints", "launch.json", "Jupyter in VS Code", "AI coding assistants in the editor"],
+      "whenToUse": "When you want fast feedback (lint, types, debugging) instead of print-driven development.",
+      "build": "Configure workspace settings so format-on-save, linting and debugging work for the course project.",
+      "lesson": null
+    },
+    {
+      "id": "00.05",
+      "title": "Git and GitHub workflow for this course",
+      "concepts": ["commits and branches", ".gitignore", "remote/push/pull", "personal access tokens (fine-grained)", "GitHub Pages", "commit hygiene"],
+      "whenToUse": "Every time lessons or progress change; the dashboard only sees what is pushed.",
+      "build": "Push the course repo, enable GitHub Pages, and create a fine-grained token scoped to this repo only.",
+      "lesson": null
+    },
+    {
+      "id": "00.06",
+      "title": "API access vs consumer subscriptions: OpenAI and Gemini accounts",
+      "concepts": ["ChatGPT Plus/Gemini plans vs API billing", "OpenAI Platform projects", "Google AI Studio API keys", "free vs paid tier and data use", "rate limits and quotas", "spend limits and alerts"],
+      "whenToUse": "Before writing any code that calls a hosted model, so you know what you pay for and what data is retained.",
+      "build": "Create project-scoped API keys for OpenAI and Gemini and set monthly budget alerts on both.",
+      "lesson": null
+    },
+    {
+      "id": "00.07",
+      "title": "Secrets management basics",
+      "concepts": [".env and .env.example", "python-dotenv", "never commit keys", "macOS Keychain", "pre-commit secret scanning", "key rotation", "redacting secrets from logs"],
+      "whenToUse": "Any time a program needs a credential: API keys, tokens, OAuth secrets.",
+      "build": "Load keys from .env, add a secret-scanning pre-commit hook, and prove a fake key is blocked from committing.",
+      "lesson": null
+    },
+    {
+      "id": "00.08",
+      "title": "First calls: OpenAI Responses API and Gemini Interactions API",
+      "concepts": ["SDK clients", "request/response objects", "output text extraction", "usage and token counts", "model ID from config", "error types (auth, rate limit)"],
+      "whenToUse": "To verify credentials and learn the shape of real responses before building abstractions.",
+      "build": "A hello_llm.py script that sends the same prompt to both providers and prints text, latency and token usage.",
+      "lesson": null
+    },
+    {
+      "id": "00.09",
+      "title": "Optional: local models with Ollama",
+      "concepts": ["local inference", "model pull and quantization", "hardware/RAM limits", "Ollama REST API", "OpenAI-compatible endpoint", "privacy and offline use"],
+      "whenToUse": "When you need offline work, private data experiments, or zero-cost iteration on small tasks.",
+      "build": "Run a small local model and call it from Python through its OpenAI-compatible endpoint.",
+      "lesson": null
+    },
+    {
+      "id": "00.10",
+      "title": "Optional: Docker fundamentals for later modules",
+      "concepts": ["images vs containers", "docker run and ports", "volumes", "docker compose", "environment files in containers"],
+      "whenToUse": "When a module needs a service such as Postgres/pgvector, Qdrant, n8n or Langfuse.",
+      "build": "Start a Postgres container with a volume and connect to it from the host.",
+      "lesson": null
+    },
+    {
+      "id": "00.11",
+      "title": "Learning system: notes, lab journal and cost log",
+      "concepts": ["lab journal", "decision log", "cost tracking per experiment", "spaced review", "asking good questions to an AI tutor"],
+      "whenToUse": "Throughout the course to make learning cumulative and reviewable.",
+      "build": "Create a personal lab journal template and log your first experiment with its token cost.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "00.L1", "title": "Reproducible workspace", "description": "From an empty folder, create the course workspace with uv, pinned Python, ruff and pytest; delete .venv and rebuild it from uv.lock to prove reproducibility." },
+    { "id": "00.L2", "title": "Two-provider hello world", "description": "Call OpenAI and Gemini with keys loaded from .env and model IDs loaded from a config file; print text, latency and token usage side by side." },
+    { "id": "00.L3", "title": "Secret leak drill", "description": "Install a secret-scanning pre-commit hook, try to commit a fake API key, confirm it is blocked, and document the rotation steps you would follow for a real leak." }
+  ],
+  "assignment": "Write a SETUP.md for your own machine that a teammate could follow to reproduce your environment, including how API billing and spend limits are configured, and verify it by rebuilding the environment from scratch.",
+  "miniProject": { "title": "Workbench doctor", "description": "A `doctor.py` CLI that checks Python/uv/git versions, verifies .env keys are present (without printing them), pings OpenAI and Gemini with a tiny request, optionally checks Ollama and Docker, and prints a green/red readiness report." },
+  "templates": ["tpl-project-skeleton"],
+  "qualityGate": [
+    "Environment rebuilds from uv.lock on a clean clone with one command",
+    "No secret appears in git history (verified with a scanner)",
+    "Both provider calls succeed and token usage is printed",
+    "Spend limits/alerts are configured for every API key in use",
+    "Progress checkpoint is visible on the dashboard after a push"
+  ],
+  "references": [
+    { "title": "uv documentation", "url": "https://docs.astral.sh/uv/" },
+    { "title": "Python documentation", "url": "https://docs.python.org/3/" },
+    { "title": "OpenAI platform docs", "url": "https://platform.openai.com/docs" },
+    { "title": "Gemini API docs", "url": "https://ai.google.dev/gemini-api/docs" },
+    { "title": "Ollama", "url": "https://ollama.com" },
+    { "title": "Docker docs", "url": "https://docs.docker.com" },
+    { "title": "GitHub Docs", "url": "https://docs.github.com" }
+  ]
+}

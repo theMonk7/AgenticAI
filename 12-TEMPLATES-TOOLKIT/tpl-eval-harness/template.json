@@ -1,0 +1,20 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-eval-harness",
+  "title": "Eval Harness",
+  "category": "ops",
+  "builtIn": "27-evaluation-testing",
+  "status": "planned",
+  "description": "Dataset-driven evals: deterministic checks, LLM-as-judge rubrics, RAG metrics and agent trajectory checks, with a CI regression gate.",
+  "pluginPoints": [
+    "Add dataset",
+    "Add metric",
+    "Fail CI below threshold"
+  ],
+  "stack": [
+    "pytest",
+    "deepeval",
+    "ragas",
+    "promptfoo"
+  ]
+}

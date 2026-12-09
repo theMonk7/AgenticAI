@@ -1,0 +1,19 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-structured-extractor",
+  "title": "Structured Extractor",
+  "category": "llm",
+  "builtIn": "07-structured-outputs",
+  "status": "planned",
+  "description": "Turn messy text, documents or logs into validated Pydantic objects, with provider-native schemas and a validation-repair loop.",
+  "pluginPoints": [
+    "Swap the output model",
+    "Add field validators",
+    "Batch mode for many records"
+  ],
+  "stack": [
+    "pydantic",
+    "openai",
+    "google-genai"
+  ]
+}

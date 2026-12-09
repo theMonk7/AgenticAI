@@ -1,0 +1,19 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-async-http-client",
+  "title": "Resilient Async HTTP Client",
+  "category": "foundation",
+  "builtIn": "03-async-concurrency",
+  "status": "planned",
+  "description": "httpx AsyncClient wrapper with timeouts, retries with jittered backoff, rate limiting and structured error types.",
+  "pluginPoints": [
+    "Per-host rate limits",
+    "Custom retry predicate",
+    "Hooks for tracing"
+  ],
+  "stack": [
+    "httpx",
+    "tenacity",
+    "anyio"
+  ]
+}

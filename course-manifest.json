@@ -1,0 +1,44 @@
+{
+  "schema": "agentic-course/manifest@1",
+  "course": "Agentic AI Engineer Masterclass",
+  "tagline": "Beginner to production: LLM apps, RAG, LangGraph agents, MCP, automation, voice and personal agents in Python.",
+  "version": "2.0",
+  "created": "2026-12-09",
+  "updated": "2026-12-09",
+  "learner": "Utkarsh Raj",
+  "repo": { "owner": "theMonk7", "name": "AgenticAI", "branch": "main" },
+  "paths": {
+    "modules": "03-MODULES",
+    "templates": "12-TEMPLATES-TOOLKIT",
+    "progress": "progress.json",
+    "ignore": ["_archive", "dashboard", ".github", "scripts"]
+  },
+  "levels": [
+    { "id": "beginner", "title": "Beginner", "color": "#2f9e66" },
+    { "id": "intermediate", "title": "Intermediate", "color": "#2f6fde" },
+    { "id": "advanced", "title": "Advanced", "color": "#9b4fd6" },
+    { "id": "expert", "title": "Expert", "color": "#d4572a" }
+  ],
+  "phases": [
+    { "id": 0, "title": "Orientation & Setup", "level": "beginner", "weeks": "0", "description": "Tooling, API keys, repo, and how the course and checkpoints work." },
+    { "id": 1, "title": "Python & Engineering Foundations", "level": "beginner", "weeks": "1-3", "description": "Modern typed Python, project structure, testing and async: the base every agent sits on." },
+    { "id": 2, "title": "LLM Foundations", "level": "beginner", "weeks": "4-7", "description": "How LLMs work, the OpenAI and Gemini APIs, prompting and context engineering, structured outputs and tool calling." },
+    { "id": 3, "title": "Knowledge & Retrieval", "level": "intermediate", "weeks": "8-10", "description": "Embeddings, vector search, RAG pipelines and advanced/agentic RAG." },
+    { "id": 4, "title": "Agents & Frameworks", "level": "intermediate", "weeks": "11-17", "description": "Agent patterns from scratch, then LangChain, LangGraph, memory, multi-agent systems and the wider SDK landscape." },
+    { "id": 5, "title": "Protocols & Interoperability", "level": "advanced", "weeks": "18-19", "description": "MCP servers and clients, A2A, Agent Skills and AGENTS.md." },
+    { "id": 6, "title": "Automation & Personal Agents", "level": "advanced", "weeks": "20-23", "description": "n8n, Python schedulers and durable workflows, browser/computer-use agents and personal assistants wired to real accounts." },
+    { "id": 7, "title": "Multimodal & Voice", "level": "advanced", "weeks": "24-25", "description": "Vision, documents, audio, image generation and real-time voice agents." },
+    { "id": 8, "title": "Production Engineering", "level": "expert", "weeks": "26-30", "description": "Evals, observability, security and guardrails, APIs and deployment, and cost/performance." },
+    { "id": 9, "title": "Capstone", "level": "expert", "weeks": "31-34", "description": "Build, evaluate, secure and ship your own production agent platform." }
+  ],
+  "providers": {
+    "default": ["OpenAI API", "Google Gemini API"],
+    "optional": ["Ollama (local models)"]
+  },
+  "preferences": {
+    "python": "intermediate refresh",
+    "pace": "deep",
+    "format": "bootcamp: concept -> generic example -> engineering example -> lab -> assignment",
+    "deployment": "local-first, then cloud"
+  }
+}

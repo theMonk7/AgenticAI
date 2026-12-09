@@ -1,0 +1,140 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "07-structured-outputs",
+  "order": 7,
+  "title": "Structured Outputs: LLMs as Reliable Functions",
+  "phase": 2,
+  "level": "beginner",
+  "estimatedHours": 10,
+  "contentStatus": "planned",
+  "summary": "Turn free-form model output into validated, typed data. Covers JSON mode vs strict schema-constrained decoding, Pydantic models as contracts, OpenAI structured outputs, Gemini response schemas, the Instructor library, validation and repair loops, enums, unions and nested models, extraction and classification patterns, and streaming partial objects.",
+  "whyItMatters": "Agents, workflows and APIs need data, not prose. Structured outputs are what let an LLM step plug into normal software safely.",
+  "prerequisites": ["01-python-for-ai", "05-model-providers-apis", "06-prompt-context-engineering"],
+  "outcomes": [
+    "Can get schema-valid JSON from both OpenAI and Gemini using native features",
+    "Can design Pydantic schemas that models fill accurately",
+    "Can implement validation-and-repair loops with bounded retries",
+    "Can build extraction and classification components with confidence and abstention",
+    "Can stream partial structured objects to a UI"
+  ],
+  "tools": ["pydantic v2", "openai", "google-genai>=2.3", "instructor", "jsonschema"],
+  "topics": [
+    {
+      "id": "07.01",
+      "title": "Why structured output: from text to data",
+      "concepts": ["parsing free text is fragile", "LLM as typed function", "contracts at boundaries", "downstream automation", "schema as documentation"],
+      "whenToUse": "Whenever model output is consumed by code rather than read by a human.",
+      "build": "Show a regex-parsing approach failing, then replace it with a schema.",
+      "lesson": null
+    },
+    {
+      "id": "07.02",
+      "title": "JSON mode vs strict schema-constrained output",
+      "concepts": ["prompted JSON", "JSON mode (valid JSON, any shape)", "strict structured outputs (schema-guaranteed)", "constrained decoding", "supported JSON Schema subset", "refusals"],
+      "whenToUse": "Choose strict schemas for production; JSON mode only when schemas are unsupported.",
+      "build": "Compare failure rates of prompted JSON, JSON mode and strict schema on 50 inputs.",
+      "lesson": null
+    },
+    {
+      "id": "07.03",
+      "title": "Pydantic schemas designed for LLMs",
+      "concepts": ["field descriptions as instructions", "required vs optional", "Literal and Enum", "constraints (min/max, patterns)", "avoiding over-complex schemas", "schema naming"],
+      "whenToUse": "When designing any schema a model will fill.",
+      "build": "Design a `DeviceIncident` schema and iterate on field descriptions to improve accuracy.",
+      "lesson": null
+    },
+    {
+      "id": "07.04",
+      "title": "OpenAI structured outputs",
+      "concepts": ["text format with json_schema", "strict mode", "SDK parse helpers with Pydantic", "handling refusals", "structured outputs with tools"],
+      "whenToUse": "For OpenAI-based extraction, classification and agent step outputs.",
+      "build": "Extract structured incident data from free-text tickets using the Responses API.",
+      "lesson": null
+    },
+    {
+      "id": "07.05",
+      "title": "Gemini structured output",
+      "concepts": ["response schema / response format", "JSON schema support", "Pydantic integration in google-genai", "enum output", "property ordering"],
+      "whenToUse": "For Gemini-based extraction and classification.",
+      "build": "Implement the same extractor for Gemini via the Interactions API.",
+      "lesson": null
+    },
+    {
+      "id": "07.06",
+      "title": "Instructor and provider-neutral extraction",
+      "concepts": ["instructor patching clients", "response_model", "automatic validation retries", "multi-provider support", "trade-offs vs native features"],
+      "whenToUse": "When you want one extraction API across providers with built-in retry on validation errors.",
+      "build": "Rebuild the extractor with Instructor and compare code size and behaviour.",
+      "lesson": null
+    },
+    {
+      "id": "07.07",
+      "title": "Validation, repair and bounded retries",
+      "concepts": ["semantic validators beyond types", "feeding errors back to the model", "max retry budget", "fallback models", "logging validation failures"],
+      "whenToUse": "When outputs must satisfy business rules a schema cannot express.",
+      "build": "A repair loop that re-prompts with validation errors, capped at two retries.",
+      "lesson": null
+    },
+    {
+      "id": "07.08",
+      "title": "Complex shapes: nested models, lists, unions and discriminators",
+      "concepts": ["nested objects", "lists of entities", "discriminated unions", "recursive schemas", "optional sections", "schema size limits"],
+      "whenToUse": "When extracting multiple entities or variable-shaped records.",
+      "build": "Extract a list of mixed events (enrollment, compliance failure, app install) using a discriminated union.",
+      "lesson": null
+    },
+    {
+      "id": "07.09",
+      "title": "Classification and routing patterns",
+      "concepts": ["single vs multi-label", "Literal categories", "confidence scores", "'unknown' / abstain class", "calibration", "routing decisions as structured output"],
+      "whenToUse": "For ticket routing, intent detection and agent routers.",
+      "build": "An IT-ticket router returning category, priority, confidence and reason.",
+      "lesson": null
+    },
+    {
+      "id": "07.10",
+      "title": "Extraction from documents and images",
+      "concepts": ["long-document extraction", "chunk-and-merge", "vision extraction from screenshots/PDFs", "provenance fields (source span)", "deduplication"],
+      "whenToUse": "When turning manuals, invoices, forms or screenshots into records.",
+      "build": "Extract policy settings from a PDF and an admin-console screenshot into one schema.",
+      "lesson": null
+    },
+    {
+      "id": "07.11",
+      "title": "Streaming partial structured output",
+      "concepts": ["partial JSON parsing", "streaming objects to UIs", "Instructor partial/iterable", "progressive rendering", "final validation"],
+      "whenToUse": "When users should see structured results appear progressively.",
+      "build": "Stream a list of extracted action items to the console as they are generated.",
+      "lesson": null
+    },
+    {
+      "id": "07.12",
+      "title": "Testing and evaluating structured extractors",
+      "concepts": ["labelled test sets", "field-level precision/recall", "exact vs fuzzy match", "schema contract tests", "regression thresholds"],
+      "whenToUse": "Before trusting an extractor in automation.",
+      "build": "A field-level evaluation report for your incident extractor on 30 labelled tickets.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "07.L1", "title": "Incident extractor on two providers", "description": "Extract a nested DeviceIncident model from free-text tickets using OpenAI and Gemini native structured outputs; compare accuracy and failure modes." },
+    { "id": "07.L2", "title": "Repair loop and router", "description": "Implement a validation/repair loop with business-rule validators, and a ticket router with confidence and abstain class." },
+    { "id": "07.L3", "title": "Extractor evaluation", "description": "Label 30 examples and produce field-level precision/recall for two schema designs." }
+  ],
+  "assignment": "Build a provider-neutral `extract(model: type[BaseModel], input)` utility on top of your gateway, supporting native structured outputs where available and Instructor-style repair otherwise, with an evaluation report on a labelled dataset.",
+  "miniProject": { "title": "Structured extractor service", "description": "A reusable extractor module (schemas, prompt templates, repair loop, evaluation harness) that turns tickets, emails and screenshots into validated records for later agents and automations." },
+  "templates": ["tpl-structured-extractor"],
+  "qualityGate": [
+    "Zero schema-invalid outputs reach downstream code (validated)",
+    "Repair loop has a hard retry cap and logs failures",
+    "Field-level accuracy reported on a labelled set of at least 30 examples",
+    "Router includes an abstain/unknown path that is tested"
+  ],
+  "references": [
+    { "title": "Pydantic documentation", "url": "https://docs.pydantic.dev/latest/" },
+    { "title": "OpenAI platform docs", "url": "https://platform.openai.com/docs" },
+    { "title": "Gemini API docs", "url": "https://ai.google.dev/gemini-api/docs" },
+    { "title": "Instructor", "url": "https://python.useinstructor.com" },
+    { "title": "JSON Schema", "url": "https://json-schema.org" }
+  ]
+}

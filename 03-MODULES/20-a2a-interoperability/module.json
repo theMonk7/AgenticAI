@@ -1,0 +1,132 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "20-a2a-interoperability",
+  "order": 20,
+  "title": "A2A and Agent Interoperability Standards",
+  "phase": 5,
+  "level": "advanced",
+  "estimatedHours": 12,
+  "contentStatus": "planned",
+  "summary": "Learn how independent agents talk to each other with the Agent2Agent (A2A) protocol v1.0: agent cards and discovery, tasks, messages, parts and artifacts, streaming and push notifications, authentication, and how A2A complements MCP. Build an A2A server and client in Python, connect agents built on different frameworks, and learn adjacent standards such as Agent Skills and AGENTS.md and the open governance under the Linux Foundation.",
+  "whyItMatters": "Enterprises will run many agents from different vendors and teams. A2A lets them delegate work to each other without sharing internal code, memory or tools, much as HTTP APIs did for services.",
+  "prerequisites": ["19-mcp", "17-multi-agent-systems"],
+  "outcomes": [
+    "Can explain A2A concepts and when to use A2A vs MCP vs in-process multi-agent",
+    "Can publish an agent card and serve an A2A agent in Python",
+    "Can call remote A2A agents with streaming and long-running tasks",
+    "Can connect agents built on different frameworks through A2A",
+    "Can secure A2A endpoints and reason about trust between agents"
+  ],
+  "tools": ["a2a-sdk (Python)", "FastAPI / Starlette", "langgraph 1.2.x", "google-adk", "openai-agents", "httpx"],
+  "topics": [
+    {
+      "id": "20.01",
+      "title": "The interoperability problem and A2A's role",
+      "concepts": ["opaque agents", "agent-to-agent delegation", "A2A vs MCP", "A2A vs in-process multi-agent", "protocol layering", "enterprise agent mesh"],
+      "whenToUse": "When agents owned by different teams or vendors must collaborate.",
+      "build": "A one-page comparison of A2A, MCP and in-process handoffs with a decision flowchart.",
+      "lesson": null
+    },
+    {
+      "id": "20.02",
+      "title": "Agent cards and discovery",
+      "concepts": ["agent card", "well-known URL discovery", "skills declared in cards", "capabilities flags", "security schemes in cards", "card versioning"],
+      "whenToUse": "When publishing an agent for others to find and call.",
+      "build": "An agent card for an 'MDM compliance agent' describing its skills and auth.",
+      "lesson": null
+    },
+    {
+      "id": "20.03",
+      "title": "Tasks, messages, parts and artifacts",
+      "concepts": ["task lifecycle states", "messages and roles", "text/file/data parts", "artifacts", "context IDs", "input-required state"],
+      "whenToUse": "When modelling any request/response exchange between agents.",
+      "build": "Annotated JSON traces of a full task lifecycle including an input-required pause.",
+      "lesson": null
+    },
+    {
+      "id": "20.04",
+      "title": "Streaming and push notifications",
+      "concepts": ["streaming responses", "task status updates", "artifact updates", "push notification webhooks", "long-running tasks", "reconnection"],
+      "whenToUse": "When remote tasks take seconds to hours and callers need progress.",
+      "build": "A long-running fleet audit task that streams progress and posts a webhook on completion.",
+      "lesson": null
+    },
+    {
+      "id": "20.05",
+      "title": "Building an A2A server in Python",
+      "concepts": ["a2a-sdk server components", "agent executor", "task store", "wrapping a LangGraph agent", "error mapping", "hosting with ASGI"],
+      "whenToUse": "When exposing an existing agent over A2A.",
+      "build": "Expose your LangGraph compliance agent as an A2A server.",
+      "lesson": null
+    },
+    {
+      "id": "20.06",
+      "title": "Building an A2A client and delegating work",
+      "concepts": ["client from agent card", "sending messages", "polling vs streaming", "handling input-required", "timeouts and retries", "A2A agent as a tool"],
+      "whenToUse": "When your agent should delegate subtasks to remote agents.",
+      "build": "A personal assistant that delegates compliance questions to the remote A2A agent via a tool.",
+      "lesson": null
+    },
+    {
+      "id": "20.07",
+      "title": "Cross-framework interoperability",
+      "concepts": ["ADK agents over A2A", "LangGraph agents over A2A", "OpenAI Agents SDK as client", "schema mismatches", "capability negotiation", "interop testing"],
+      "whenToUse": "When agents built on different SDKs must cooperate.",
+      "build": "An ADK agent and a LangGraph agent collaborating on one request through A2A.",
+      "lesson": null
+    },
+    {
+      "id": "20.08",
+      "title": "Authentication, authorization and trust",
+      "concepts": ["security schemes", "OAuth / API keys / mTLS", "per-skill authorization", "delegated identity", "trust boundaries between agents", "audit trails"],
+      "whenToUse": "Before exposing an A2A agent beyond localhost.",
+      "build": "Add OAuth-based auth and per-skill scopes to the A2A server with tests.",
+      "lesson": null
+    },
+    {
+      "id": "20.09",
+      "title": "A2A security threats",
+      "concepts": ["malicious agent cards", "prompt injection across agents", "data exfiltration via artifacts", "impersonation", "rate limiting and abuse", "content validation"],
+      "whenToUse": "When calling third-party agents or accepting calls from them.",
+      "build": "A threat model and validation layer that sanitizes inbound messages and artifacts.",
+      "lesson": null
+    },
+    {
+      "id": "20.10",
+      "title": "Agent Skills and AGENTS.md",
+      "concepts": ["Agent Skills format", "SKILL.md structure", "progressive disclosure", "AGENTS.md for repos", "skills vs tools vs MCP", "portability across agents"],
+      "whenToUse": "When packaging reusable instructions for agents or guiding coding agents in a repo.",
+      "build": "An AGENTS.md for this course repo and one Agent Skill for 'write a lesson in course format'.",
+      "lesson": null
+    },
+    {
+      "id": "20.11",
+      "title": "Standards governance and the ecosystem",
+      "concepts": ["Linux Foundation A2A project", "Agentic AI Foundation", "spec evolution", "SDK maturity", "vendor adoption", "tracking breaking changes"],
+      "whenToUse": "When judging the stability of a protocol before betting a product on it.",
+      "build": "A standards watchlist note with current versions and how you will track changes.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "20.L1", "title": "A2A server and client", "description": "Expose a LangGraph agent via A2A with an agent card and streaming; call it from a Python client handling input-required and long-running tasks." },
+    { "id": "20.L2", "title": "Cross-framework collaboration", "description": "Make an ADK or OpenAI Agents SDK agent delegate to your LangGraph A2A agent; add auth, input validation and interop tests." }
+  ],
+  "assignment": "Design an 'agent mesh' for an IT department: 3–4 agents, their cards, which use A2A vs MCP, trust boundaries and auth. Implement two of them talking via A2A with tests.",
+  "miniProject": {
+    "title": "A2A agent template",
+    "description": "A reusable tpl-a2a-agent: wraps any agent (LangGraph, ADK, Agents SDK) behind an A2A server with agent card generation, streaming, push notifications, auth hooks, input validation and a matching client tool."
+  },
+  "templates": ["tpl-a2a-agent"],
+  "qualityGate": [
+    "Can explain when to use A2A, MCP or in-process multi-agent with examples",
+    "A2A server passes interop tests with a client built on a different framework",
+    "Unauthenticated and wrong-scope requests are rejected in tests",
+    "Inbound messages and artifacts are validated against a threat model"
+  ],
+  "references": [
+    { "title": "A2A Protocol", "url": "https://a2a-protocol.org" },
+    { "title": "Google ADK docs", "url": "https://google.github.io/adk-docs/" },
+    { "title": "Model Context Protocol", "url": "https://modelcontextprotocol.io" }
+  ]
+}

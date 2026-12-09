@@ -1,0 +1,17 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-multi-agent-supervisor",
+  "title": "Multi-agent Supervisor",
+  "category": "agents",
+  "builtIn": "17-multi-agent-systems",
+  "status": "planned",
+  "description": "Supervisor plus specialist agents, with handoffs, shared and isolated context, and per-agent budgets.",
+  "pluginPoints": [
+    "Add a specialist",
+    "Switch to swarm/handoff topology",
+    "Subagents as tools"
+  ],
+  "stack": [
+    "langgraph>=1.2"
+  ]
+}

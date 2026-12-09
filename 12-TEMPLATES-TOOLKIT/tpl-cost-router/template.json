@@ -1,0 +1,18 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-cost-router",
+  "title": "Cost & Latency Router",
+  "category": "ops",
+  "builtIn": "31-performance-cost-optimization",
+  "status": "planned",
+  "description": "Route requests across models by difficulty and budget, with prompt/semantic caching, batch/flex modes and budget alerts.",
+  "pluginPoints": [
+    "Routing policy",
+    "Cache backend",
+    "Budget thresholds"
+  ],
+  "stack": [
+    "redis",
+    "numpy"
+  ]
+}

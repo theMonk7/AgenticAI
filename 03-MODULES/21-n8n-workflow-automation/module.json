@@ -1,0 +1,148 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "21-n8n-workflow-automation",
+  "order": 21,
+  "title": "Workflow Automation with n8n",
+  "phase": 6,
+  "level": "intermediate",
+  "estimatedHours": 14,
+  "contentStatus": "planned",
+  "summary": "Use n8n 2.x as a visual automation layer around your Python services: self-hosting with Docker, nodes, triggers and expressions, webhooks and schedules, credentials, the AI Agent node with tools and memory, native MCP connections for agents, Python code nodes and tools, calling your FastAPI services, error workflows, retries and idempotency, sub-workflows, queue mode and scaling, and versioning workflows as JSON in Git. Learn when n8n is the right tool and when Python-native automation is better.",
+  "whyItMatters": "Many useful agents are really automations: triggered by events or schedules, connecting SaaS apps, with an LLM step in the middle. n8n gets these running in hours, while your Python services handle the logic that needs tests and types.",
+  "prerequisites": ["08-tool-calling", "12-agent-patterns-from-scratch"],
+  "outcomes": [
+    "Can self-host n8n securely and manage credentials",
+    "Can build webhook and scheduled workflows that call LLMs and your FastAPI services",
+    "Can configure an AI Agent node with tools, memory and MCP servers",
+    "Can implement error workflows, retries and idempotency",
+    "Can version, export and review workflows as JSON in Git"
+  ],
+  "tools": ["n8n 2.x (Docker)", "docker compose", "postgres", "redis (queue mode)", "FastAPI", "ngrok or cloudflared (optional)"],
+  "topics": [
+    {
+      "id": "21.01",
+      "title": "n8n concepts and self-hosting with Docker",
+      "concepts": ["workflows, nodes and executions", "self-host vs cloud", "docker compose setup", "persistent volumes", "encryption key", "upgrading safely"],
+      "whenToUse": "When starting with n8n or deciding where it will run.",
+      "build": "A docker compose stack running n8n with Postgres and a persistent encryption key.",
+      "lesson": null
+    },
+    {
+      "id": "21.02",
+      "title": "Nodes, items and expressions",
+      "concepts": ["items data model", "expressions", "data mapping", "Set / IF / Switch / Merge nodes", "pinned data for testing", "binary data"],
+      "whenToUse": "In every workflow; understanding items prevents most n8n bugs.",
+      "build": "A workflow that parses a CSV of devices, filters non-compliant ones and formats a summary.",
+      "lesson": null
+    },
+    {
+      "id": "21.03",
+      "title": "Triggers: webhooks, schedules and app events",
+      "concepts": ["Webhook node", "test vs production URLs", "Schedule trigger / cron", "app triggers", "webhook authentication", "responding to webhooks"],
+      "whenToUse": "When work should start from an HTTP call, a time, or an app event.",
+      "build": "A webhook that receives a ticket payload and a daily schedule that compiles a compliance digest.",
+      "lesson": null
+    },
+    {
+      "id": "21.04",
+      "title": "Credentials and secrets",
+      "concepts": ["credential types", "OAuth2 credentials", "credential sharing and scope", "environment variables", "external secrets", "least privilege"],
+      "whenToUse": "Whenever a workflow touches an API, LLM provider or SaaS account.",
+      "build": "OpenAI, Gemini and Slack/Telegram credentials configured with least privilege and no secrets in workflow JSON.",
+      "lesson": null
+    },
+    {
+      "id": "21.05",
+      "title": "LLM steps and the AI Agent node",
+      "concepts": ["chat model sub-nodes", "AI Agent node", "tool sub-nodes", "memory sub-nodes", "structured output parser", "system prompts in n8n"],
+      "whenToUse": "When a workflow needs classification, extraction, summarization or a tool-using agent step.",
+      "build": "An agent workflow that triages incoming tickets with tools for KB search and device lookup.",
+      "lesson": null
+    },
+    {
+      "id": "21.06",
+      "title": "MCP and custom tools for n8n agents",
+      "concepts": ["connecting agents to MCP servers", "MCP client tool", "exposing workflows as MCP tools", "HTTP Request tool", "workflow-as-tool", "tool descriptions"],
+      "whenToUse": "When n8n agents should use your MCP servers or reuse workflows as tools.",
+      "build": "Connect the n8n agent to your Module 19 MDM MCP server.",
+      "lesson": null
+    },
+    {
+      "id": "21.07",
+      "title": "Code nodes: JavaScript and Python",
+      "concepts": ["Code node", "Python code node / tool", "item iteration in code", "sandbox limits", "when to move code to a service", "testing code nodes"],
+      "whenToUse": "For small transformations that built-in nodes cannot express.",
+      "build": "A Python code node that normalizes device log entries before an LLM step.",
+      "lesson": null
+    },
+    {
+      "id": "21.08",
+      "title": "Calling your Python services",
+      "concepts": ["HTTP Request node", "service authentication", "contract-first APIs", "timeouts", "async callbacks", "n8n as orchestrator, Python as logic"],
+      "whenToUse": "When logic needs tests, types or libraries that n8n should not own.",
+      "build": "An n8n workflow calling your FastAPI triage service and handling its typed response.",
+      "lesson": null
+    },
+    {
+      "id": "21.09",
+      "title": "Error handling, retries and idempotency",
+      "concepts": ["retry on fail", "continue on fail", "error workflows / Error Trigger", "idempotency keys", "dead-letter handling", "alerting"],
+      "whenToUse": "In every production workflow that touches external systems.",
+      "build": "An error workflow that alerts on Telegram/Slack and a dedupe step preventing duplicate tickets.",
+      "lesson": null
+    },
+    {
+      "id": "21.10",
+      "title": "Sub-workflows, approvals and human-in-the-loop",
+      "concepts": ["Execute Workflow node", "reusable sub-workflows", "Wait node", "approval via chat or form", "resume webhooks", "timeouts on approvals"],
+      "whenToUse": "When workflows repeat logic or must pause for a human decision.",
+      "build": "A remediation workflow that waits for approval via a chat message before calling the action API.",
+      "lesson": null
+    },
+    {
+      "id": "21.11",
+      "title": "Scaling: queue mode and operations",
+      "concepts": ["queue mode with Redis", "workers", "execution data pruning", "concurrency limits", "monitoring executions", "backups"],
+      "whenToUse": "When workflow volume or reliability needs exceed a single instance.",
+      "build": "Switch the stack to queue mode with one worker and a backup/restore runbook.",
+      "lesson": null
+    },
+    {
+      "id": "21.12",
+      "title": "Versioning workflows as code",
+      "concepts": ["export/import JSON", "workflows in Git", "credential-free exports", "environments (dev/prod)", "reviewing workflow diffs", "n8n CLI"],
+      "whenToUse": "As soon as more than one workflow matters, so changes are reviewable and recoverable.",
+      "build": "A script that exports all workflows to the repo and re-imports them into a fresh instance.",
+      "lesson": null
+    },
+    {
+      "id": "21.13",
+      "title": "n8n vs Python-native automation",
+      "concepts": ["visual vs code trade-offs", "testability", "team skills", "cost and hosting", "hybrid architectures", "migration paths"],
+      "whenToUse": "When deciding where a new automation should live.",
+      "build": "A decision guide applied to five automations in your personal-agent backlog.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "21.L1", "title": "Ticket triage automation", "description": "Webhook-triggered workflow with an AI Agent node, KB and device tools, structured output, and a call to your FastAPI service; error workflow included." },
+    { "id": "21.L2", "title": "Daily compliance digest", "description": "Scheduled workflow that pulls device data, summarizes it with an LLM, and posts to Telegram or Slack with retries and dedupe." },
+    { "id": "21.L3", "title": "Approval and versioning", "description": "Add a human approval sub-workflow with Wait node and export all workflows to Git with a re-import test on a fresh instance." }
+  ],
+  "assignment": "Build an 'inbox-to-action' automation: new email or form submission triggers classification, an approval step for any action, a call to a Python service, and a notification. Export it as credential-free JSON with a README.",
+  "miniProject": {
+    "title": "n8n Automation Hub",
+    "description": "A reusable tpl-n8n-workflows pack: webhook-to-agent, scheduled digest, approval sub-workflow, error-alert workflow and FastAPI-call pattern, all exported as JSON with setup docs and a docker compose stack."
+  },
+  "templates": ["tpl-n8n-workflows"],
+  "qualityGate": [
+    "n8n runs from docker compose with persisted data and a backed-up encryption key",
+    "Every production workflow has an error workflow and idempotency for side effects",
+    "All workflows are exported to Git without credentials and re-import cleanly",
+    "Can justify n8n vs Python for each automation built"
+  ],
+  "references": [
+    { "title": "n8n docs", "url": "https://docs.n8n.io" },
+    { "title": "Model Context Protocol", "url": "https://modelcontextprotocol.io" }
+  ]
+}

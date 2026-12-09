@@ -1,0 +1,139 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "22-python-automation-durable-workflows",
+  "order": 22,
+  "title": "Python Automation & Durable Workflows",
+  "phase": 6,
+  "level": "advanced",
+  "estimatedHours": 18,
+  "contentStatus": "planned",
+  "summary": "Build automations in plain Python that run on schedules, react to events, survive crashes and never do the same side effect twice. Covers schedulers, task queues, webhooks, idempotency, dead-letter queues and durable execution engines (Temporal, DBOS, Inngest, Prefect), plus provider background-execution APIs for long-running agent jobs.",
+  "whyItMatters": "Agents that run unattended (nightly reports, ticket triage, compliance sweeps) fail in boring ways: process restarts, timeouts, duplicate webhooks, rate limits. Durable, idempotent workflow design is what separates a demo script from an automation you can trust at 3 a.m.",
+  "prerequisites": ["03-async-concurrency", "08-tool-calling", "14-langgraph-core", "21-n8n-workflow-automation"],
+  "outcomes": [
+    "Can schedule and run recurring agent jobs with cron or APScheduler and reason about missed runs and overlap.",
+    "Can offload work to a task queue (Celery, RQ or arq) with retries, backoff and a dead-letter queue.",
+    "Can design idempotent side effects using idempotency keys and deduplication stores.",
+    "Can implement a durable multi-step agent workflow with Temporal that survives worker restarts.",
+    "Can choose between n8n, plain Python jobs and a durable engine for a given automation and justify the choice."
+  ],
+  "tools": ["APScheduler", "cron / systemd timers", "Celery / RQ / arq", "Redis", "Temporal Python SDK", "DBOS / Inngest / Prefect (overview)", "FastAPI (webhooks)"],
+  "topics": [
+    {
+      "id": "22.01",
+      "title": "Automation mental model: triggers, jobs, side effects",
+      "concepts": ["trigger types (time, event, manual)", "job vs task vs workflow", "side effect vs pure computation", "at-most-once vs at-least-once vs exactly-once", "failure domains"],
+      "whenToUse": "Before writing any automation, to decide what can fail, what can repeat and what must never repeat.",
+      "build": "A written failure-mode table for a 'nightly device compliance report' automation.",
+      "lesson": null
+    },
+    {
+      "id": "22.02",
+      "title": "Scheduling: cron, systemd timers and APScheduler",
+      "concepts": ["cron expressions", "timezones and DST", "APScheduler triggers (cron, interval, date)", "job stores", "misfire grace time", "max_instances / overlap prevention"],
+      "whenToUse": "When a job must run on a fixed cadence and a lightweight in-process or OS scheduler is enough.",
+      "build": "A scheduled script that runs an LLM summary of yesterday's log file every morning at 07:00 local time.",
+      "lesson": null
+    },
+    {
+      "id": "22.03",
+      "title": "Task queues: Celery, RQ and arq",
+      "concepts": ["broker vs result backend", "producers and workers", "acks_late and visibility timeout", "task routing and priorities", "concurrency models (prefork, async)", "arq for asyncio"],
+      "whenToUse": "When work is slow, bursty or must be retried independently of the request that triggered it.",
+      "build": "Move a slow 'summarize ticket' LLM call from a FastAPI handler into an arq worker backed by Redis.",
+      "lesson": null
+    },
+    {
+      "id": "22.04",
+      "title": "Event-driven design and webhooks",
+      "concepts": ["webhook receivers", "signature verification (HMAC)", "acknowledge fast, process async", "event envelopes and schemas", "replay and ordering", "pub/sub vs queue"],
+      "whenToUse": "When an external system (GitHub, ServiceNow, an MDM console, n8n) should push events to your agent instead of you polling.",
+      "build": "A signed webhook endpoint that enqueues incoming ticket events for an AI triage worker.",
+      "lesson": null
+    },
+    {
+      "id": "22.05",
+      "title": "Idempotency keys and deduplication",
+      "concepts": ["idempotency key design", "dedupe store (Redis SETNX / DB unique constraint)", "natural vs synthetic keys", "TTL windows", "idempotent external APIs", "outbox pattern"],
+      "whenToUse": "Whenever a retry, duplicate webhook or replay could send a second email, create a second ticket or run a second remediation.",
+      "build": "An idempotent 'create incident' tool that is safe to call twice with the same event.",
+      "lesson": null
+    },
+    {
+      "id": "22.06",
+      "title": "Retries, backoff and dead-letter queues",
+      "concepts": ["transient vs permanent errors", "exponential backoff with jitter", "retry budgets", "poison messages", "dead-letter queue (DLQ)", "manual replay"],
+      "whenToUse": "When calling rate-limited LLM APIs or flaky enterprise systems from background jobs.",
+      "build": "A worker that classifies errors, retries 429/5xx with jitter and parks permanent failures in a DLQ with a replay CLI.",
+      "lesson": null
+    },
+    {
+      "id": "22.07",
+      "title": "Durable execution concepts",
+      "concepts": ["workflow vs activity", "event history and replay", "determinism constraints", "durable timers", "signals and queries", "checkpointing vs durable execution"],
+      "whenToUse": "When a workflow spans minutes to days, has human waits or must resume exactly where it stopped after a crash.",
+      "build": "A side-by-side comparison of a LangGraph checkpointed graph and a Temporal workflow for the same approval flow.",
+      "lesson": null
+    },
+    {
+      "id": "22.08",
+      "title": "Temporal for AI agents (Python SDK)",
+      "concepts": ["workers and task queues", "@workflow.defn / @activity.defn", "activity retries and timeouts", "signals for human approval", "LLM calls as activities", "OpenAI Agents SDK integration with Temporal (verify current docs)"],
+      "whenToUse": "When an agent workflow is business-critical, long-running and must never lose progress or double-execute tools.",
+      "build": "A Temporal workflow that triages a ticket with an LLM, waits for an approval signal, then executes a remediation activity.",
+      "lesson": null
+    },
+    {
+      "id": "22.09",
+      "title": "Alternatives: DBOS, Inngest and Prefect",
+      "concepts": ["DBOS (Postgres-backed durable functions)", "Inngest (event-driven step functions)", "Prefect (flows, tasks, deployments)", "operational footprint", "pricing/hosting model", "lock-in trade-offs"],
+      "whenToUse": "When Temporal is too heavy for the job, or your team already runs Postgres, serverless or data pipelines.",
+      "build": "Port one step of the triage workflow to DBOS or Prefect and record the trade-offs in an ADR.",
+      "lesson": null
+    },
+    {
+      "id": "22.10",
+      "title": "Long-running agent jobs and provider background execution",
+      "concepts": ["background / async model calls (OpenAI background mode, Gemini background=true — verify)", "polling vs webhooks", "job handles and status", "cancellation", "storing results", "timeouts and cost caps"],
+      "whenToUse": "When a single model or agent run (deep research, large batch analysis) takes longer than an HTTP request should.",
+      "build": "A job runner that submits a long research task in background mode, polls its status and stores the report.",
+      "lesson": null
+    },
+    {
+      "id": "22.11",
+      "title": "Observability and operations for jobs",
+      "concepts": ["structured job logs", "run IDs and correlation IDs", "metrics: success rate, latency, queue depth", "alerting on stuck jobs", "Flower / Temporal UI", "runbooks"],
+      "whenToUse": "As soon as an automation runs without you watching it.",
+      "build": "A dashboard of job runs with alerts for failures and queue depth.",
+      "lesson": null
+    },
+    {
+      "id": "22.12",
+      "title": "Choosing the right engine: n8n vs Python vs durable workflows",
+      "concepts": ["decision matrix", "complexity vs reliability", "team skills", "hybrid: n8n trigger + Python worker", "migration paths", "cost of operations"],
+      "whenToUse": "When starting a new automation or when an existing one keeps breaking.",
+      "build": "An ADR choosing an engine for three real automations from your work.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "22.L1", "title": "Scheduled log digest", "description": "APScheduler job that collects yesterday's device logs, summarizes anomalies with an LLM and posts the digest; prove no overlap and correct timezone behaviour." },
+    { "id": "22.L2", "title": "Idempotent webhook-to-queue pipeline", "description": "Signed webhook → arq/Celery worker → LLM triage → create ticket, with idempotency keys, retries with jitter and a DLQ. Replay the same event 5 times and show one ticket." },
+    { "id": "22.L3", "title": "Durable approval workflow in Temporal", "description": "Kill the worker mid-workflow and show it resumes without repeating completed activities; approve via signal." }
+  ],
+  "assignment": "Build a 'compliance sweep' automation: every night, fetch non-compliant devices (mock API), have an agent draft remediation tickets, wait for human approval, then create tickets idempotently. Include failure injection tests (API 500s, worker crash, duplicate trigger) and a short ADR explaining your engine choice.",
+  "miniProject": { "title": "Durable MDM Compliance Sweeper", "description": "A scheduled, durable, idempotent agent workflow that detects non-compliant devices, drafts remediation, waits for approval and records an audit trail; becomes the reusable tpl-scheduled-agent template." },
+  "templates": ["tpl-scheduled-agent"],
+  "qualityGate": [
+    "Replaying the same trigger 5 times produces exactly one side effect.",
+    "Killing a worker mid-run results in correct resume with no repeated completed steps.",
+    "Permanent failures land in a DLQ and can be replayed with one command.",
+    "Can justify n8n vs Python vs Temporal for a given automation in under 2 minutes."
+  ],
+  "references": [
+    { "title": "Temporal documentation", "url": "https://docs.temporal.io" },
+    { "title": "OpenAI API docs", "url": "https://platform.openai.com/docs" },
+    { "title": "Gemini API docs", "url": "https://ai.google.dev/gemini-api/docs" },
+    { "title": "FastAPI documentation", "url": "https://fastapi.tiangolo.com" }
+  ]
+}

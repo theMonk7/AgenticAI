@@ -1,0 +1,140 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "32-capstone",
+  "order": 32,
+  "title": "Capstone: Voice-First Personal Agent Platform (or MDM Ops Agent)",
+  "phase": 9,
+  "level": "expert",
+  "estimatedHours": 40,
+  "contentStatus": "planned",
+  "summary": "Integrate everything into one production-grade system. Default track: a voice-first personal agent platform. Alternative track: an MDM operations agent that ingests device logs, diagnoses issues with RAG, proposes remediations and executes them with approval. Both require a model router, LangGraph orchestration, MCP servers, an n8n automation, persistent memory, approvals, evals, observability, a threat model and a docker compose deployment with a runbook and demo.",
+  "whyItMatters": "Mastery is proven by integration: making many components work together reliably, securely and observably — and being able to explain every trade-off.",
+  "prerequisites": ["14-langgraph-core", "15-langgraph-advanced", "16-memory-state", "19-mcp", "21-n8n-workflow-automation", "24-personal-agents-integrations", "26-voice-agents", "27-evaluation-testing", "28-observability-llmops", "29-security-guardrails-governance", "30-backend-apis-deployment", "31-performance-cost-optimization"],
+  "outcomes": [
+    "Can scope, design and document a multi-component agent platform with ADRs.",
+    "Can integrate voice, orchestration, tools, memory, MCP and automation into one system.",
+    "Can prove quality, safety and performance with evals, red-team tests and dashboards.",
+    "Can deploy, operate and demo the system with a runbook and backup/restore.",
+    "Can defend design trade-offs in a technical review."
+  ],
+  "tools": ["LangGraph", "OpenAI + Gemini via your LLM gateway", "MCP Python SDK", "n8n", "FastAPI", "Postgres + pgvector", "Redis", "LiveKit Agents or Pipecat", "Langfuse or LangSmith", "docker compose"],
+  "topics": [
+    {
+      "id": "32.01",
+      "title": "Milestone 1: Problem, users, scope and non-goals",
+      "concepts": ["user stories", "success metrics", "non-goals", "track choice (personal vs MDM ops)", "risk register"],
+      "whenToUse": "At the start of the capstone, before any code.",
+      "build": "A one-page product brief with measurable acceptance criteria.",
+      "lesson": null
+    },
+    {
+      "id": "32.02",
+      "title": "Milestone 2: Architecture and ADRs",
+      "concepts": ["component diagram", "data contracts", "sequence diagrams for key flows", "architecture decision records", "latency/cost budgets"],
+      "whenToUse": "Once scope is fixed, to make design decisions explicit and reviewable.",
+      "build": "Architecture diagram plus at least five ADRs (orchestration, models, memory, deployment, voice).",
+      "lesson": null
+    },
+    {
+      "id": "32.03",
+      "title": "Milestone 3: Model gateway and router",
+      "concepts": ["provider adapters (OpenAI, Gemini, optional Ollama)", "routing policy", "fallbacks", "cost tracking", "caching"],
+      "whenToUse": "As the foundation every other component calls.",
+      "build": "Integrate tpl-llm-gateway and tpl-cost-router with routing rules validated by evals.",
+      "lesson": null
+    },
+    {
+      "id": "32.04",
+      "title": "Milestone 4: LangGraph orchestration core",
+      "concepts": ["typed state", "subgraphs per capability", "checkpointing in Postgres", "interrupts for approvals", "streaming events"],
+      "whenToUse": "To implement the agent's brain with durable, inspectable control flow.",
+      "build": "The core graph with at least three capabilities and approval interrupts.",
+      "lesson": null
+    },
+    {
+      "id": "32.05",
+      "title": "Milestone 5: Tools and MCP servers",
+      "concepts": ["custom MCP server(s)", "third-party MCP servers on an allowlist", "permission tiers", "idempotent side effects", "audit log"],
+      "whenToUse": "To give the agent safe, standardized capabilities.",
+      "build": "At least one custom MCP server and three tools with permission tiers and audit logging.",
+      "lesson": null
+    },
+    {
+      "id": "32.06",
+      "title": "Milestone 6: Knowledge, memory and personalization",
+      "concepts": ["RAG over approved sources", "long-term user memory", "memory write policies", "user-controlled deletion", "citations"],
+      "whenToUse": "So the agent remembers preferences and answers from trusted knowledge.",
+      "build": "RAG plus user-controlled long-term memory with view/edit/delete.",
+      "lesson": null
+    },
+    {
+      "id": "32.07",
+      "title": "Milestone 7: Voice interface",
+      "concepts": ["realtime voice session", "barge-in", "spoken confirmations", "fallback to text", "latency budget"],
+      "whenToUse": "For the voice-first track (optional chat-first UI for MDM track).",
+      "build": "Voice front-end via tpl-voice-agent connected to the orchestration core.",
+      "lesson": null
+    },
+    {
+      "id": "32.08",
+      "title": "Milestone 8: Automation and integrations",
+      "concepts": ["n8n workflow triggering the agent", "scheduled jobs", "webhooks", "personal or enterprise integrations", "idempotency"],
+      "whenToUse": "To let the agent act proactively and connect with external systems.",
+      "build": "At least one n8n automation and one scheduled durable job integrated with the agent.",
+      "lesson": null
+    },
+    {
+      "id": "32.09",
+      "title": "Milestone 9: Evaluation and red-teaming",
+      "concepts": ["golden datasets per capability", "trajectory evals", "LLM judges calibrated to humans", "red-team suite", "CI gates"],
+      "whenToUse": "Continuously from milestone 4 onward, finalized here.",
+      "build": "Eval suite and red-team suite running in CI with documented thresholds.",
+      "lesson": null
+    },
+    {
+      "id": "32.10",
+      "title": "Milestone 10: Security, threat model and governance",
+      "concepts": ["threat model", "OWASP mapping", "guardrails", "PII redaction", "system card"],
+      "whenToUse": "Before any real data or write access is enabled.",
+      "build": "Threat model, OWASP mapping and system card (draft; review required by Legal, Compliance or the relevant control owner for any work use).",
+      "lesson": null
+    },
+    {
+      "id": "32.11",
+      "title": "Milestone 11: Observability and operations",
+      "concepts": ["tracing", "cost/latency dashboards", "SLOs and alerts", "runbook", "backup/restore"],
+      "whenToUse": "To operate the system and debug it with evidence.",
+      "build": "Dashboards, alerts, runbook and a completed backup/restore drill.",
+      "lesson": null
+    },
+    {
+      "id": "32.12",
+      "title": "Milestone 12: Deployment, demo and technical review",
+      "concepts": ["docker compose deployment", "CI/CD", "demo script", "acceptance tests", "trade-off defense"],
+      "whenToUse": "To finish: ship, demonstrate and defend the system.",
+      "build": "One-command deployment, recorded demo, acceptance test report and a technical review Q&A.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "32.L1", "title": "Walking skeleton", "description": "End-to-end thin slice: voice/text in → router → graph → one tool → response, deployed with docker compose and traced." },
+    { "id": "32.L2", "title": "Feature-complete integration", "description": "All required components integrated with approvals, memory, MCP and n8n automation." },
+    { "id": "32.L3", "title": "Hardening and release", "description": "Evals, red-team, observability, runbook, backup/restore and final demo." }
+  ],
+  "assignment": "Deliver the capstone against the project acceptance template in 04-PROJECTS: problem and users, non-goals, architecture, data contracts, tool permissions, failure modes, tests and evals, latency/cost budget, security review, runbook and demo script.",
+  "miniProject": { "title": "Personal Agent Platform / MDM Ops Agent", "description": "The integrated, deployed, evaluated and documented capstone system that reuses the course's template toolkit." },
+  "templates": ["tpl-llm-gateway", "tpl-cost-router", "tpl-langgraph-hitl-workflow", "tpl-memory-layer", "tpl-mcp-server", "tpl-rag-service", "tpl-voice-agent", "tpl-n8n-workflows", "tpl-scheduled-agent", "tpl-eval-harness", "tpl-observability", "tpl-guardrails", "tpl-agent-api-service", "tpl-docker-compose-stack"],
+  "qualityGate": [
+    "All acceptance criteria from the product brief are met and demonstrated.",
+    "Eval and red-team suites pass in CI with documented thresholds; zero unauthorized actions.",
+    "System deploys with one command and recovers from a restart mid-run.",
+    "Threat model, ADRs, runbook and system card are complete.",
+    "Can answer technical review questions on every major trade-off."
+  ],
+  "references": [
+    { "title": "LangSmith docs", "url": "https://docs.smith.langchain.com" },
+    { "title": "OpenAI API docs", "url": "https://platform.openai.com/docs" },
+    { "title": "Gemini API docs", "url": "https://ai.google.dev/gemini-api/docs" },
+    { "title": "Docker docs", "url": "https://docs.docker.com" }
+  ]
+}

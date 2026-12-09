@@ -1,0 +1,138 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "28-observability-llmops",
+  "order": 28,
+  "title": "Observability & LLMOps",
+  "phase": 8,
+  "level": "advanced",
+  "estimatedHours": 14,
+  "contentStatus": "planned",
+  "summary": "See inside your AI systems in production: traces and spans for LLM calls and agent steps, OpenTelemetry GenAI semantic conventions, LangSmith, Langfuse and Arize Phoenix, safe logging with PII redaction, cost and token dashboards, latency SLOs, prompt version management, feedback capture, drift monitoring and incident response.",
+  "whyItMatters": "Agents fail silently: a wrong tool argument, a retrieval miss, a cost spike. Without traces you cannot debug, and without metrics you cannot operate.",
+  "prerequisites": ["02-software-engineering-for-ai", "14-langgraph-core", "27-evaluation-testing"],
+  "outcomes": [
+    "Can instrument LLM calls, tool calls and agent graphs with traces and spans.",
+    "Can export telemetry using OpenTelemetry and view it in LangSmith, Langfuse or Phoenix.",
+    "Can log prompts and outputs safely with redaction and retention policies.",
+    "Can build cost, token and latency dashboards with SLOs and alerts.",
+    "Can run an incident response for an AI system using traces."
+  ],
+  "tools": ["OpenTelemetry (Python SDK)", "LangSmith", "Langfuse", "Arize Phoenix", "structlog / logging", "Prometheus/Grafana (optional)"],
+  "topics": [
+    {
+      "id": "28.01",
+      "title": "Observability fundamentals for AI systems",
+      "concepts": ["logs vs metrics vs traces", "what's different about LLM apps", "trace, span, attributes, events", "correlation IDs", "sampling"],
+      "whenToUse": "Before your first deployment.",
+      "build": "A trace design for one agent request: which spans and attributes you will record.",
+      "lesson": null
+    },
+    {
+      "id": "28.02",
+      "title": "Structured logging done right",
+      "concepts": ["JSON logs", "context propagation", "log levels", "request IDs", "avoiding secrets in logs", "log retention"],
+      "whenToUse": "In every service, as the baseline before tracing.",
+      "build": "A structlog setup with request IDs and automatic secret scrubbing.",
+      "lesson": null
+    },
+    {
+      "id": "28.03",
+      "title": "OpenTelemetry and GenAI semantic conventions",
+      "concepts": ["OTel SDK and exporters", "auto vs manual instrumentation", "GenAI semantic conventions (model, tokens, operation)", "OTLP", "vendor-neutral pipelines"],
+      "whenToUse": "When you want telemetry that is portable across backends.",
+      "build": "Manual OTel spans around LLM and tool calls exported via OTLP.",
+      "lesson": null
+    },
+    {
+      "id": "28.04",
+      "title": "LangSmith tracing",
+      "concepts": ["tracing LangChain/LangGraph runs", "run trees", "metadata and tags", "datasets from traces", "online evaluators", "project organization"],
+      "whenToUse": "When building with LangChain/LangGraph and you want first-class integration.",
+      "build": "Trace your LangGraph agent in LangSmith and find the slowest node.",
+      "lesson": null
+    },
+    {
+      "id": "28.05",
+      "title": "Langfuse and Arize Phoenix",
+      "concepts": ["self-hosted vs cloud", "observations and generations", "prompt management", "scores and feedback", "Phoenix for local trace exploration", "OTel compatibility"],
+      "whenToUse": "When you want open-source or self-hosted observability.",
+      "build": "Self-host Langfuse with docker compose and send traces from two different frameworks.",
+      "lesson": null
+    },
+    {
+      "id": "28.06",
+      "title": "Safe prompt/response logging and PII redaction",
+      "concepts": ["redaction before export", "hashing identifiers", "field-level masking", "retention windows", "access control on traces", "compliance requirements"],
+      "whenToUse": "Whenever prompts may contain user, device or customer data.",
+      "build": "A span processor that redacts emails, serials and tokens before export.",
+      "lesson": null
+    },
+    {
+      "id": "28.07",
+      "title": "Cost, token and latency dashboards",
+      "concepts": ["token accounting per request/user/feature", "cost attribution", "p50/p95/p99 latency", "time-to-first-token", "error rates", "budgets"],
+      "whenToUse": "When you need to know what your system costs and how fast it is.",
+      "build": "A dashboard of cost per feature and p95 latency per node.",
+      "lesson": null
+    },
+    {
+      "id": "28.08",
+      "title": "SLOs and alerting",
+      "concepts": ["SLIs and SLOs for AI (latency, success, quality)", "error budgets", "alert fatigue", "quality alerts from online evals", "on-call basics"],
+      "whenToUse": "When the system has users who depend on it.",
+      "build": "Define SLOs for your agent API and alerts for SLO burn.",
+      "lesson": null
+    },
+    {
+      "id": "28.09",
+      "title": "Prompt and config version management",
+      "concepts": ["prompt registries", "versioned prompts linked to traces", "rollout and rollback", "feature flags", "model version pinning"],
+      "whenToUse": "When prompts change frequently or multiple prompt versions run in parallel.",
+      "build": "Move prompts into a managed registry and link each trace to its prompt version.",
+      "lesson": null
+    },
+    {
+      "id": "28.10",
+      "title": "Feedback capture",
+      "concepts": ["explicit (thumbs, ratings) vs implicit feedback", "attaching feedback to traces", "feedback-driven datasets", "bias in feedback"],
+      "whenToUse": "When you want users to tell you where the system fails.",
+      "build": "Thumbs-up/down feedback in your chat UI stored as trace scores.",
+      "lesson": null
+    },
+    {
+      "id": "28.11",
+      "title": "Drift and quality monitoring",
+      "concepts": ["input distribution drift", "provider model changes", "retrieval corpus drift", "quality trend monitoring", "canary prompts"],
+      "whenToUse": "For long-lived systems where inputs, data or models change over time.",
+      "build": "A weekly canary eval job that alerts when quality drops.",
+      "lesson": null
+    },
+    {
+      "id": "28.12",
+      "title": "Incident response for AI systems",
+      "concepts": ["detect, triage, mitigate, learn", "kill switches and fallbacks", "trace-driven root cause analysis", "blameless postmortems", "runbooks"],
+      "whenToUse": "When something goes wrong in production — prepare before it does.",
+      "build": "A runbook and a simulated incident (bad prompt rollout) resolved using traces.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "28.L1", "title": "Instrument an agent", "description": "Add OTel spans and LangSmith or Langfuse tracing to your LangGraph agent; identify slowest and most expensive steps." },
+    { "id": "28.L2", "title": "Self-hosted Langfuse with redaction", "description": "Run Langfuse locally, add a redaction processor and verify no PII is exported." },
+    { "id": "28.L3", "title": "Cost and SLO dashboard", "description": "Build dashboards for cost per feature and latency percentiles with alerts." }
+  ],
+  "assignment": "Make your ops agent operable: full tracing, redaction, cost/latency dashboards, SLOs with alerts, prompt versioning and feedback capture. Run a simulated incident (a prompt rollout that breaks tool arguments), resolve it using traces and write a blameless postmortem.",
+  "miniProject": { "title": "Observability Kit", "description": "Drop-in tracing, redaction, cost accounting and dashboards for any agent in the course; becomes tpl-observability." },
+  "templates": ["tpl-observability"],
+  "qualityGate": [
+    "Every LLM and tool call in your agent produces a span with model, tokens and latency.",
+    "Redaction is verified: no emails, tokens or serials appear in exported traces.",
+    "You can state your agent's p95 latency and cost per request from a dashboard.",
+    "A written runbook exists and was exercised in a simulated incident."
+  ],
+  "references": [
+    { "title": "OpenTelemetry docs", "url": "https://opentelemetry.io/docs/" },
+    { "title": "LangSmith docs", "url": "https://docs.smith.langchain.com" },
+    { "title": "Langfuse docs", "url": "https://langfuse.com/docs" }
+  ]
+}

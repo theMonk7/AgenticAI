@@ -1,0 +1,20 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-ingestion-pipeline",
+  "title": "Document Ingestion Pipeline",
+  "category": "rag",
+  "builtIn": "10-rag-engineering",
+  "status": "planned",
+  "description": "Load, parse, chunk, embed and upsert documents incrementally, using content hashes, metadata and a pluggable vector store.",
+  "pluginPoints": [
+    "Swap parser (Docling/Unstructured)",
+    "Swap chunker",
+    "Swap vector store (pgvector/Qdrant/Chroma)"
+  ],
+  "stack": [
+    "docling",
+    "pgvector",
+    "qdrant-client",
+    "chromadb"
+  ]
+}

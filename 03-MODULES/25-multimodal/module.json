@@ -1,0 +1,129 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "25-multimodal",
+  "order": 25,
+  "title": "Multimodal AI: Vision, Documents, Audio & Video",
+  "phase": 7,
+  "level": "advanced",
+  "estimatedHours": 16,
+  "contentStatus": "planned",
+  "summary": "Work with images, PDFs, audio and video as first-class inputs and outputs: native vision vs OCR, document understanding, transcription, video understanding, image generation and editing, multimodal embeddings and structured extraction from media, with attention to media resolution, token cost and safety.",
+  "whyItMatters": "Real enterprise inputs are screenshots, scanned PDFs, call recordings and screen captures. Agents that can read them turn unstructured evidence into structured data and actions.",
+  "prerequisites": ["05-model-providers-apis", "07-structured-outputs", "09-embeddings-vector-search", "10-rag-engineering"],
+  "outcomes": [
+    "Can send images, PDFs, audio and video to OpenAI and Gemini APIs and control resolution/cost.",
+    "Can choose between OCR pipelines and native vision models for document tasks.",
+    "Can extract validated structured data from screenshots, forms and documents.",
+    "Can build multimodal retrieval using multimodal embeddings.",
+    "Can generate and edit images programmatically with safety controls."
+  ],
+  "tools": ["OpenAI Responses API (image/file inputs, image generation)", "Gemini Interactions API (multimodal inputs, Files API)", "Gemini multimodal embeddings (e.g. gemini-embedding-2 — verify)", "Docling / PyMuPDF", "Tesseract (baseline OCR)", "Pillow", "ffmpeg"],
+  "topics": [
+    {
+      "id": "25.01",
+      "title": "How multimodal models see and hear",
+      "concepts": ["image patches/tokens", "audio and video tokenization", "context cost per modality", "native multimodal vs pipeline", "modality limits per model"],
+      "whenToUse": "To estimate cost and choose the right model before processing media at scale.",
+      "build": "A token/cost calculator comparing an image, a 10-page PDF and a 1-minute audio clip across providers.",
+      "lesson": null
+    },
+    {
+      "id": "25.02",
+      "title": "Image understanding",
+      "concepts": ["inline bytes vs URLs vs file uploads", "media resolution / detail settings", "multi-image prompts", "grounding and bounding boxes", "chart and screenshot reading"],
+      "whenToUse": "When the input is a screenshot, photo, chart or diagram.",
+      "build": "A tool that reads an error-dialog screenshot from a device and returns the error code and suggested fix.",
+      "lesson": null
+    },
+    {
+      "id": "25.03",
+      "title": "Document and PDF understanding",
+      "concepts": ["native PDF input", "layout and table extraction", "OCR vs native vision trade-offs", "page chunking for long docs", "Docling-style parsing", "citations to page numbers"],
+      "whenToUse": "When processing contracts, policies, scanned forms or technical manuals.",
+      "build": "A pipeline that converts admin-guide PDFs into structured sections with page-level citations.",
+      "lesson": null
+    },
+    {
+      "id": "25.04",
+      "title": "Multimodal structured extraction",
+      "concepts": ["Pydantic schemas for media", "field-level confidence", "validation and repair loops", "human review queue", "batch processing"],
+      "whenToUse": "When you need database-ready fields (asset tag, serial, date, totals) from images or documents.",
+      "build": "An extractor that turns photos of device labels into validated asset records.",
+      "lesson": null
+    },
+    {
+      "id": "25.05",
+      "title": "Audio understanding and transcription",
+      "concepts": ["speech-to-text models", "diarization", "timestamps", "language detection", "audio Q&A vs transcription", "chunking long audio"],
+      "whenToUse": "When working with call recordings, meetings or voice notes.",
+      "build": "A support-call analyzer that transcribes, diarizes and summarizes the issue and resolution.",
+      "lesson": null
+    },
+    {
+      "id": "25.06",
+      "title": "Video understanding",
+      "concepts": ["frame sampling", "video via Files API", "timestamp-referenced answers", "screen-recording analysis", "cost control for long videos"],
+      "whenToUse": "When a screen recording or video demo contains the evidence you need.",
+      "build": "A tool that watches a user's screen recording and produces reproduction steps for a bug report.",
+      "lesson": null
+    },
+    {
+      "id": "25.07",
+      "title": "Image generation and editing",
+      "concepts": ["text-to-image", "instruction-based editing", "reference images and consistency", "Gemini image models (Nano Banana family — verify) and OpenAI image models", "provenance/watermarks", "content policies"],
+      "whenToUse": "When the agent must produce diagrams, mockups, illustrations or edit existing images.",
+      "build": "A generator that produces consistent illustrated onboarding cards from text steps.",
+      "lesson": null
+    },
+    {
+      "id": "25.08",
+      "title": "Multimodal embeddings and retrieval",
+      "concepts": ["shared embedding spaces", "image/text cross-retrieval", "multimodal embedding models (verify current IDs)", "indexing images and PDFs", "hybrid with captions"],
+      "whenToUse": "When users search by screenshot or expect answers grounded in images/diagrams.",
+      "build": "A 'search by screenshot' index over a knowledge base of error screenshots and KB articles.",
+      "lesson": null
+    },
+    {
+      "id": "25.09",
+      "title": "Multimodal RAG",
+      "concepts": ["page-image retrieval", "caption + image dual indexing", "figure and table grounding", "answer with image citations", "evaluation of multimodal RAG"],
+      "whenToUse": "When manuals and runbooks rely on diagrams and screenshots, not just text.",
+      "build": "A RAG assistant that answers from a visual admin guide and cites the figure used.",
+      "lesson": null
+    },
+    {
+      "id": "25.10",
+      "title": "Cost, latency and preprocessing",
+      "concepts": ["resizing and cropping", "media resolution knobs", "caching uploaded files", "batch APIs for media", "when to downsample audio/video"],
+      "whenToUse": "Before running multimodal workloads at any meaningful volume.",
+      "build": "A preprocessing step that cuts image/PDF token cost by at least 40% without losing accuracy on an eval set.",
+      "lesson": null
+    },
+    {
+      "id": "25.11",
+      "title": "Safety and privacy for media",
+      "concepts": ["PII in screenshots (names, emails, serials)", "redaction/blurring", "prompt injection inside images", "generated-content policies", "consent for recordings"],
+      "whenToUse": "Whenever users upload media that may contain personal or sensitive data.",
+      "build": "A redaction step that detects and blurs emails and names in screenshots before they reach a hosted model.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "25.L1", "title": "Screenshot-to-ticket", "description": "Turn device error screenshots into structured tickets with error code, OS, app, severity and suggested KB article." },
+    { "id": "25.L2", "title": "Visual admin guide RAG", "description": "Index a PDF admin guide including figures; answer questions with page and figure citations." },
+    { "id": "25.L3", "title": "Call recording analyzer", "description": "Transcribe and diarize a support call, extract issue/resolution fields and compare OpenAI vs Gemini quality and cost." }
+  ],
+  "assignment": "Build a multimodal intake service: accepts screenshots, PDFs, audio or short screen recordings and returns a validated IncidentReport model with evidence references. Include redaction, a 20-item eval set with field-level accuracy, and a cost comparison across two providers.",
+  "miniProject": { "title": "Multimodal Incident Intake", "description": "A service that converts mixed media evidence into structured incident records for the MDM ops agent; becomes tpl-multimodal-pipeline." },
+  "templates": ["tpl-multimodal-pipeline"],
+  "qualityGate": [
+    "Field-level extraction accuracy of at least 90% on your 20-item eval set.",
+    "Documented per-item cost for each modality and provider.",
+    "PII redaction runs before any hosted call and is covered by tests.",
+    "Can justify OCR vs native vision for a given document type."
+  ],
+  "references": [
+    { "title": "OpenAI API docs", "url": "https://platform.openai.com/docs" },
+    { "title": "Gemini API docs", "url": "https://ai.google.dev/gemini-api/docs" }
+  ]
+}

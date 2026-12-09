@@ -1,0 +1,141 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "09-embeddings-vector-search",
+  "order": 9,
+  "title": "Embeddings & Vector Search",
+  "phase": 3,
+  "level": "intermediate",
+  "estimatedHours": 12,
+  "contentStatus": "planned",
+  "summary": "Understand and engineer semantic search: embedding models (including OpenAI text embeddings and multimodal Gemini embeddings), similarity metrics, chunking basics, approximate nearest neighbour indexes (HNSW, IVF), vector databases (pgvector, Qdrant, Chroma, LanceDB), metadata filtering, hybrid BM25 + dense search, dimensionality reduction and Matryoshka embeddings, and cost/performance trade-offs.",
+  "whyItMatters": "Retrieval quality is the ceiling for RAG and long-term agent memory. Bad embeddings, chunking or indexes produce confident but wrong answers.",
+  "prerequisites": ["04-llm-fundamentals", "05-model-providers-apis"],
+  "outcomes": [
+    "Can explain how embeddings encode meaning and how similarity search works",
+    "Can choose an embedding model and dimension size with measured trade-offs",
+    "Can stand up pgvector or Qdrant and run filtered, hybrid queries",
+    "Can explain HNSW parameters and their effect on recall and latency",
+    "Can measure retrieval quality with recall@k and MRR"
+  ],
+  "tools": ["openai", "google-genai>=2.3", "numpy", "pgvector + psycopg", "qdrant-client", "chromadb", "lancedb", "rank-bm25", "sentence-transformers (optional)"],
+  "topics": [
+    {
+      "id": "09.01",
+      "title": "Embeddings deep dive",
+      "concepts": ["vector representations", "semantic space", "training objectives (contrastive)", "symmetric vs asymmetric search", "query vs document embeddings / task types", "normalisation"],
+      "whenToUse": "Before building any search, dedup, clustering or memory feature.",
+      "build": "Embed IT knowledge-base titles and visualise clusters in 2D.",
+      "lesson": null
+    },
+    {
+      "id": "09.02",
+      "title": "Embedding models: hosted, multimodal and local",
+      "concepts": ["OpenAI text-embedding-3 family", "Gemini embeddings incl. multimodal gemini-embedding-2", "open-source models (sentence-transformers)", "MTEB leaderboard caution", "re-embedding cost on model change"],
+      "whenToUse": "When selecting an embedding model for a corpus and budget.",
+      "build": "Compare two hosted and one local embedding model on 30 query/document pairs.",
+      "lesson": null
+    },
+    {
+      "id": "09.03",
+      "title": "Similarity metrics and brute-force search",
+      "concepts": ["cosine similarity", "dot product", "Euclidean distance", "normalised vectors", "brute-force kNN with NumPy", "score thresholds"],
+      "whenToUse": "For small corpora (thousands of items) and to understand what indexes approximate.",
+      "build": "A NumPy-only semantic search over 5,000 tickets.",
+      "lesson": null
+    },
+    {
+      "id": "09.04",
+      "title": "Chunking fundamentals for retrieval",
+      "concepts": ["why chunk", "fixed-size with overlap", "recursive/structural splitting", "chunk size vs precision", "parent-child chunks preview", "keeping metadata with chunks"],
+      "whenToUse": "Whenever documents are longer than what one embedding should represent.",
+      "build": "Chunk an MDM admin guide three ways and compare retrieval results.",
+      "lesson": null
+    },
+    {
+      "id": "09.05",
+      "title": "Approximate nearest neighbour indexes",
+      "concepts": ["why ANN", "HNSW graph (M, ef_construction, ef_search)", "IVF and product quantization", "recall vs latency trade-off", "index build time and memory"],
+      "whenToUse": "When the corpus is too large for brute force or latency budgets are tight.",
+      "build": "Tune HNSW parameters and chart recall@10 vs query latency.",
+      "lesson": null
+    },
+    {
+      "id": "09.06",
+      "title": "pgvector: vectors in Postgres",
+      "concepts": ["vector column type", "HNSW and IVFFlat indexes", "distance operators", "SQL filters with vectors", "transactions and joins", "when Postgres is enough"],
+      "whenToUse": "When you already run Postgres or need relational data and vectors together.",
+      "build": "Store and query ticket embeddings in pgvector running in Docker.",
+      "lesson": null
+    },
+    {
+      "id": "09.07",
+      "title": "Dedicated vector databases: Qdrant, Chroma, LanceDB",
+      "concepts": ["collections and points", "payloads/metadata", "embedded vs server mode", "persistence", "scaling and sharding basics", "choosing a store"],
+      "whenToUse": "When you need advanced filtering, scale or embedded local storage.",
+      "build": "Implement a VectorStore interface with Qdrant and Chroma backends.",
+      "lesson": null
+    },
+    {
+      "id": "09.08",
+      "title": "Metadata filtering and multi-tenancy",
+      "concepts": ["pre- vs post-filtering", "payload indexes", "tenant isolation", "access-control filters", "time-based filters"],
+      "whenToUse": "When results must respect tenant, permission, product version or recency.",
+      "build": "Enforce per-tenant and per-OS-platform filters in search results.",
+      "lesson": null
+    },
+    {
+      "id": "09.09",
+      "title": "Hybrid search: BM25 + dense",
+      "concepts": ["lexical search and BM25", "sparse vectors", "why dense misses exact terms (error codes, IDs)", "reciprocal rank fusion", "weighting strategies"],
+      "whenToUse": "When queries contain error codes, product names or IDs that semantic search misses.",
+      "build": "Fuse BM25 and dense results and show the win on error-code queries.",
+      "lesson": null
+    },
+    {
+      "id": "09.10",
+      "title": "Dimensions, Matryoshka embeddings and quantization",
+      "concepts": ["dimension vs quality vs storage", "Matryoshka truncation", "scalar/binary quantization", "rescoring", "memory budgeting"],
+      "whenToUse": "When storage or latency costs matter at scale.",
+      "build": "Truncate embeddings to several sizes and measure recall and storage.",
+      "lesson": null
+    },
+    {
+      "id": "09.11",
+      "title": "Measuring retrieval quality",
+      "concepts": ["labelled query sets", "recall@k", "precision@k", "MRR", "nDCG", "failure analysis"],
+      "whenToUse": "Before and after any change to embeddings, chunking or index settings.",
+      "build": "A retrieval evaluation script producing recall@k and MRR for your index.",
+      "lesson": null
+    },
+    {
+      "id": "09.12",
+      "title": "Operational concerns: updates, cost and re-indexing",
+      "concepts": ["upserts and deletes", "embedding cache", "batch embedding", "re-embedding migrations", "cost estimation", "backup and restore"],
+      "whenToUse": "When moving a vector index from prototype to something maintained.",
+      "build": "An embedding cache keyed by content hash plus a re-index script.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "09.L1", "title": "Semantic ticket search", "description": "Build NumPy brute-force search, then pgvector with HNSW, over a synthetic IT ticket corpus; compare latency and recall." },
+    { "id": "09.L2", "title": "Hybrid search for error codes", "description": "Implement BM25 + dense hybrid retrieval with reciprocal rank fusion and evaluate on queries containing MDM error codes." },
+    { "id": "09.L3", "title": "Embedding model bake-off", "description": "Evaluate at least three embedding models and two dimension sizes on a labelled query set; report recall@k, cost and storage." }
+  ],
+  "assignment": "Implement a provider-neutral `VectorStore` and `Embedder` interface with two backends each, metadata filtering, hybrid search and an evaluation script. Write an ADR recommending a stack for a 1M-document corpus.",
+  "miniProject": { "title": "Knowledge search engine", "description": "A reusable search component over an MDM knowledge base: embedding cache, pluggable vector store, hybrid search, tenant filters and a retrieval evaluation report. It feeds the RAG modules." },
+  "templates": ["tpl-ingestion-pipeline"],
+  "qualityGate": [
+    "Retrieval evaluated with recall@k and MRR on at least 30 labelled queries",
+    "Hybrid search measurably beats dense-only on exact-term queries",
+    "Vector store backend can be swapped via config",
+    "Tenant filter isolation is tested"
+  ],
+  "references": [
+    { "title": "OpenAI platform docs", "url": "https://platform.openai.com/docs" },
+    { "title": "Gemini API docs", "url": "https://ai.google.dev/gemini-api/docs" },
+    { "title": "pgvector", "url": "https://github.com/pgvector/pgvector" },
+    { "title": "Qdrant documentation", "url": "https://qdrant.tech/documentation/" },
+    { "title": "Chroma documentation", "url": "https://docs.trychroma.com" },
+    { "title": "LanceDB documentation", "url": "https://lancedb.github.io/lancedb/" }
+  ]
+}

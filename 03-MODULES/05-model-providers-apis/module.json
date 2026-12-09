@@ -1,0 +1,149 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "05-model-providers-apis",
+  "order": 5,
+  "title": "Model Providers & APIs: OpenAI, Gemini and Local",
+  "phase": 2,
+  "level": "beginner",
+  "estimatedHours": 14,
+  "contentStatus": "planned",
+  "summary": "Learn the current provider APIs in depth and hide them behind a clean, provider-neutral gateway. Covers the OpenAI Responses API (state, streaming, reasoning effort, built-in tools), the Gemini Interactions API via google-genai (server-side state with previous_interaction_id, store=false, background execution) and the legacy generateContent API, optional Ollama, OpenAI-compatible endpoints, LiteLLM, a config-driven model registry, retries, rate limits and usage/cost tracking.",
+  "whyItMatters": "Provider APIs and model IDs change every few months. A gateway with a model registry from config lets every later project swap or compare providers without rewriting code.",
+  "prerequisites": ["03-async-concurrency", "04-llm-fundamentals"],
+  "outcomes": [
+    "Can call OpenAI's Responses API and Gemini's Interactions API for text, streaming and multi-turn",
+    "Can explain stateless vs server-side conversation state and data retention trade-offs",
+    "Can implement a provider-neutral ChatProvider interface with fallback",
+    "Can track tokens, latency and cost per call from usage metadata",
+    "Can change models purely through configuration"
+  ],
+  "tools": ["openai", "google-genai>=2.3", "litellm", "ollama (optional)", "httpx", "tenacity", "pydantic-settings"],
+  "topics": [
+    {
+      "id": "05.01",
+      "title": "The provider landscape and API generations",
+      "concepts": ["chat completions vs Responses API (OpenAI)", "generateContent (legacy) vs Interactions API (Gemini)", "SDK vs raw REST", "API versioning and deprecations", "where new features launch"],
+      "whenToUse": "Before choosing which API surface to build on for a new project.",
+      "build": "A one-page comparison of the request/response shapes of both providers' current APIs.",
+      "lesson": null
+    },
+    {
+      "id": "05.02",
+      "title": "OpenAI Responses API essentials",
+      "concepts": ["client.responses.create", "input items vs instructions", "output items and output_text", "usage object", "reasoning effort parameter", "store and data controls"],
+      "whenToUse": "For any new OpenAI integration; it is the recommended surface for text, tools and agents.",
+      "build": "A typed wrapper that sends instructions + input and returns text, usage and latency.",
+      "lesson": null
+    },
+    {
+      "id": "05.03",
+      "title": "OpenAI conversation state and streaming",
+      "concepts": ["previous_response_id", "Conversations API", "manual history management", "streaming events", "delta accumulation", "background mode for long tasks"],
+      "whenToUse": "For multi-turn chat and for showing output progressively in UIs.",
+      "build": "A streaming multi-turn chat using server-side state, then the same with client-managed history.",
+      "lesson": null
+    },
+    {
+      "id": "05.04",
+      "title": "Gemini Interactions API essentials (google-genai)",
+      "concepts": ["genai.Client", "client.interactions.create", "input and system_instruction", "output_text and execution steps", "generation_config and thinking_level", "API key vs Vertex/Cloud auth"],
+      "whenToUse": "For any new Gemini integration; it is GA and the recommended surface as of June 2026.",
+      "build": "The same typed wrapper as 05.02, implemented for Gemini.",
+      "lesson": null
+    },
+    {
+      "id": "05.05",
+      "title": "Gemini state, storage, streaming and background execution",
+      "concepts": ["previous_interaction_id", "interaction-scoped params (tools, system_instruction re-sent each turn)", "store=false and retention windows", "background=true for long tasks", "streaming", "implicit caching"],
+      "whenToUse": "For multi-turn Gemini apps, long-running agent tasks, and when data retention policy matters.",
+      "build": "A multi-turn Gemini chat in stateful mode and a stateless store=false variant; compare cost and behaviour.",
+      "lesson": null
+    },
+    {
+      "id": "05.06",
+      "title": "Legacy and compatibility surfaces",
+      "concepts": ["generateContent (still supported)", "OpenAI-compatible endpoints (Gemini, Ollama, others)", "chat completions in older code", "migration guides", "reading old tutorials safely"],
+      "whenToUse": "When maintaining older code, using frameworks that expect OpenAI-compatible APIs, or reading older examples.",
+      "build": "Call Gemini through its OpenAI-compatible endpoint with the OpenAI SDK and note what is lost.",
+      "lesson": null
+    },
+    {
+      "id": "05.07",
+      "title": "Optional: Ollama and local inference",
+      "concepts": ["Ollama Python client", "OpenAI-compatible local endpoint", "model capability gaps (tools, JSON)", "latency/throughput on laptop hardware", "privacy-first routing"],
+      "whenToUse": "When data must stay local, for offline work, or to cut costs during development.",
+      "build": "Add a local provider to the gateway and route 'private' requests to it.",
+      "lesson": null
+    },
+    {
+      "id": "05.08",
+      "title": "Designing a provider-neutral gateway",
+      "concepts": ["ChatProvider Protocol", "normalized request/response models", "capability flags", "adapter per provider", "streaming interface", "fallback chain"],
+      "whenToUse": "In every project that may use more than one provider or may switch models.",
+      "build": "Implement the gateway with OpenAI and Gemini adapters behind one interface.",
+      "lesson": null
+    },
+    {
+      "id": "05.09",
+      "title": "Model registry from configuration",
+      "concepts": ["logical model names (fast, smart, cheap)", "YAML/TOML model config", "pricing table", "capabilities per model", "deprecation handling", "never hardcode model IDs"],
+      "whenToUse": "Always; providers deprecate and reroute model IDs regularly.",
+      "build": "A models.yaml registry mapping logical roles to provider model IDs, loaded with validation.",
+      "lesson": null
+    },
+    {
+      "id": "05.10",
+      "title": "LiteLLM and other multi-provider libraries",
+      "concepts": ["LiteLLM unified completion", "LiteLLM proxy", "budgets and keys per team", "trade-offs vs own gateway", "framework-native model abstractions (LangChain init_chat_model)"],
+      "whenToUse": "When you need many providers quickly or a shared proxy with budgets, and accept an extra dependency.",
+      "build": "Swap your gateway's backend to LiteLLM for one provider and compare code and behaviour.",
+      "lesson": null
+    },
+    {
+      "id": "05.11",
+      "title": "Errors, retries and rate limits per provider",
+      "concepts": ["error classes per SDK", "429 and retry-after", "5xx and timeouts", "SDK built-in retries", "circuit breaker", "graceful degradation"],
+      "whenToUse": "In any production call path; providers have outages and rate limits.",
+      "build": "Add retry, timeout and circuit-breaker policies to the gateway with tests.",
+      "lesson": null
+    },
+    {
+      "id": "05.12",
+      "title": "Usage, cost and latency tracking",
+      "concepts": ["input/output/reasoning/cached tokens", "cost calculation from registry prices", "TTFT and total latency", "per-call metadata logging", "budgets and alerts"],
+      "whenToUse": "From day one; costs grow silently in agent loops.",
+      "build": "A usage tracker that logs every call to SQLite and prints a daily cost report per model.",
+      "lesson": null
+    },
+    {
+      "id": "05.13",
+      "title": "Batch, flex and priority processing",
+      "concepts": ["batch APIs for offline jobs", "flex/low-priority tiers", "priority tiers", "webhooks for completion", "cost vs latency trade-off"],
+      "whenToUse": "For large offline workloads such as nightly evals or bulk classification.",
+      "build": "Submit a small batch classification job and compare cost with synchronous calls.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "05.L1", "title": "Same task, two providers", "description": "Implement a ticket summariser against both the OpenAI Responses API and the Gemini Interactions API, with streaming and multi-turn follow-ups; record differences." },
+    { "id": "05.L2", "title": "LLM gateway v1", "description": "Build a provider-neutral gateway with a models.yaml registry, adapters, fallback, retries and usage tracking. All unit tests use fakes." },
+    { "id": "05.L3", "title": "State and retention experiment", "description": "Compare client-managed history, previous_response_id and previous_interaction_id for a 10-turn chat: tokens sent, cost, latency and retention settings." }
+  ],
+  "assignment": "Extend the gateway with a third backend (Ollama or an OpenAI-compatible endpoint), a 'privacy' routing rule, and a cost budget guard that refuses calls once a daily limit is hit. Document the design in an ADR.",
+  "miniProject": { "title": "Model workbench CLI", "description": "A CLI that runs a prompt across all configured models, streams results side by side, and reports tokens, latency and cost. It becomes the reusable LLM gateway used by every later module." },
+  "templates": ["tpl-llm-gateway"],
+  "qualityGate": [
+    "Changing a model requires editing only models.yaml",
+    "Gateway falls back to a secondary provider when the primary fails (tested)",
+    "Every call logs tokens, latency and computed cost",
+    "Can explain retention defaults and how to disable storage for both providers"
+  ],
+  "references": [
+    { "title": "OpenAI platform docs", "url": "https://platform.openai.com/docs" },
+    { "title": "Gemini API docs", "url": "https://ai.google.dev/gemini-api/docs" },
+    { "title": "Gemini Interactions API overview", "url": "https://ai.google.dev/gemini-api/docs/interactions-overview" },
+    { "title": "Gemini models", "url": "https://ai.google.dev/gemini-api/docs/models" },
+    { "title": "LiteLLM docs", "url": "https://docs.litellm.ai" },
+    { "title": "Ollama", "url": "https://ollama.com" }
+  ]
+}

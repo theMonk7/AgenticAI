@@ -1,0 +1,18 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-guardrails",
+  "title": "Guardrails Layer",
+  "category": "ops",
+  "builtIn": "29-security-guardrails-governance",
+  "status": "planned",
+  "description": "Input/output guards: prompt-injection heuristics, PII and secret redaction, topic/policy checks, tool-permission enforcement and audit.",
+  "pluginPoints": [
+    "Add a guard",
+    "Choose block/redact/escalate",
+    "Plug into any agent"
+  ],
+  "stack": [
+    "guardrails-ai",
+    "presidio-analyzer"
+  ]
+}

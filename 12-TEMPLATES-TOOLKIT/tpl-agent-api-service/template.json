@@ -1,0 +1,19 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-agent-api-service",
+  "title": "Agent API Service",
+  "category": "deploy",
+  "builtIn": "30-backend-apis-deployment",
+  "status": "planned",
+  "description": "FastAPI service wrapping any agent, with SSE streaming, auth, thread/session ids, background jobs, health checks and OpenAPI.",
+  "pluginPoints": [
+    "Mount any graph/agent",
+    "Change auth",
+    "Add endpoints"
+  ],
+  "stack": [
+    "fastapi",
+    "uvicorn",
+    "sse-starlette"
+  ]
+}

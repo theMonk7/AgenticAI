@@ -1,0 +1,20 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-voice-agent",
+  "title": "Voice Agent",
+  "category": "multimodal",
+  "builtIn": "26-voice-agents",
+  "status": "planned",
+  "description": "Real-time voice agent (speech-to-speech or STT-LLM-TTS cascade) with VAD, barge-in, tool calls and latency metrics.",
+  "pluginPoints": [
+    "Swap realtime provider",
+    "Add tools",
+    "Telephony via SIP"
+  ],
+  "stack": [
+    "livekit-agents",
+    "pipecat-ai",
+    "openai",
+    "google-genai"
+  ]
+}

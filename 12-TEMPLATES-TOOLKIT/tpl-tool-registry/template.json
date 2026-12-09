@@ -1,0 +1,18 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-tool-registry",
+  "title": "Tool Registry & Safe Executor",
+  "category": "agents",
+  "builtIn": "08-tool-calling",
+  "status": "planned",
+  "description": "Decorator-based typed tools exported as JSON schema for any provider, with permission classes (read/write/destructive), timeouts, idempotency keys and an audit log.",
+  "pluginPoints": [
+    "Register a function as a tool",
+    "Require approval for write tools",
+    "Export to OpenAI/Gemini/MCP formats"
+  ],
+  "stack": [
+    "pydantic",
+    "jsonschema"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-llm-gateway",
+  "title": "LLM Gateway (provider-neutral)",
+  "category": "llm",
+  "builtIn": "05-model-providers-apis",
+  "status": "planned",
+  "description": "One interface for OpenAI (Responses API), Gemini (Interactions API) and optional Ollama. Model registry from config, streaming, fallback, usage and cost tracking.",
+  "pluginPoints": [
+    "Add a provider by implementing ChatProvider",
+    "Change models in models.yaml, not code",
+    "Fallback chain per task"
+  ],
+  "stack": [
+    "openai",
+    "google-genai>=2.3",
+    "httpx",
+    "pydantic"
+  ]
+}

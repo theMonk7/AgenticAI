@@ -1,0 +1,20 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-project-skeleton",
+  "title": "Project Skeleton",
+  "category": "foundation",
+  "builtIn": "00-setup-and-orientation",
+  "status": "planned",
+  "description": "uv-managed Python project layout with src/, tests/, settings, logging, ruff, pytest and a Makefile/justfile. Start every new agent project from this.",
+  "pluginPoints": [
+    "Rename package",
+    "Add dependencies via uv add",
+    "Drop in any other template under src/"
+  ],
+  "stack": [
+    "uv",
+    "ruff",
+    "pytest",
+    "pydantic-settings"
+  ]
+}

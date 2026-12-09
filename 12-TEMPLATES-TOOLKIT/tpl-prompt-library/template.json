@@ -1,0 +1,18 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-prompt-library",
+  "title": "Prompt Library",
+  "category": "llm",
+  "builtIn": "06-prompt-context-engineering",
+  "status": "planned",
+  "description": "Versioned prompt templates on disk with variables, metadata, A/B variants and a test harness.",
+  "pluginPoints": [
+    "Add prompt files",
+    "Pin a version per environment",
+    "Attach eval cases to a prompt"
+  ],
+  "stack": [
+    "jinja2",
+    "pyyaml"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-memory-layer",
+  "title": "Memory Layer",
+  "category": "agents",
+  "builtIn": "16-memory-state",
+  "status": "planned",
+  "description": "Short-term trimming/summarization plus long-term semantic/episodic memory with write policies, namespaces per user and deletion support.",
+  "pluginPoints": [
+    "Swap store backend",
+    "Custom write policy",
+    "Per-user namespaces"
+  ],
+  "stack": [
+    "langgraph",
+    "pgvector"
+  ]
+}

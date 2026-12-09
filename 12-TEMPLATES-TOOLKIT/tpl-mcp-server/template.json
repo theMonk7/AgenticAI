@@ -1,0 +1,17 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-mcp-server",
+  "title": "MCP Server",
+  "category": "protocols",
+  "builtIn": "19-mcp",
+  "status": "planned",
+  "description": "Python MCP server exposing tools, resources and prompts over stdio and streamable HTTP, with auth hooks and tests via MCP Inspector.",
+  "pluginPoints": [
+    "Wrap any internal API as MCP tools",
+    "Add OAuth",
+    "Publish to a registry"
+  ],
+  "stack": [
+    "mcp"
+  ]
+}
