@@ -29,7 +29,7 @@ window.SEMANTIC = {
   light: { ok:"#17834e", warn:"#a86400", rev:"#7448cc", bad:"#c4352c" },
   dark:  { ok:"#4fca8c", warn:"#efb04d", rev:"#b597ff", bad:"#ff7b70" }
 };
-window.UI = (function () { let u = {}; try { u = JSON.parse(localStorage.getItem("tracker.ui") || "{}"); } catch (e) {} return { palette: u.palette || "graphite", mode: u.mode || "system" }; })();
+window.UI = (function () { let u = {}; try { u = JSON.parse(localStorage.getItem("tracker.ui") || "{}"); } catch (e) {} return { palette: u.palette || "graphite", mode: u.mode || "system", zoom: +u.zoom || 1, width: u.width || "comfortable" }; })();
 window.applyTheme = function () {
   const pal = PALETTES[UI.palette] || PALETTES.graphite;
   const dark = UI.mode === "dark" || (UI.mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
@@ -37,6 +37,7 @@ window.applyTheme = function () {
   const t = Object.assign({}, SEMANTIC[mode], pal[mode]);
   for (const k in t) root.style.setProperty("--" + k, t[k]);
   root.dataset.theme = mode; root.dataset.palette = UI.palette; root.style.colorScheme = mode;
+  root.style.setProperty("--zoom", UI.zoom); root.dataset.width = UI.width;   /* reading size + width: centre column only */
 };
 applyTheme();
 </script>
@@ -51,7 +52,11 @@ applyTheme();
   --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --r-sm:6px; --r:9px; --rail:248px;
   --tint:color-mix(in oklab,var(--accent) 9%,var(--panel));
+  /* reading controls: scale and width of the centre column (the sidebar is never scaled) */
+  --zoom:1; --page-max:1080px; --read-max:860px; --prose-max:72ch;
 }
+:root[data-width="wide"]{ --page-max:1400px; --read-max:1180px; --prose-max:96ch }
+:root[data-width="full"]{ --page-max:none; --read-max:none; --prose-max:none }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){ --bg:#0d0f13; --panel:#14171c; --sunken:#1a1e24; --line:#242932; --line-strong:#323843; --fg:#e8eaee; --fg-2:#a0a7b2; --fg-3:#6b727d; --accent:#7f9dff; --accent-fg:#0b1020; --ok:#4fca8c; --warn:#efb04d; --rev:#b597ff; --bad:#ff7b70; color-scheme:dark }
 }
@@ -106,11 +111,20 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .ibtn{height:30px;min-width:30px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--fg-2);font-size:12.5px;font-weight:500}
 .ibtn:hover{color:var(--fg);border-color:var(--line-strong)}
 .ibtn.grow{flex:1}
+.reading{display:flex;align-items:center;gap:6px}
+.reading .ibtn{padding:0 7px;font-weight:600}
+.reading .zv{min-width:44px;text-align:center;font:500 12px/1 var(--font-mono);color:var(--fg-2);cursor:pointer;border:0;background:none;padding:6px 0}
+.reading .zv:hover{color:var(--fg)}
+.reading .wbtn{flex:1;justify-content:flex-start;gap:6px;font-weight:500}
+.mbar .reading .wbtn{flex:none}
 .mbar{display:none}
 .scrim{display:none}
 
 main{min-width:0;padding:32px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
-.page{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+#app{zoom:var(--zoom)}
+.page{max-width:var(--page-max);margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.page.read{max-width:var(--read-max)}
+.page > *{min-width:0}
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .page-head p{margin:6px 0 0;color:var(--fg-2);max-width:68ch}
 .crumbs{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--fg-3);margin-bottom:8px;flex-wrap:wrap}
@@ -285,11 +299,11 @@ a.pc-after:hover{color:var(--accent)}
 .upnext{padding-top:22px;border-top:1px solid var(--line);gap:12px}
 .prose .flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%{background:var(--tint)}100%{background:transparent}}
-@media (max-width:640px){ .finish{grid-template-columns:1fr} }
+@media (max-width:640px){ .finish{grid-template-columns:minmax(0,1fr)} }
 
 /* ---------- lesson / doc ---------- */
 .reader-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.prose{max-width:72ch;font-size:15px;line-height:1.7;color:var(--fg)}
+.prose{max-width:var(--prose-max);font-size:15px;line-height:1.7;color:var(--fg)}
 .prose > :first-child{margin-top:0}
 .prose h1{font-size:28px;margin:0 0 14px;letter-spacing:-.02em}
 .prose h2{font-size:19px;margin:36px 0 10px}
@@ -345,7 +359,7 @@ a.pc-after:hover{color:var(--accent)}
 .sw span{font-size:12.5px;font-weight:550}
 
 /* ---------- responsive ---------- */
-@media (max-width:1060px){ .mod-grid{grid-template-columns:1fr} }
+@media (max-width:1060px){ .mod-grid{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:900px){
   .shell{grid-template-columns:1fr}
   .rail{position:fixed;left:0;top:0;bottom:0;width:min(290px,86vw);height:auto;z-index:70;transform:translateX(-102%);transition:transform .2s ease;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-left:max(10px,env(safe-area-inset-left,0px))}
@@ -355,8 +369,8 @@ a.pc-after:hover{color:var(--accent)}
   body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--bg)}
   .mbar .brand{padding:0;flex:1;min-width:0}
   main{padding-top:22px}
-  .cols,.why{grid-template-columns:1fr}
-  .resume{grid-template-columns:1fr} .resume .acts{justify-content:flex-start}
+  .cols,.why{grid-template-columns:minmax(0,1fr)}
+  .resume{grid-template-columns:minmax(0,1fr)} .resume .acts{justify-content:flex-start}
 }
 @media (max-width:640px){
   h1{font-size:21px}
@@ -389,6 +403,12 @@ a.pc-after:hover{color:var(--accent)}
     <div class="rail-sec"><div class="label">Phases</div><div class="outline" id="outline"></div></div>
     <div class="rail-foot">
       <div class="sync" title="Sync status"><span class="dot" id="syncDot"></span><span id="syncTxt">Connecting</span></div>
+      <div class="reading" role="group" aria-label="Reading size and width">
+        <button class="ibtn" data-zoom="-1" title="Smaller text (content only)" aria-label="Smaller text">A−</button>
+        <button class="zv" data-zoom="0" title="Reset text size">100%</button>
+        <button class="ibtn" data-zoom="1" title="Larger text (content only)" aria-label="Larger text">A+</button>
+        <button class="ibtn wbtn" data-width-cycle title="Content width"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span class="wv">Comfortable</span></button>
+      </div>
       <div class="foot-btns">
         <button class="ibtn" id="btnRefresh" title="Check GitHub for new commits" aria-label="Check for updates"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></button>
         <button class="ibtn" id="btnMode" title="Switch light or dark" aria-label="Switch light or dark"></button>
@@ -401,6 +421,7 @@ a.pc-after:hover{color:var(--accent)}
     <header class="mbar">
       <button class="ibtn" id="btnMenu" aria-label="Open navigation"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <a class="brand" href="#/overview"><span><b id="brandNameM">Agentic AI</b></span></a>
+      <div class="reading"><button class="ibtn" data-zoom="-1" aria-label="Smaller text">A−</button><button class="ibtn" data-zoom="1" aria-label="Larger text">A+</button></div>
       <span class="dot" id="syncDotM"></span>
     </header>
     <main id="app"><div class="page"><div class="empty">Loading the course from GitHub…</div></div></main>
@@ -436,6 +457,25 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 function saveUI() { try { localStorage.setItem("tracker.ui", JSON.stringify(UI)); } catch { } }
 function setMode(m) { UI.mode = m; saveUI(); applyTheme(); paintModeBtn(); }
 function setPalette(p) { UI.palette = p; saveUI(); applyTheme(); }
+const ZOOMS = [0.9, 1, 1.1, 1.2, 1.35, 1.5];
+const WIDTHS = ["comfortable", "wide", "full"];
+const WIDTH_LABEL = { comfortable: "Comfortable", wide: "Wide", full: "Full width" };
+function setZoom(z) { UI.zoom = Math.min(1.5, Math.max(0.9, Math.round(z * 100) / 100)); saveUI(); applyTheme(); paintReading(); }
+function stepZoom(dir) { if (dir === 0) return setZoom(1); const i = ZOOMS.findIndex(z => z >= UI.zoom - 0.001); const cur = i < 0 ? ZOOMS.length - 1 : i; setZoom(ZOOMS[Math.min(ZOOMS.length - 1, Math.max(0, cur + dir))]); }
+function setWidth(w) { UI.width = WIDTHS.includes(w) ? w : "comfortable"; saveUI(); applyTheme(); paintReading(); }
+function paintReading() {
+  document.querySelectorAll(".reading .zv").forEach(b => b.textContent = Math.round(UI.zoom * 100) + "%");
+  document.querySelectorAll(".reading .wv").forEach(b => b.textContent = WIDTH_LABEL[UI.width]);
+}
+document.addEventListener("click", e => {
+  const z = e.target.closest("[data-zoom]"); if (z && !z.closest(".modal")) stepZoom(+z.dataset.zoom);
+  const w = e.target.closest("[data-width-cycle]"); if (w) setWidth(WIDTHS[(WIDTHS.indexOf(UI.width) + 1) % WIDTHS.length]);
+});
+// keyboard: "+" / "-" / "0" change content size (ignored while typing in a field)
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName)) return;
+  if (e.key === "+" || e.key === "=") stepZoom(1); else if (e.key === "-") stepZoom(-1); else if (e.key === "0") stepZoom(0);
+});
 function paintModeBtn() { const b = $("#btnMode"); b.innerHTML = ICON[UI.mode === "system" ? "system" : UI.mode === "dark" ? "moon" : "sun"]; b.title = `Theme: ${UI.mode === "system" ? "match system" : UI.mode}. Click to change.`; }
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (UI.mode === "system") applyTheme(); });
 
@@ -670,7 +710,7 @@ async function vLesson(id) {
     ...(mini ? [`<div class="pcard"><div class="pc-head"><span class="pc-kind">Mini-project</span><span class="pc-title">${esc(m.miniProject.title || "")}</span></div><p class="pc-desc">${esc(m.miniProject.description)}</p><div class="pc-foot"><span class="pc-after">You now have everything you need for it</span><a class="btn" href="#/module/${esc(m.id)}#mini-project">Open mini-project${ICON.arrow}</a></div></div>`] : []),
     ...(isLastInModule ? [`<div class="pcard"><div class="pc-head"><span class="pc-kind">Module</span><span class="pc-title">Finish ${pad2(m.order)} · ${esc(m.title)}</span></div><p class="pc-desc">That was the last lesson. Complete the practice items and tick the quality gate before moving on.</p><div class="pc-foot"><span></span><a class="btn primary" href="#/module/${esc(m.id)}#finish">Go to the module checklist${ICON.arrow}</a></div></div>`] : [])
   ];
-  return `<div class="page" style="max-width:860px">
+  return `<div class="page read">
   <header>
     <div class="crumbs"><a href="#/roadmap">Roadmap</a><span>/</span><a href="#/module/${esc(m.id)}">${pad2(m.order)} · ${esc(m.title)}</a><span>/</span><span>${esc(id)}</span></div>
     <div class="reader-bar"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${statusCtl(id, st)}<a class="btn ghost" href="${esc(S.src.fileUrl(x.topic.lessonPath))}" target="_blank" rel="noopener">${ICON.ext}View on GitHub</a></div>
@@ -685,7 +725,7 @@ async function vLesson(id) {
 }
 async function vDoc(path) {
   const body = await mdToHtml(path);
-  return `<div class="page" style="max-width:860px"><header><div class="crumbs"><a href="#/library">Library</a><span>/</span><span class="mono">${esc(path)}</span></div>
+  return `<div class="page read"><header><div class="crumbs"><a href="#/library">Library</a><span>/</span><span class="mono">${esc(path)}</span></div>
   <div class="reader-bar"><span></span><a class="btn ghost" href="${esc(S.src.fileUrl(path))}" target="_blank" rel="noopener">${ICON.ext}View on GitHub</a></div></header>
   <article class="prose">${body}</article></div>`;
 }
@@ -756,6 +796,11 @@ function openSettings() {
   const bg = modal("Settings", `
     <div class="fieldset"><div class="label">Palette</div><div class="swatches" id="swatches">${sw}</div></div>
     <div class="fieldset"><div class="label">Mode</div><div class="seg" id="modeSeg" style="align-self:flex-start">${["system", "light", "dark"].map(m => `<button data-mode="${m}" class="${UI.mode === m ? "on" : ""}">${m === "system" ? "Match system" : m[0].toUpperCase() + m.slice(1)}</button>`).join("")}</div></div>
+    <div class="fieldset"><div class="label">Reading</div><p>Scales and widens only the centre content. The sidebar stays the same.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <div class="seg" role="group" aria-label="Text size">${ZOOMS.map(z => `<button data-zset="${z}" class="${Math.abs(UI.zoom - z) < 0.001 ? "on" : ""}">${Math.round(z * 100)}%</button>`).join("")}</div>
+        <div class="seg" role="group" aria-label="Content width">${WIDTHS.map(w => `<button data-wset="${w}" class="${UI.width === w ? "on" : ""}">${WIDTH_LABEL[w]}</button>`).join("")}</div>
+      </div></div>
     <div class="fieldset"><div class="label">GitHub repository</div>
       <p>The dashboard reads the course from this repo and saves your progress to <span class="mono">progress.json</span> in it.</p>
       <div class="fields-3"><label class="field">Owner<input id="s-owner" value="${esc(cfg.owner)}"></label><label class="field">Repository<input id="s-repo" value="${esc(cfg.repo)}"></label><label class="field">Branch<input id="s-branch" value="${esc(cfg.branch)}"></label></div>
@@ -765,6 +810,8 @@ function openSettings() {
     </div>`,
     `<button class="btn ghost" id="s-clear">Remove token</button><div style="display:flex;gap:8px"><button class="btn" data-close>Cancel</button><button class="btn primary" id="s-save">Save and reconnect</button></div>`);
   bg.addEventListener("click", e => {
+    const zs = e.target.closest("[data-zset]"); if (zs) { setZoom(+zs.dataset.zset); bg.querySelectorAll("[data-zset]").forEach(b => b.classList.toggle("on", b === zs)); }
+    const ws = e.target.closest("[data-wset]"); if (ws) { setWidth(ws.dataset.wset); bg.querySelectorAll("[data-wset]").forEach(b => b.classList.toggle("on", b === ws)); }
     const p = e.target.closest("[data-pal]"); if (p) { setPalette(p.dataset.pal); bg.querySelectorAll("[data-pal]").forEach(b => { b.classList.toggle("on", b === p); b.setAttribute("aria-pressed", b === p); }); }
     const m = e.target.closest("[data-mode]"); if (m) { setMode(m.dataset.mode); bg.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", b === m)); }
   });
@@ -844,7 +891,7 @@ $("#btnSettings").onclick = openSettings;
 $("#btnMode").onclick = () => setMode({ system: "light", light: "dark", dark: "system" }[UI.mode] || "system");
 $("#btnMenu").onclick = () => document.body.classList.add("nav-open");
 $("#scrim").onclick = () => document.body.classList.remove("nav-open");
-paintModeBtn();
+paintModeBtn(); paintReading();
 
 /* ---------- boot ---------- */
 function connect() {
