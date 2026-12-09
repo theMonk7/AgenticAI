@@ -3,7 +3,7 @@
   "id": "tpl-multimodal-pipeline",
   "title": "Multimodal Pipeline",
   "category": "multimodal",
-  "builtIn": "25-multimodal",
+  "builtIn": "27-multimodal",
   "status": "planned",
   "description": "Image, PDF, audio and video in, structured data out. Includes media preprocessing, token/cost control and multimodal embeddings.",
   "pluginPoints": [

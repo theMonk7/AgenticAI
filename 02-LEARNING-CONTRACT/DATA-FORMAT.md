@@ -9,21 +9,21 @@ The GitHub repo is the database. The dashboard (`dashboard/index.html`) reads th
 | Course meta, phases, levels | `course-manifest.json` | Fixed path |
 | Learner progress + checkpoint | `progress.json` | Fixed path (written by dashboard and by Claude) |
 | Modules | `03-MODULES/<NN-slug>/module.json` | Any folder under `03-MODULES/` (module.json optional; a folder without it still shows up) |
-| Lessons | `03-MODULES/<module>/lessons/<topicId>-<slug>.md` | Filename prefix matches a topic id, e.g. `14.03-conditional-routing.md` |
+| Lessons | `03-MODULES/<module>/lessons/<topicId>-<slug>.md` | Filename prefix matches a topic id, e.g. `16.03-conditional-routing.md` |
 | Labs | `03-MODULES/<module>/labs/**` | Any file |
 | Code | `03-MODULES/<module>/code/**` | Any file |
 | Templates (reusable toolkit) | `12-TEMPLATES-TOOLKIT/<tpl-id>/template.json` | Any folder with template.json |
 | Library docs | Any top-level folder `NN-NAME/*.md` | Rendered as reading material |
 
-Topic IDs are `MM.TT` (module number, topic number, both zero-padded): `00.01`, `14.03`.
+Topic IDs are `MM.TT` (module number, topic number, both zero-padded): `00.01`, `16.03`.
 
 ## 2. `module.json`
 
 ```json
 {
   "schema": "agentic-course/module@1",
-  "id": "14-langgraph-core",
-  "order": 14,
+  "id": "16-langgraph-core",
+  "order": 16,
   "title": "LangGraph Core: Stateful Graphs",
   "phase": 4,
   "level": "intermediate",
@@ -31,12 +31,12 @@ Topic IDs are `MM.TT` (module number, topic number, both zero-padded): `00.01`, 
   "contentStatus": "planned",
   "summary": "One paragraph: what this module covers.",
   "whyItMatters": "One or two sentences: the engineering problem this solves.",
-  "prerequisites": ["13-langchain"],
+  "prerequisites": ["15-langchain"],
   "outcomes": ["Can design ...", "Can implement ..."],
   "tools": ["langgraph 1.2.x", "pydantic v2"],
   "topics": [
     {
-      "id": "14.01",
+      "id": "16.01",
       "title": "The graph mental model: state, nodes, edges",
       "concepts": ["StateGraph", "node as pure function of state", "edges vs conditional edges", "START/END", "compile()"],
       "whenToUse": "When you need explicit, inspectable control flow instead of a free-running agent loop.",
@@ -44,7 +44,7 @@ Topic IDs are `MM.TT` (module number, topic number, both zero-padded): `00.01`, 
       "lesson": null
     }
   ],
-  "labs": [{ "id": "14.L1", "title": "Ticket triage graph", "description": "..." }],
+  "labs": [{ "id": "16.L1", "title": "Ticket triage graph", "description": "..." }],
   "assignment": "Independent assignment description.",
   "miniProject": { "title": "...", "description": "..." },
   "templates": ["tpl-langgraph-react"],

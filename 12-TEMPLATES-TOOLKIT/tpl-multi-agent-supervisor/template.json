@@ -3,7 +3,7 @@
   "id": "tpl-multi-agent-supervisor",
   "title": "Multi-agent Supervisor",
   "category": "agents",
-  "builtIn": "17-multi-agent-systems",
+  "builtIn": "19-multi-agent-systems",
   "status": "planned",
   "description": "Supervisor plus specialist agents, with handoffs, shared and isolated context, and per-agent budgets.",
   "pluginPoints": [

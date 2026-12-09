@@ -1,6 +1,6 @@
 # Scheduled & Durable Agent Jobs
 
-`tpl-scheduled-agent` · category: **automation** · built in module `22-python-automation-durable-workflows` · status: **planned**
+`tpl-scheduled-agent` · category: **automation** · built in module `24-python-automation-durable-workflows` · status: **planned**
 
 Run agents on cron or events, with queues, idempotency keys, retries, a dead-letter queue and an optional Temporal workflow.
 

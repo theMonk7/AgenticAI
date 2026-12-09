@@ -3,7 +3,7 @@
   "id": "tpl-cost-router",
   "title": "Cost & Latency Router",
   "category": "ops",
-  "builtIn": "31-performance-cost-optimization",
+  "builtIn": "35-performance-cost-optimization",
   "status": "planned",
   "description": "Route requests across models by difficulty and budget, with prompt/semantic caching, batch/flex modes and budget alerts.",
   "pluginPoints": [

@@ -2,7 +2,7 @@
 
 # 02 · Software Engineering Foundations for AI Systems
 
-**Phase 1: Python & Engineering Foundations** · Level: **beginner** · Est. **14 h** · Content: `planned`
+**Phase 1: Python & Engineering Foundations** · Level: **beginner** · Est. **15 h** · Content: `planned`
 
 Learn to structure AI projects so they stay maintainable: project layout, configuration with pydantic-settings, dependency injection, the design patterns that recur in every agent system (adapter, strategy, registry, pipeline, repository), testing with pytest including mocking LLMs, linting and type checking, CLIs with Typer, structured logging, git workflow and architecture decision records.
 
@@ -119,6 +119,14 @@ Learn to structure AI projects so they stay maintainable: project layout, config
 **When to use:** To make decisions traceable and changes reviewable, especially as projects grow.
 
 **You will build:** Write your first ADR choosing between two vector stores and open a PR against your repo.
+
+### 02.13 Building with coding agents: Claude Code, Codex, Gemini CLI and Cursor · _lesson not written yet_
+
+**Concepts:** agentic coding workflow (plan, edit, test) · AGENTS.md / CLAUDE.md project instructions · spec-first prompting · small diffs and frequent commits · reviewing AI-written code · tests as the safety net
+
+**When to use:** Every day from here on: use a coding agent for boilerplate and refactors while you stay responsible for design and review.
+
+**You will build:** Use a coding agent to scaffold this course's project skeleton from a written spec, then review and fix its diff.
 
 ## Labs
 

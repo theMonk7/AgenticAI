@@ -1,0 +1,19 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-terraform-aws-agent",
+  "title": "Terraform AWS Agent Stack",
+  "category": "deploy",
+  "builtIn": "34-cloud-deployment-iac",
+  "status": "planned",
+  "description": "Terraform modules for an agent API on Lambda (container image), API Gateway, S3 + CloudFront frontend, Bedrock access, SQS workers, budgets, plus a GitHub Actions OIDC deploy workflow.",
+  "pluginPoints": [
+    "Enable/disable components",
+    "dev/prod workspaces",
+    "Swap Bedrock for direct APIs"
+  ],
+  "stack": [
+    "terraform",
+    "aws",
+    "github-actions"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-saas-starter",
+  "title": "AI SaaS Starter",
+  "category": "deploy",
+  "builtIn": "33-full-stack-ai-products",
+  "status": "planned",
+  "description": "Next.js frontend + FastAPI agent backend with streaming chat, tool-call cards, approval UI, sign-in, per-user isolation, plans and usage limits.",
+  "pluginPoints": [
+    "Mount any agent behind /chat",
+    "Swap auth provider",
+    "Define plans and limits in config"
+  ],
+  "stack": [
+    "Next.js",
+    "FastAPI",
+    "Clerk/Auth0",
+    "Stripe"
+  ]
+}

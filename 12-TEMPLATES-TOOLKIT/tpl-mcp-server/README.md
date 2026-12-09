@@ -1,6 +1,6 @@
 # MCP Server
 
-`tpl-mcp-server` · category: **protocols** · built in module `19-mcp` · status: **planned**
+`tpl-mcp-server` · category: **protocols** · built in module `21-mcp` · status: **planned**
 
 Python MCP server exposing tools, resources and prompts over stdio and streamable HTTP, with auth hooks and tests via MCP Inspector.
 

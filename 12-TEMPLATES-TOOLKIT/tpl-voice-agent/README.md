@@ -1,6 +1,6 @@
 # Voice Agent
 
-`tpl-voice-agent` · category: **multimodal** · built in module `26-voice-agents` · status: **planned**
+`tpl-voice-agent` · category: **multimodal** · built in module `28-voice-agents` · status: **planned**
 
 Real-time voice agent (speech-to-speech or STT-LLM-TTS cascade) with VAD, barge-in, tool calls and latency metrics.
 

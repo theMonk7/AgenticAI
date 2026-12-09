@@ -3,7 +3,7 @@
   "id": "tpl-guardrails",
   "title": "Guardrails Layer",
   "category": "ops",
-  "builtIn": "29-security-guardrails-governance",
+  "builtIn": "31-security-guardrails-governance",
   "status": "planned",
   "description": "Input/output guards: prompt-injection heuristics, PII and secret redaction, topic/policy checks, tool-permission enforcement and audit.",
   "pluginPoints": [

@@ -1,0 +1,308 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "20-agent-sdks-landscape",
+  "order": 20,
+  "title": "Agent SDKs Landscape: OpenAI, Google ADK, Pydantic AI and More",
+  "phase": 4,
+  "level": "advanced",
+  "estimatedHours": 20,
+  "contentStatus": "planned",
+  "summary": "Survey and use the major agent SDKs beyond LangChain/LangGraph: the OpenAI Agents SDK (agents, tools, handoffs, guardrails, sessions, tracing) and OpenAI's hosted agent offerings and ChatKit; Google ADK with the Gemini Interactions API and Gemini managed agents (Deep Research, Antigravity); Pydantic AI; CrewAI; Microsoft Agent Framework; LlamaIndex Workflows; and DSPy. Finish with a decision matrix and by porting one agent across three SDKs.",
+  "whyItMatters": "You have OpenAI and Gemini subscriptions and will meet codebases built on different SDKs. Knowing what each SDK optimizes for lets you pick the right one per project and move agents between them without rewriting your business logic.",
+  "prerequisites": [
+    "14-agent-patterns-from-scratch",
+    "16-langgraph-core"
+  ],
+  "outcomes": [
+    "Can build a tool-using agent with the OpenAI Agents SDK including handoffs, guardrails and sessions",
+    "Can build an agent with Google ADK using the Gemini Interactions API",
+    "Can build a type-safe agent with Pydantic AI",
+    "Can compare SDKs on control flow, state, observability, lock-in and deployment",
+    "Can keep tools and business logic SDK-independent so agents are portable"
+  ],
+  "tools": [
+    "openai-agents",
+    "openai",
+    "google-adk",
+    "google-genai",
+    "pydantic-ai",
+    "crewai",
+    "agent-framework (Microsoft)",
+    "llama-index",
+    "dspy"
+  ],
+  "topics": [
+    {
+      "id": "20.01",
+      "title": "How to evaluate an agent SDK",
+      "concepts": [
+        "who owns the loop",
+        "state and session model",
+        "tool definition style",
+        "multi-agent primitives",
+        "observability hooks",
+        "deployment and lock-in"
+      ],
+      "whenToUse": "Before adopting any SDK for a project.",
+      "build": "An evaluation rubric you will fill in for every SDK in this module.",
+      "lesson": null
+    },
+    {
+      "id": "20.02",
+      "title": "OpenAI Agents SDK: agents, tools and the runner",
+      "concepts": [
+        "Agent",
+        "Runner.run / run_sync / streaming",
+        "function tools",
+        "hosted tools (web search, file search, computer use)",
+        "Responses API under the hood",
+        "structured output_type"
+      ],
+      "whenToUse": "When building primarily on OpenAI models and you want a lightweight, well-traced agent runtime.",
+      "build": "A helpdesk agent with function tools and a typed output running on the Agents SDK.",
+      "lesson": null
+    },
+    {
+      "id": "20.03",
+      "title": "OpenAI Agents SDK: handoffs, guardrails, sessions and tracing",
+      "concepts": [
+        "handoffs",
+        "input and output guardrails",
+        "tripwires",
+        "sessions / conversation state",
+        "built-in tracing",
+        "non-OpenAI models via adapters"
+      ],
+      "whenToUse": "When you need multi-agent handoffs and safety checks with minimal code.",
+      "build": "Triage-to-specialist handoffs with an input guardrail blocking out-of-scope requests and traced runs.",
+      "lesson": null
+    },
+    {
+      "id": "20.04",
+      "title": "OpenAI hosted agents and ChatKit",
+      "concepts": [
+        "hosted agent APIs",
+        "ChatKit embeddable UI",
+        "AgentKit status and deprecations",
+        "managed sandboxes",
+        "build vs hosted trade-offs",
+        "verifying current docs"
+      ],
+      "whenToUse": "When evaluating whether a managed OpenAI agent or embeddable chat UI saves you work.",
+      "build": "A short spike and written note on which OpenAI hosted pieces are current and worth using, verified against official docs.",
+      "lesson": null
+    },
+    {
+      "id": "20.05",
+      "title": "Google ADK fundamentals",
+      "concepts": [
+        "LlmAgent",
+        "tools and function tools",
+        "workflow agents (sequential, parallel, loop)",
+        "sessions, state and memory services",
+        "adk web / adk run",
+        "callbacks"
+      ],
+      "whenToUse": "When building on Gemini or Google Cloud and you want Google's first-party agent framework.",
+      "build": "The same helpdesk agent rebuilt in ADK with a sequential workflow agent.",
+      "lesson": null
+    },
+    {
+      "id": "20.06",
+      "title": "Gemini Interactions API and managed agents",
+      "concepts": [
+        "Interactions API",
+        "previous_interaction_id server-side state",
+        "background execution",
+        "Deep Research agent",
+        "Antigravity managed agent",
+        "store=false and data retention"
+      ],
+      "whenToUse": "When you want Gemini's recommended API surface or to delegate long research/coding tasks to Google-managed agents.",
+      "build": "A pipeline that runs a Deep Research interaction in the background and summarizes it with a standard Gemini model.",
+      "lesson": null
+    },
+    {
+      "id": "20.07",
+      "title": "Pydantic AI",
+      "concepts": [
+        "Agent with typed deps",
+        "output types",
+        "tools with RunContext",
+        "dependency injection",
+        "model-agnostic providers",
+        "Logfire / OTel instrumentation"
+      ],
+      "whenToUse": "When you value type safety, testability and a FastAPI-like developer experience.",
+      "build": "A type-safe triage agent with injected database deps and unit tests using a test model.",
+      "lesson": null
+    },
+    {
+      "id": "20.08",
+      "title": "CrewAI",
+      "concepts": [
+        "agents with roles and goals",
+        "tasks",
+        "crews and processes",
+        "flows",
+        "tools",
+        "when role-play abstractions fit"
+      ],
+      "whenToUse": "For quick role-based multi-agent prototypes and business-process style flows.",
+      "build": "A researcher-writer crew that produces a weekly device-compliance summary.",
+      "lesson": null
+    },
+    {
+      "id": "20.09",
+      "title": "Microsoft Agent Framework",
+      "concepts": [
+        "successor to AutoGen and Semantic Kernel",
+        "agents and threads",
+        "workflows",
+        "multi-agent orchestration patterns",
+        "Azure integration",
+        "Python and .NET parity"
+      ],
+      "whenToUse": "When working in Microsoft/Azure-centric enterprises or migrating AutoGen/Semantic Kernel code.",
+      "build": "A minimal two-agent workflow and notes on mapping it to your LangGraph version.",
+      "lesson": null
+    },
+    {
+      "id": "20.10",
+      "title": "LlamaIndex Workflows",
+      "concepts": [
+        "event-driven workflows",
+        "steps and events",
+        "context/state",
+        "agent workflows",
+        "data connectors",
+        "RAG-centric strengths"
+      ],
+      "whenToUse": "When your agent is document- and data-heavy and you want strong ingestion plus event-driven orchestration.",
+      "build": "An event-driven workflow that ingests a policy PDF and answers questions with citations.",
+      "lesson": null
+    },
+    {
+      "id": "20.11",
+      "title": "DSPy: programming, not prompting",
+      "concepts": [
+        "signatures",
+        "modules",
+        "optimizers",
+        "metrics",
+        "compiled prompts",
+        "when optimization beats hand-tuning"
+      ],
+      "whenToUse": "When you have a metric and examples and want prompts optimized automatically.",
+      "build": "A DSPy ticket classifier optimized against a labelled set and compared to your hand-written prompt.",
+      "lesson": null
+    },
+    {
+      "id": "20.12",
+      "title": "Decision matrix and portable agent design",
+      "concepts": [
+        "SDK decision matrix",
+        "ports-and-adapters for agents",
+        "SDK-independent tools",
+        "shared eval suite",
+        "migration strategy",
+        "avoiding lock-in"
+      ],
+      "whenToUse": "When choosing an SDK for a new project or planning a migration.",
+      "build": "A filled decision matrix and a ports-and-adapters layout where tools and logic live outside any SDK.",
+      "lesson": null
+    },
+    {
+      "id": "20.13",
+      "title": "AWS Strands Agents",
+      "concepts": [
+        "model-driven agent loop",
+        "@tool decorators",
+        "multi-agent patterns in Strands",
+        "Bedrock and other model providers",
+        "deployment to Bedrock AgentCore"
+      ],
+      "whenToUse": "When the target platform is AWS or the team wants a minimal, model-driven SDK.",
+      "build": "Port the helpdesk agent to Strands and run it locally.",
+      "lesson": null
+    },
+    {
+      "id": "20.14",
+      "title": "Lightweight frameworks: Agno, smolagents and Mastra",
+      "concepts": [
+        "Agno agents and teams",
+        "smolagents code agents",
+        "Mastra for TypeScript stacks",
+        "framework weight vs control",
+        "when no framework is the right answer"
+      ],
+      "whenToUse": "When you need a small dependency footprint or a TypeScript-first stack.",
+      "build": "A one-page comparison after building the same two-tool agent in Agno and smolagents.",
+      "lesson": null
+    },
+    {
+      "id": "20.15",
+      "title": "Agent harnesses: driving coding agents programmatically",
+      "concepts": [
+        "harness vs framework",
+        "Claude Agent SDK and Codex SDK (verify current names)",
+        "headless coding agents in CI",
+        "giving harnesses tools and MCP servers",
+        "guardrails and cost limits"
+      ],
+      "whenToUse": "When the job is open-ended work in a codebase or file system rather than a fixed tool loop.",
+      "build": "A script that runs a coding-agent harness headless to triage failing tests and open a draft PR.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "20.L1",
+      "title": "One agent, three SDKs",
+      "description": "Port the same helpdesk agent (shared tools package, shared eval set) to OpenAI Agents SDK, Google ADK and Pydantic AI; compare code, traces, latency and success."
+    },
+    {
+      "id": "20.L2",
+      "title": "Managed agents spike",
+      "description": "Run a Gemini Deep Research background interaction and an OpenAI Agents SDK handoff flow; document data retention, cost and when you would use managed agents."
+    }
+  ],
+  "assignment": "Write a 2-page SDK selection guide for your team using your decision matrix, with a recommendation for three scenarios: personal assistant, enterprise IT copilot, and batch research automation.",
+  "miniProject": {
+    "title": "Portable agent core",
+    "description": "Refactor your helpdesk agent so tools, prompts and domain logic live in one SDK-independent package with thin adapters for LangGraph, OpenAI Agents SDK and Google ADK, all passing the same eval suite."
+  },
+  "templates": [],
+  "qualityGate": [
+    "Same agent passes the same eval suite on three SDKs",
+    "Tools package has zero imports from any agent SDK",
+    "Decision matrix covers at least 7 SDKs on 6 criteria",
+    "Hosted/managed feature claims are verified against current official docs with dates noted"
+  ],
+  "references": [
+    {
+      "title": "OpenAI Agents SDK docs",
+      "url": "https://openai.github.io/openai-agents-python/"
+    },
+    {
+      "title": "Google ADK docs",
+      "url": "https://google.github.io/adk-docs/"
+    },
+    {
+      "title": "Pydantic AI docs",
+      "url": "https://ai.pydantic.dev"
+    },
+    {
+      "title": "CrewAI docs",
+      "url": "https://docs.crewai.com"
+    },
+    {
+      "title": "LlamaIndex docs",
+      "url": "https://docs.llamaindex.ai"
+    },
+    {
+      "title": "DSPy docs",
+      "url": "https://dspy.ai"
+    }
+  ]
+}

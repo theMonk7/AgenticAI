@@ -3,7 +3,7 @@
   "id": "tpl-mcp-server",
   "title": "MCP Server",
   "category": "protocols",
-  "builtIn": "19-mcp",
+  "builtIn": "21-mcp",
   "status": "planned",
   "description": "Python MCP server exposing tools, resources and prompts over stdio and streamable HTTP, with auth hooks and tests via MCP Inspector.",
   "pluginPoints": [

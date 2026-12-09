@@ -1,6 +1,6 @@
 # Document Ingestion Pipeline
 
-`tpl-ingestion-pipeline` · category: **rag** · built in module `10-rag-engineering` · status: **planned**
+`tpl-ingestion-pipeline` · category: **rag** · built in module `11-rag-engineering` · status: **planned**
 
 Load, parse, chunk, embed and upsert documents incrementally, using content hashes, metadata and a pluggable vector store.
 

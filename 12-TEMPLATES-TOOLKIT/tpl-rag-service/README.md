@@ -1,6 +1,6 @@
 # RAG Service
 
-`tpl-rag-service` · category: **rag** · built in module `11-advanced-agentic-rag` · status: **planned**
+`tpl-rag-service` · category: **rag** · built in module `12-advanced-agentic-rag` · status: **planned**
 
 Retrieval (hybrid + rerank) plus a grounded, cited answer generator with an eval hook. Exposed as a function, a tool and an API.
 

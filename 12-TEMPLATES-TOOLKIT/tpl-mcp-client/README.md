@@ -1,6 +1,6 @@
 # MCP Client Adapter
 
-`tpl-mcp-client` · category: **protocols** · built in module `19-mcp` · status: **planned**
+`tpl-mcp-client` · category: **protocols** · built in module `21-mcp` · status: **planned**
 
 Connect any agent (LangGraph, OpenAI, Gemini) to one or many MCP servers, with tool filtering and approval.
 

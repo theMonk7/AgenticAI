@@ -1,0 +1,133 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "09-open-models-huggingface",
+  "order": 9,
+  "title": "Open-Weight Models with Hugging Face: Run, Compare and Serve",
+  "phase": 2,
+  "level": "intermediate",
+  "estimatedHours": 14,
+  "contentStatus": "planned",
+  "summary": "Work hands-on with open-weight models instead of only calling hosted APIs. Use the Hugging Face Hub, pipelines, tokenizers and chat templates, load models in 4-bit on a free GPU (Colab), compare open and frontier models on a real task, serve a model behind an API with vLLM or Ollama, and deploy it to serverless GPUs with Modal. Ends with a code-generation benchmark that picks the best model for a job by measurement, not reputation.",
+  "whyItMatters": "Open models give you privacy, cost control and the base for fine-tuning. Knowing how they load, tokenize and serve is what lets you make an informed choice between a hosted API and your own model.",
+  "prerequisites": ["04-llm-fundamentals", "05-model-providers-apis"],
+  "outcomes": [
+    "Can find, license-check and load an open model from the Hugging Face Hub",
+    "Can explain tokenizers, special tokens and chat templates, and apply them correctly",
+    "Can run a 7-8B model in 4-bit on a free GPU and measure memory, speed and quality",
+    "Can serve an open model behind an OpenAI-compatible endpoint and call it from the LLM gateway",
+    "Can deploy a model to serverless GPUs and keep cold starts and cost under control",
+    "Can benchmark several models on one task and justify a choice with numbers"
+  ],
+  "tools": ["huggingface_hub", "transformers", "bitsandbytes", "accelerate", "Google Colab", "vllm", "ollama (optional)", "modal", "gradio"],
+  "topics": [
+    {
+      "id": "09.01",
+      "title": "The open-weight ecosystem and the Hugging Face Hub",
+      "concepts": ["open-weight vs open-source", "model cards and licenses", "Hub repos: models, datasets, Spaces", "gated models and access tokens", "huggingface_hub client", "choosing by size, license and benchmark"],
+      "whenToUse": "Before picking any open model, to check it is allowed for your use and fits your hardware.",
+      "build": "A short shortlist of three open models for MDM log summarization with license, size and context length.",
+      "lesson": null
+    },
+    {
+      "id": "09.02",
+      "title": "Pipelines: the fastest way to run a model",
+      "concepts": ["transformers.pipeline", "task types (text-generation, summarization, classification, ASR)", "device placement", "batching", "pipeline limits"],
+      "whenToUse": "For quick experiments and simple tasks where you don't need control over prompts and tokens.",
+      "build": "Sentiment, summarization and speech-to-text pipelines run on sample helpdesk data.",
+      "lesson": null
+    },
+    {
+      "id": "09.03",
+      "title": "Tokenizers, special tokens and chat templates",
+      "concepts": ["AutoTokenizer", "encode/decode", "special and control tokens", "apply_chat_template", "why the wrong template silently degrades output", "token counting for cost and limits"],
+      "whenToUse": "Whenever you call an open model directly or prepare training data for fine-tuning.",
+      "build": "A script that shows the exact token stream three different models see for the same chat.",
+      "lesson": null
+    },
+    {
+      "id": "09.04",
+      "title": "Loading models: precision, quantization and memory",
+      "concepts": ["AutoModelForCausalLM", "fp16/bf16", "4-bit and 8-bit with bitsandbytes", "device_map=auto", "estimating VRAM from parameter count", "generate() and streaming with TextStreamer"],
+      "whenToUse": "When a model won't fit on your GPU or you need to trade a little quality for a lot of memory.",
+      "build": "Load the same 8B model at bf16 and 4-bit and record VRAM, tokens/second and answer quality.",
+      "lesson": null
+    },
+    {
+      "id": "09.05",
+      "title": "GPU environments: Colab, notebooks and remote GPUs",
+      "concepts": ["Colab runtimes and limits", "secrets in notebooks", "moving from notebook to script", "GPU types and what they cost", "reproducibility (seeds, pinned versions)"],
+      "whenToUse": "When your laptop can't run the model and you need a cheap, disposable GPU.",
+      "build": "A Colab notebook that pulls your repo, loads a model with your HF token from secrets and runs a batch job.",
+      "lesson": null
+    },
+    {
+      "id": "09.06",
+      "title": "Open vs frontier: comparing models on your task",
+      "concepts": ["task-specific eval sets", "leaderboards and their blind spots", "cost per correct answer", "latency percentiles", "privacy and data residency as criteria"],
+      "whenToUse": "When choosing a model for production rather than following hype.",
+      "build": "A comparison table of two open and two hosted models on 50 labeled ticket-triage examples.",
+      "lesson": null
+    },
+    {
+      "id": "09.07",
+      "title": "Serving open models: vLLM, Ollama and OpenAI-compatible endpoints",
+      "concepts": ["inference servers vs plain transformers", "continuous batching and paged attention (intuition)", "OpenAI-compatible APIs", "plugging a self-hosted model into the LLM gateway", "throughput vs latency"],
+      "whenToUse": "When an open model needs to serve real traffic or be swapped in behind the same client code.",
+      "build": "Serve a model with vLLM (or Ollama locally) and route to it from tpl-llm-gateway by changing config only.",
+      "lesson": null
+    },
+    {
+      "id": "09.08",
+      "title": "Serverless GPU deployment with Modal",
+      "concepts": ["Modal apps, functions and classes", "images and dependencies", "secrets", "ephemeral runs vs modal deploy", "cold starts, min containers and scaledown windows", "calling a deployed function from Python"],
+      "whenToUse": "When you need GPU inference occasionally and don't want to run a GPU server 24/7.",
+      "build": "Deploy a summarization model as a Modal class and call it from your agent with warm-start settings tuned.",
+      "lesson": null
+    },
+    {
+      "id": "09.09",
+      "title": "Quick UIs for model demos with Gradio",
+      "concepts": ["gr.Interface and gr.ChatInterface", "streaming responses", "multimodal inputs (audio, image)", "sharing and Hugging Face Spaces", "when to graduate to a real frontend"],
+      "whenToUse": "To put a working demo in front of people in minutes, before investing in a product UI.",
+      "build": "A Gradio app that lets a colleague pick a model, paste a log and compare summaries side by side.",
+      "lesson": null
+    },
+    {
+      "id": "09.10",
+      "title": "Code generation and model selection by benchmark",
+      "concepts": ["LLM-generated code as a task", "execution-based evaluation", "sandboxed execution", "speed and correctness scoring", "picking the cheapest model that passes"],
+      "whenToUse": "When a model will write code or scripts and you need evidence it does so correctly.",
+      "build": "A harness that asks four models to optimize a slow Python function, runs the results in a sandbox and ranks them.",
+      "lesson": null
+    },
+    {
+      "id": "09.11",
+      "title": "Synthetic data generation with open and frontier models",
+      "concepts": ["seed examples and diversity prompts", "structured generation", "deduplication and quality filters", "label leakage", "licensing of generated data"],
+      "whenToUse": "When you need test or training data but real data is scarce, private or unlabeled.",
+      "build": "Generate 500 realistic, anonymized device-incident records with controlled variety for later RAG and fine-tuning labs.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "09.L1", "title": "Model zoo on a free GPU", "description": "Load three open models in 4-bit in Colab, apply their chat templates correctly, and record memory, speed and quality on 20 prompts." },
+    { "id": "09.L2", "title": "Self-hosted model behind the gateway", "description": "Serve an open model with vLLM or Ollama, register it in models.yaml, and run the same test suite against it and a hosted model." },
+    { "id": "09.L3", "title": "Code-optimizer benchmark", "description": "Build the 09.10 harness with sandboxed execution and a Gradio front end that shows each model's code, runtime and pass/fail." }
+  ],
+  "assignment": "Choose a real task from your work (for example classifying device compliance failures). Build a 100-example eval set, compare at least two open and two hosted models on accuracy, latency and cost per 1,000 calls, and write a one-page recommendation.",
+  "miniProject": { "title": "Private log summarizer", "description": "An open model deployed on Modal that summarizes MDM device logs without sending data to a third-party API, with a Gradio demo and a cost/latency report." },
+  "templates": ["tpl-open-model-serving", "tpl-gradio-demo"],
+  "qualityGate": [
+    "Can state the VRAM needed for a given model and precision within about 20%",
+    "Applies the correct chat template for every model used, verified by inspecting tokens",
+    "Self-hosted model is reachable through the gateway with no code changes, only config",
+    "Model choice is backed by an eval table, not a leaderboard screenshot"
+  ],
+  "references": [
+    { "title": "Hugging Face Transformers docs", "url": "https://huggingface.co/docs/transformers/index" },
+    { "title": "Hugging Face Hub docs", "url": "https://huggingface.co/docs/hub/index" },
+    { "title": "vLLM docs", "url": "https://docs.vllm.ai" },
+    { "title": "Modal docs", "url": "https://modal.com/docs" },
+    { "title": "Gradio docs", "url": "https://www.gradio.app/docs" }
+  ]
+}

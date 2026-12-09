@@ -1,6 +1,6 @@
 # Docker Compose Stack
 
-`tpl-docker-compose-stack` · category: **deploy** · built in module `30-backend-apis-deployment` · status: **planned**
+`tpl-docker-compose-stack` · category: **deploy** · built in module `32-backend-apis-deployment` · status: **planned**
 
 API + Postgres/pgvector + Redis + n8n + Langfuse in one compose file, with env profiles and backup scripts.
 

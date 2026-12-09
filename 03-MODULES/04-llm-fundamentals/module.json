@@ -9,7 +9,9 @@
   "contentStatus": "planned",
   "summary": "Build an accurate mental model of large language models: tokens and tokenization, the transformer and attention at an intuitive level, training stages (pre-training, instruction tuning, RLHF), context windows, sampling parameters, reasoning/thinking models and effort controls, embeddings, hallucination, multimodality, open vs closed weights, and how to select models by quality, latency and cost.",
   "whyItMatters": "Every design decision in an agent (prompt length, model choice, retries, grounding, cost budget) follows from how models process tokens and generate text. Without this, behaviour looks random.",
-  "prerequisites": ["00-setup-and-orientation"],
+  "prerequisites": [
+    "00-setup-and-orientation"
+  ],
   "outcomes": [
     "Can explain next-token prediction, attention and context windows without jargon",
     "Can estimate token counts and cost for a workload",
@@ -17,12 +19,25 @@
     "Can explain why hallucinations happen and list mitigation techniques",
     "Can build a model selection matrix for quality, latency, cost and capabilities"
   ],
-  "tools": ["tiktoken", "openai", "google-genai>=2.3", "matplotlib", "jupyter"],
+  "tools": [
+    "tiktoken",
+    "openai",
+    "google-genai>=2.3",
+    "matplotlib",
+    "jupyter"
+  ],
   "topics": [
     {
       "id": "04.01",
       "title": "What an LLM is: next-token prediction",
-      "concepts": ["language modelling objective", "probability distribution over vocabulary", "autoregressive generation", "logits", "why scale matters", "models as compressed knowledge"],
+      "concepts": [
+        "language modelling objective",
+        "probability distribution over vocabulary",
+        "autoregressive generation",
+        "logits",
+        "why scale matters",
+        "models as compressed knowledge"
+      ],
       "whenToUse": "As the base mental model for reasoning about any LLM behaviour.",
       "build": "Inspect token log-probabilities for a prompt and visualise the top candidates.",
       "lesson": null
@@ -30,7 +45,14 @@
     {
       "id": "04.02",
       "title": "Tokens and tokenization",
-      "concepts": ["BPE / subword tokenization", "token vs word vs character", "tokenizer differences across providers", "special tokens", "non-English and code token costs", "counting tokens"],
+      "concepts": [
+        "BPE / subword tokenization",
+        "token vs word vs character",
+        "tokenizer differences across providers",
+        "special tokens",
+        "non-English and code token costs",
+        "counting tokens"
+      ],
       "whenToUse": "When estimating cost, fitting into context windows, or debugging odd behaviour with numbers and names.",
       "build": "Count tokens for logs, JSON and multilingual text and compare cost implications.",
       "lesson": null
@@ -38,7 +60,15 @@
     {
       "id": "04.03",
       "title": "Transformer and attention intuition",
-      "concepts": ["embeddings layer", "self-attention", "queries/keys/values intuition", "multi-head attention", "positional information", "feed-forward layers", "KV cache"],
+      "concepts": [
+        "embeddings layer",
+        "self-attention",
+        "queries/keys/values intuition",
+        "multi-head attention",
+        "positional information",
+        "feed-forward layers",
+        "KV cache"
+      ],
       "whenToUse": "To understand context limits, latency, caching and why position in the prompt matters.",
       "build": "Walk through a toy attention calculation on a 4-token sentence in NumPy.",
       "lesson": null
@@ -46,7 +76,14 @@
     {
       "id": "04.04",
       "title": "How models are trained: pre-training to alignment",
-      "concepts": ["pre-training on web-scale text", "supervised fine-tuning", "instruction tuning", "RLHF / preference optimization", "system prompts and chat templates", "knowledge cutoff"],
+      "concepts": [
+        "pre-training on web-scale text",
+        "supervised fine-tuning",
+        "instruction tuning",
+        "RLHF / preference optimization",
+        "system prompts and chat templates",
+        "knowledge cutoff"
+      ],
       "whenToUse": "To understand why models follow instructions, refuse, or lack recent knowledge.",
       "build": "Compare a base-style completion prompt with a chat prompt and explain the difference.",
       "lesson": null
@@ -54,7 +91,14 @@
     {
       "id": "04.05",
       "title": "Context windows and the 'lost in the middle' problem",
-      "concepts": ["context length", "input vs output token limits", "attention dilution", "needle-in-a-haystack", "long context vs retrieval", "conversation truncation"],
+      "concepts": [
+        "context length",
+        "input vs output token limits",
+        "attention dilution",
+        "needle-in-a-haystack",
+        "long context vs retrieval",
+        "conversation truncation"
+      ],
       "whenToUse": "When deciding whether to stuff documents into the prompt or use retrieval.",
       "build": "A needle-in-a-haystack test that measures recall at different positions and lengths.",
       "lesson": null
@@ -62,7 +106,14 @@
     {
       "id": "04.06",
       "title": "Sampling and generation parameters",
-      "concepts": ["temperature", "top_p / top_k", "max output tokens", "stop sequences", "seed and determinism limits", "frequency/presence penalties"],
+      "concepts": [
+        "temperature",
+        "top_p / top_k",
+        "max output tokens",
+        "stop sequences",
+        "seed and determinism limits",
+        "frequency/presence penalties"
+      ],
       "whenToUse": "When tuning for creativity vs consistency, e.g. classification vs brainstorming.",
       "build": "Run the same prompt across temperatures and measure output diversity.",
       "lesson": null
@@ -70,7 +121,14 @@
     {
       "id": "04.07",
       "title": "Reasoning / thinking models and effort controls",
-      "concepts": ["test-time compute", "reasoning effort / thinking level", "hidden vs summarised reasoning", "reasoning tokens and cost", "when reasoning helps vs hurts latency", "thought signatures (Gemini) awareness"],
+      "concepts": [
+        "test-time compute",
+        "reasoning effort / thinking level",
+        "hidden vs summarised reasoning",
+        "reasoning tokens and cost",
+        "when reasoning helps vs hurts latency",
+        "thought signatures (Gemini) awareness"
+      ],
       "whenToUse": "For multi-step planning, maths, code and complex tool use; avoid for simple extraction where latency matters.",
       "build": "Benchmark a planning task at low/medium/high effort and chart accuracy vs latency vs cost.",
       "lesson": null
@@ -78,7 +136,13 @@
     {
       "id": "04.08",
       "title": "Embeddings: meaning as vectors (intro)",
-      "concepts": ["embedding vectors", "semantic similarity", "cosine similarity", "embedding vs generation models", "use cases: search, clustering, dedup"],
+      "concepts": [
+        "embedding vectors",
+        "semantic similarity",
+        "cosine similarity",
+        "embedding vs generation models",
+        "use cases: search, clustering, dedup"
+      ],
       "whenToUse": "As the foundation for retrieval, semantic search and memory in later modules.",
       "build": "Embed 20 IT ticket titles and find the nearest neighbours of a new ticket.",
       "lesson": null
@@ -86,7 +150,14 @@
     {
       "id": "04.09",
       "title": "Hallucination, grounding and reliability",
-      "concepts": ["why models confabulate", "closed-book vs grounded answers", "citations", "abstention ('I don't know')", "self-consistency", "verification steps"],
+      "concepts": [
+        "why models confabulate",
+        "closed-book vs grounded answers",
+        "citations",
+        "abstention ('I don't know')",
+        "self-consistency",
+        "verification steps"
+      ],
       "whenToUse": "Whenever outputs drive decisions or are shown as facts to users.",
       "build": "Compare ungrounded vs document-grounded answers to policy questions and score accuracy.",
       "lesson": null
@@ -94,7 +165,13 @@
     {
       "id": "04.10",
       "title": "Multimodal models",
-      "concepts": ["image, audio, video and PDF inputs", "native audio models", "image generation models", "modality-specific token costs", "OCR vs vision understanding"],
+      "concepts": [
+        "image, audio, video and PDF inputs",
+        "native audio models",
+        "image generation models",
+        "modality-specific token costs",
+        "OCR vs vision understanding"
+      ],
       "whenToUse": "When inputs are screenshots, documents, recordings or diagrams rather than plain text.",
       "build": "Ask a model to explain a device error screenshot and extract structured fields.",
       "lesson": null
@@ -102,7 +179,14 @@
     {
       "id": "04.11",
       "title": "Model landscape: closed, open-weight and local",
-      "concepts": ["frontier hosted models (e.g. GPT-6.x / Gemini 4 families, verify in provider docs)", "open-weight models (e.g. Gemma, Llama, Qwen)", "quantization", "licensing", "data residency and privacy", "model deprecation cycles"],
+      "concepts": [
+        "frontier hosted models (e.g. GPT-6.x / Gemini 4 families, verify in provider docs)",
+        "open-weight models (e.g. Gemma, Llama, Qwen)",
+        "quantization",
+        "licensing",
+        "data residency and privacy",
+        "model deprecation cycles"
+      ],
       "whenToUse": "When choosing a provider or deciding whether to run models locally.",
       "build": "Write a short comparison of one hosted and one open-weight model for an internal use case.",
       "lesson": null
@@ -110,19 +194,41 @@
     {
       "id": "04.12",
       "title": "Model selection: quality, latency and cost",
-      "concepts": ["price per million tokens (input/output/cached)", "latency: TTFT and throughput", "capability flags (tools, vision, structured output)", "tiered model strategy", "model registry in config", "evaluating on your own data"],
+      "concepts": [
+        "price per million tokens (input/output/cached)",
+        "latency: TTFT and throughput",
+        "capability flags (tools, vision, structured output)",
+        "tiered model strategy",
+        "model registry in config",
+        "evaluating on your own data"
+      ],
       "whenToUse": "Before every project and whenever providers release or deprecate models.",
       "build": "A model selection matrix and a config-based model registry with cost estimates.",
       "lesson": null
     }
   ],
   "labs": [
-    { "id": "04.L1", "title": "Token and cost explorer", "description": "Build a script that tokenizes sample workloads (logs, JSON, chats), estimates monthly cost under different models from a config price table, and charts the results." },
-    { "id": "04.L2", "title": "Sampling and reasoning experiments", "description": "Run controlled experiments on temperature and reasoning effort for a classification task and a planning task; record accuracy, latency and cost." },
-    { "id": "04.L3", "title": "Needle in a haystack", "description": "Measure how retrieval accuracy changes with context length and needle position across two providers." }
+    {
+      "id": "04.L1",
+      "title": "Token and cost explorer",
+      "description": "Build a script that tokenizes sample workloads (logs, JSON, chats), estimates monthly cost under different models from a config price table, and charts the results."
+    },
+    {
+      "id": "04.L2",
+      "title": "Sampling and reasoning experiments",
+      "description": "Run controlled experiments on temperature and reasoning effort for a classification task and a planning task; record accuracy, latency and cost."
+    },
+    {
+      "id": "04.L3",
+      "title": "Needle in a haystack",
+      "description": "Measure how retrieval accuracy changes with context length and needle position across two providers."
+    }
   ],
   "assignment": "Write a 1–2 page 'LLM behaviour field guide' for your team explaining tokens, context limits, sampling, reasoning effort and hallucination, each backed by a small experiment you ran.",
-  "miniProject": { "title": "Model selection report", "description": "For an MDM support-assistant use case, evaluate at least three models (two providers) on 20 test questions, and produce a recommendation with quality, latency and cost numbers plus a config-driven model registry." },
+  "miniProject": {
+    "title": "Model selection report",
+    "description": "For an MDM support-assistant use case, evaluate at least three models (two providers) on 20 test questions, and produce a recommendation with quality, latency and cost numbers plus a config-driven model registry."
+  },
   "templates": [],
   "qualityGate": [
     "Can explain attention and the KV cache in plain language",
@@ -131,9 +237,21 @@
     "Model choices are justified with measured data, not intuition"
   ],
   "references": [
-    { "title": "OpenAI platform docs", "url": "https://platform.openai.com/docs" },
-    { "title": "Gemini API docs", "url": "https://ai.google.dev/gemini-api/docs" },
-    { "title": "Gemini models", "url": "https://ai.google.dev/gemini-api/docs/models" },
-    { "title": "tiktoken", "url": "https://github.com/openai/tiktoken" }
+    {
+      "title": "OpenAI platform docs",
+      "url": "https://platform.openai.com/docs"
+    },
+    {
+      "title": "Gemini API docs",
+      "url": "https://ai.google.dev/gemini-api/docs"
+    },
+    {
+      "title": "Gemini models",
+      "url": "https://ai.google.dev/gemini-api/docs/models"
+    },
+    {
+      "title": "tiktoken",
+      "url": "https://github.com/openai/tiktoken"
+    }
   ]
 }

@@ -1,0 +1,134 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "34-cloud-deployment-iac",
+  "order": 34,
+  "title": "Cloud Deployment and Infrastructure as Code: AWS, Azure and GCP",
+  "phase": 8,
+  "level": "expert",
+  "estimatedHours": 24,
+  "contentStatus": "planned",
+  "summary": "Deploy agents to real cloud infrastructure, repeatably. Start with cloud accounts, IAM and budget alarms, then run agent APIs on serverless containers (AWS Lambda with container images, Azure Container Apps, Google Cloud Run), host frontends on object storage plus CDN, use managed model platforms (Bedrock, Vertex AI, Azure AI Foundry), describe everything in Terraform, and ship through GitHub Actions with OIDC (no long-lived keys). Finish with an event-driven multi-agent architecture on queues and a managed agent runtime (Bedrock AgentCore or Vertex AI Agent Engine).",
+  "whyItMatters": "Enterprise agents run in the company cloud under its identity, network and cost controls. Being able to deploy with IaC and least-privilege CI/CD is what makes an agent acceptable to a security team.",
+  "prerequisites": ["32-backend-apis-deployment"],
+  "outcomes": [
+    "Can set up a cloud account safely with IAM users/roles and budget alerts",
+    "Can deploy a containerized agent API to a serverless platform on at least two clouds",
+    "Can call managed model platforms and explain quotas, regions and data handling",
+    "Can describe the whole stack in Terraform and tear it down cleanly",
+    "Can deploy from GitHub Actions using OIDC role assumption",
+    "Can design an event-driven multi-agent system on queues with observability"
+  ],
+  "tools": ["AWS (IAM, Lambda, ECR, API Gateway, S3, CloudFront, Bedrock, SQS, Aurora Serverless, S3 Vectors, SageMaker)", "Azure Container Apps", "Google Cloud Run", "Vertex AI", "Terraform", "GitHub Actions", "Docker"],
+  "topics": [
+    {
+      "id": "34.01",
+      "title": "Cloud foundations: accounts, IAM and cost safety",
+      "concepts": ["root vs IAM users and roles", "least-privilege policies", "regions", "budgets and billing alerts", "tagging", "CLI profiles"],
+      "whenToUse": "Before deploying anything to a cloud account.",
+      "build": "A sandbox AWS account with an admin role, a deploy role, budget alerts and tagging rules.",
+      "lesson": null
+    },
+    {
+      "id": "34.02",
+      "title": "Serverless containers on AWS: Lambda with container images",
+      "concepts": ["ECR repositories", "Lambda container images", "Lambda Web Adapter for FastAPI", "Function URLs vs API Gateway", "timeouts, memory and cold starts", "streaming responses"],
+      "whenToUse": "For spiky, low-to-medium traffic agent APIs where paying per request beats an always-on server.",
+      "build": "Your FastAPI agent running on Lambda from a container image, reachable at a Function URL.",
+      "lesson": null
+    },
+    {
+      "id": "34.03",
+      "title": "APIs, static hosting and CDN",
+      "concepts": ["API Gateway routes and auth", "S3 static site hosting", "CloudFront distributions and caching", "custom domains and TLS", "CORS"],
+      "whenToUse": "When serving a frontend and API from the cloud with good latency.",
+      "build": "Next.js static export on S3 + CloudFront calling the Lambda API through API Gateway.",
+      "lesson": null
+    },
+    {
+      "id": "34.04",
+      "title": "Managed model platforms: Bedrock, Vertex AI and Azure AI Foundry",
+      "concepts": ["model access and quotas", "cross-region inference profiles", "IAM-based auth instead of API keys", "data handling guarantees", "pricing differences vs direct APIs"],
+      "whenToUse": "When the company requires models to be accessed inside its cloud account.",
+      "build": "Switch the agent's model to a Bedrock or Vertex AI model through the gateway, with IAM auth.",
+      "lesson": null
+    },
+    {
+      "id": "34.05",
+      "title": "Infrastructure as Code with Terraform",
+      "concepts": ["providers, resources and variables", "state and remote backends with locking", "modules", "plan/apply/destroy", "workspaces for environments", "drift"],
+      "whenToUse": "For any cloud resource you want to recreate, review or delete reliably.",
+      "build": "The Lambda + API Gateway + S3 + CloudFront stack described in Terraform with dev and prod workspaces.",
+      "lesson": null
+    },
+    {
+      "id": "34.06",
+      "title": "CI/CD to the cloud with GitHub Actions and OIDC",
+      "concepts": ["OIDC identity federation", "IAM trust policies and subject claims", "build, push and deploy jobs", "environment protection rules", "rollbacks"],
+      "whenToUse": "To deploy on every merge without storing cloud keys in GitHub.",
+      "build": "A pipeline that builds the container, runs tests, applies Terraform and deploys, using OIDC only.",
+      "lesson": null
+    },
+    {
+      "id": "34.07",
+      "title": "Deploying to Azure Container Apps and Google Cloud Run",
+      "concepts": ["container registries per cloud", "revisions and traffic splitting", "scaling to zero", "managed identities / service accounts", "secrets managers"],
+      "whenToUse": "When your organization or client is on Azure or GCP, or you want multi-cloud portability.",
+      "build": "Deploy an MCP-based security-review agent to both Azure Container Apps and Cloud Run.",
+      "lesson": null
+    },
+    {
+      "id": "34.08",
+      "title": "Managed embeddings, vector storage and inference endpoints",
+      "concepts": ["SageMaker serverless inference endpoints", "S3 Vectors and other managed vector stores", "ingestion with Lambda", "cost of embedding at scale", "choosing managed vs self-hosted"],
+      "whenToUse": "When RAG data or custom models must live inside the cloud account.",
+      "build": "An ingestion pipeline: S3 upload triggers Lambda, embeds via a managed endpoint and writes to a managed vector index.",
+      "lesson": null
+    },
+    {
+      "id": "34.09",
+      "title": "Event-driven multi-agent architecture on queues",
+      "concepts": ["SQS and dead-letter queues", "Lambda workers per agent role", "orchestrator vs choreography", "idempotent consumers", "Aurora Serverless / Data API for shared state", "fan-out and fan-in"],
+      "whenToUse": "When agent work is long-running, bursty or must survive failures without a server.",
+      "build": "A planner agent that fans tasks out to reporter, analyst and charting agents via SQS, with results in a database.",
+      "lesson": null
+    },
+    {
+      "id": "34.10",
+      "title": "Managed agent runtimes: Bedrock AgentCore and Vertex AI Agent Engine",
+      "concepts": ["what a managed runtime provides (sessions, identity, tools, observability)", "AgentCore with Strands or LangGraph", "Agent Engine with ADK", "code interpreter and browser tools", "lock-in trade-offs"],
+      "whenToUse": "When you want the cloud provider to run agent sessions, tools and tracing for you.",
+      "build": "Deploy the same small agent to AgentCore or Agent Engine and compare with your Lambda deployment.",
+      "lesson": null
+    },
+    {
+      "id": "34.11",
+      "title": "Observability, security and cost in the cloud",
+      "concepts": ["CloudWatch / Cloud Logging and traces", "exporting traces to Langfuse or LangSmith", "network boundaries and private endpoints", "secrets rotation", "cost dashboards per agent"],
+      "whenToUse": "Before any cloud agent handles real users or company data.",
+      "build": "Dashboards for errors, latency and cost per agent, plus an alert when daily spend exceeds a threshold.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "34.L1", "title": "Agent API on AWS with Terraform", "description": "Deploy the FastAPI agent to Lambda (container image) with API Gateway, S3 + CloudFront frontend and Bedrock models, all in Terraform." },
+    { "id": "34.L2", "title": "OIDC pipeline", "description": "GitHub Actions workflow that tests, builds, pushes and deploys using OIDC role assumption, with a manual approval for production." },
+    { "id": "34.L3", "title": "Queue-driven agent team", "description": "Build the 34.09 planner/worker architecture on SQS with a dead-letter queue, idempotent workers and Langfuse traces." }
+  ],
+  "assignment": "Deploy one agent to two different clouds from the same container and the same Terraform-style workflow. Document differences in setup effort, cold start, cost and identity model.",
+  "miniProject": { "title": "Enterprise-ready MDM operations agent", "description": "A multi-agent MDM operations assistant deployed to your company's preferred cloud with Terraform, OIDC CI/CD, managed models, queue-based workers, tracing and budget alerts." },
+  "templates": ["tpl-terraform-aws-agent", "tpl-docker-compose-stack"],
+  "qualityGate": [
+    "terraform destroy removes everything the module created",
+    "No long-lived cloud keys are stored in GitHub secrets",
+    "Every deployed service runs with a role scoped to only what it needs",
+    "Budget alerts fire in a test before real traffic"
+  ],
+  "references": [
+    { "title": "AWS Lambda docs", "url": "https://docs.aws.amazon.com/lambda/" },
+    { "title": "Amazon Bedrock docs", "url": "https://docs.aws.amazon.com/bedrock/" },
+    { "title": "Terraform docs", "url": "https://developer.hashicorp.com/terraform/docs" },
+    { "title": "GitHub Actions docs", "url": "https://docs.github.com/en/actions" },
+    { "title": "Google Cloud Run docs", "url": "https://cloud.google.com/run/docs" },
+    { "title": "Azure Container Apps docs", "url": "https://learn.microsoft.com/en-us/azure/container-apps/" }
+  ]
+}

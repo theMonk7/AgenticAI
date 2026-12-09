@@ -1,6 +1,6 @@
 # Multi-agent Supervisor
 
-`tpl-multi-agent-supervisor` · category: **agents** · built in module `17-multi-agent-systems` · status: **planned**
+`tpl-multi-agent-supervisor` · category: **agents** · built in module `19-multi-agent-systems` · status: **planned**
 
 Supervisor plus specialist agents, with handoffs, shared and isolated context, and per-agent budgets.
 

@@ -3,7 +3,7 @@
   "id": "tpl-docker-compose-stack",
   "title": "Docker Compose Stack",
   "category": "deploy",
-  "builtIn": "30-backend-apis-deployment",
+  "builtIn": "32-backend-apis-deployment",
   "status": "planned",
   "description": "API + Postgres/pgvector + Redis + n8n + Langfuse in one compose file, with env profiles and backup scripts.",
   "pluginPoints": [

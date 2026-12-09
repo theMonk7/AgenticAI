@@ -3,7 +3,7 @@
   "id": "tpl-ingestion-pipeline",
   "title": "Document Ingestion Pipeline",
   "category": "rag",
-  "builtIn": "10-rag-engineering",
+  "builtIn": "11-rag-engineering",
   "status": "planned",
   "description": "Load, parse, chunk, embed and upsert documents incrementally, using content hashes, metadata and a pluggable vector store.",
   "pluginPoints": [

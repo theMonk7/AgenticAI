@@ -1,6 +1,6 @@
 # Multimodal Pipeline
 
-`tpl-multimodal-pipeline` · category: **multimodal** · built in module `25-multimodal` · status: **planned**
+`tpl-multimodal-pipeline` · category: **multimodal** · built in module `27-multimodal` · status: **planned**
 
 Image, PDF, audio and video in, structured data out. Includes media preprocessing, token/cost control and multimodal embeddings.
 

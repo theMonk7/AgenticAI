@@ -3,7 +3,7 @@
   "id": "tpl-browser-agent",
   "title": "Browser Agent",
   "category": "automation",
-  "builtIn": "23-browser-computer-use-agents",
+  "builtIn": "25-browser-computer-use-agents",
   "status": "planned",
   "description": "Playwright-based web agent with DOM and vision modes, verification steps and confirmation before consequential actions.",
   "pluginPoints": [

@@ -1,0 +1,230 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "18-memory-state",
+  "order": 18,
+  "title": "Memory, State and Personalization",
+  "phase": 4,
+  "level": "intermediate",
+  "estimatedHours": 12,
+  "contentStatus": "planned",
+  "summary": "Design agent memory deliberately: short-term conversation state versus long-term memory, trimming and summarization, semantic, episodic and procedural memory, write policies (what to remember, when and why), LangGraph Store, memory services such as Mem0, Zep and Letta, user profiles, consent, forgetting and PII, and evaluating whether memory actually helps.",
+  "whyItMatters": "Personal and enterprise agents feel useful only when they remember the right things and forget the wrong ones. Uncontrolled memory leaks private data, bloats context and creates confidently wrong behavior.",
+  "prerequisites": [
+    "16-langgraph-core",
+    "10-embeddings-vector-search"
+  ],
+  "outcomes": [
+    "Can separate thread state, long-term memory and retrieval knowledge in a design",
+    "Can implement trimming and summarization that preserves important facts",
+    "Can implement semantic, episodic and procedural memory with explicit write policies",
+    "Can let users view, correct and delete what the agent remembers",
+    "Can measure whether memory improves task outcomes"
+  ],
+  "tools": [
+    "langgraph 1.2.x Store",
+    "pydantic v2",
+    "postgres / pgvector",
+    "mem0 (optional)",
+    "zep / graphiti (optional)",
+    "letta (optional)"
+  ],
+  "topics": [
+    {
+      "id": "18.01",
+      "title": "Memory taxonomy: state, memory and knowledge",
+      "concepts": [
+        "short-term (thread) memory",
+        "long-term memory",
+        "knowledge base vs memory",
+        "working memory in context",
+        "hot path vs background writes",
+        "memory scope (user, team, org)"
+      ],
+      "whenToUse": "At design time, to decide what belongs in state, memory or RAG.",
+      "build": "A memory design doc for a personal IT assistant classifying 15 pieces of information.",
+      "lesson": null
+    },
+    {
+      "id": "18.02",
+      "title": "Conversation buffers, trimming and summarization",
+      "concepts": [
+        "message trimming",
+        "token-based windows",
+        "running summaries",
+        "summary + recent messages",
+        "tool message pairing",
+        "summarization drift"
+      ],
+      "whenToUse": "When conversations exceed context limits or cost too much per turn.",
+      "build": "A summarization node that keeps the last N turns plus a rolling summary, tested for fact retention.",
+      "lesson": null
+    },
+    {
+      "id": "18.03",
+      "title": "Semantic memory: facts and profiles",
+      "concepts": [
+        "fact extraction",
+        "profile schemas",
+        "collection vs profile memory",
+        "upserts and conflict resolution",
+        "confidence and provenance",
+        "memory retrieval by similarity"
+      ],
+      "whenToUse": "When the agent should remember stable facts about a user or environment.",
+      "build": "A profile memory capturing an admin's tenant, preferred tools and escalation contacts.",
+      "lesson": null
+    },
+    {
+      "id": "18.04",
+      "title": "Episodic memory: learning from past runs",
+      "concepts": [
+        "episode records",
+        "few-shot from past successes",
+        "outcome labelling",
+        "similar-situation retrieval",
+        "episode summarization",
+        "stale episode pruning"
+      ],
+      "whenToUse": "When past resolved cases can guide new ones.",
+      "build": "Store resolved incident episodes and retrieve the two most similar as examples for new incidents.",
+      "lesson": null
+    },
+    {
+      "id": "18.05",
+      "title": "Procedural memory: updating instructions",
+      "concepts": [
+        "self-updating prompts",
+        "instruction memory",
+        "feedback-driven prompt edits",
+        "guardrails on self-modification",
+        "versioned instructions",
+        "rollback"
+      ],
+      "whenToUse": "When repeated user feedback should change how the agent behaves.",
+      "build": "A reviewed process that turns accepted feedback into versioned instruction updates.",
+      "lesson": null
+    },
+    {
+      "id": "18.06",
+      "title": "Memory write policies",
+      "concepts": [
+        "what to remember",
+        "explicit vs implicit capture",
+        "importance scoring",
+        "deduplication",
+        "background memory jobs",
+        "write rate limits"
+      ],
+      "whenToUse": "Whenever an agent can write memory, to prevent noise and privacy leaks.",
+      "build": "A policy module that decides whether a candidate memory is stored, merged or discarded, with tests.",
+      "lesson": null
+    },
+    {
+      "id": "18.07",
+      "title": "LangGraph Store in practice",
+      "concepts": [
+        "namespaces per user",
+        "semantic search index",
+        "store in nodes and tools",
+        "store vs checkpointer",
+        "Postgres-backed store",
+        "memory tools for agents"
+      ],
+      "whenToUse": "When building memory into LangGraph agents across threads.",
+      "build": "save_memory and recall_memory tools backed by a Postgres store with semantic search.",
+      "lesson": null
+    },
+    {
+      "id": "18.08",
+      "title": "Memory services: Mem0, Zep and Letta",
+      "concepts": [
+        "managed memory APIs",
+        "temporal knowledge graphs",
+        "stateful agent runtimes",
+        "build vs buy",
+        "data residency",
+        "lock-in"
+      ],
+      "whenToUse": "When evaluating whether to adopt a memory product instead of building your own.",
+      "build": "A comparison spike storing and recalling the same facts with your Store and one memory service.",
+      "lesson": null
+    },
+    {
+      "id": "18.09",
+      "title": "Personalization without creepiness",
+      "concepts": [
+        "preference application",
+        "transparency to users",
+        "personalization boundaries",
+        "context injection",
+        "cold start",
+        "A/B testing personalization"
+      ],
+      "whenToUse": "When memory changes responses users will notice.",
+      "build": "An assistant that adapts tone and channels to preferences and can explain why.",
+      "lesson": null
+    },
+    {
+      "id": "18.10",
+      "title": "Consent, forgetting and PII",
+      "concepts": [
+        "user-visible memory",
+        "right to delete",
+        "PII detection and redaction",
+        "retention policies",
+        "encryption at rest",
+        "tenant isolation"
+      ],
+      "whenToUse": "Always, before storing anything about real users.",
+      "build": "View/edit/delete memory commands plus a redaction step before every write.",
+      "lesson": null
+    },
+    {
+      "id": "18.11",
+      "title": "Evaluating memory",
+      "concepts": [
+        "recall accuracy",
+        "contradiction rate",
+        "staleness",
+        "task success with vs without memory",
+        "memory poisoning tests",
+        "long-conversation benchmarks"
+      ],
+      "whenToUse": "Before shipping memory and whenever write policies change.",
+      "build": "A scripted multi-session test that measures fact recall, contradictions and success uplift.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "18.L1",
+      "title": "Summarizing chat memory",
+      "description": "Implement trimming plus rolling summaries in a LangGraph chat agent and test that 10 planted facts survive 50 turns."
+    },
+    {
+      "id": "18.L2",
+      "title": "Long-term memory with policy",
+      "description": "Add profile and episodic memory via LangGraph Store with a write policy, PII redaction and user-facing view/delete commands."
+    }
+  ],
+  "assignment": "Build a memory evaluation harness comparing no memory, summary-only, and summary + long-term memory across five multi-session scenarios; report success, contradictions and token cost.",
+  "miniProject": {
+    "title": "Personal assistant memory layer",
+    "description": "A reusable tpl-memory-layer: user-scoped namespaces, semantic/episodic/procedural memory, write policy, redaction, consent controls and memory tools pluggable into LangGraph or LangChain agents."
+  },
+  "templates": [
+    "tpl-memory-layer"
+  ],
+  "qualityGate": [
+    "Can explain checkpointer, store and RAG knowledge base differences with examples",
+    "Planted-fact recall over 50 turns is at least 90%",
+    "Users can list and delete every stored memory, verified by tests",
+    "No unredacted PII is written in tests with synthetic PII"
+  ],
+  "references": [
+    {
+      "title": "LangGraph docs",
+      "url": "https://docs.langchain.com"
+    }
+  ]
+}

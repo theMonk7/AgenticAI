@@ -1,0 +1,134 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "33-full-stack-ai-products",
+  "order": 33,
+  "title": "Full-Stack AI Products: Frontend, Auth, Billing and Shipping",
+  "phase": 8,
+  "level": "advanced",
+  "estimatedHours": 18,
+  "contentStatus": "planned",
+  "summary": "Turn an agent into a product people can sign in to and use. Go from Gradio/Streamlit prototypes to a Next.js frontend talking to a FastAPI agent backend with streaming, add authentication and per-user data, gate premium features behind subscriptions, deploy the frontend and backend, and add the product basics: onboarding, feedback, usage limits and analytics. Coding agents are used throughout to move fast, with review discipline.",
+  "whyItMatters": "Most agent projects die as notebooks. A thin, solid product layer (login, streaming chat, saved history, limits, a URL) is what turns a working agent into something you or a client actually use every day.",
+  "prerequisites": ["32-backend-apis-deployment"],
+  "outcomes": [
+    "Can choose between Gradio, Streamlit, Chainlit and a custom frontend for a given audience",
+    "Can build a Next.js chat UI that streams tokens and tool events from a FastAPI agent",
+    "Can add authentication and isolate each user's threads and memory",
+    "Can gate features behind a subscription and enforce usage limits",
+    "Can deploy frontend and backend with preview environments and safe secrets",
+    "Can collect feedback and product analytics without leaking sensitive data"
+  ],
+  "tools": ["gradio", "streamlit", "chainlit", "Next.js", "TypeScript", "Vercel AI SDK (optional)", "FastAPI", "Clerk or Auth0", "Stripe or Clerk Billing", "Vercel", "Render / Fly.io"],
+  "topics": [
+    {
+      "id": "33.01",
+      "title": "Prototype UIs: Gradio, Streamlit and Chainlit",
+      "concepts": ["chat components", "state and sessions", "file upload", "auth options in prototype tools", "deploying to Hugging Face Spaces or Render", "when a prototype becomes a liability"],
+      "whenToUse": "For internal tools, demos and quick validation with a handful of users.",
+      "build": "The same MDM assistant shipped as a Gradio app and a Streamlit app, compared for UX and effort.",
+      "lesson": null
+    },
+    {
+      "id": "33.02",
+      "title": "Frontend essentials for Python engineers",
+      "concepts": ["React components and state", "Next.js App Router and server components", "TypeScript basics", "fetch and API routes", "Tailwind for layout"],
+      "whenToUse": "When the product needs a real UI and you are the only engineer.",
+      "build": "A Next.js page that lists a user's past agent runs from your FastAPI backend.",
+      "lesson": null
+    },
+    {
+      "id": "33.03",
+      "title": "Streaming chat UIs for agents",
+      "concepts": ["SSE consumption in the browser", "rendering tokens, tool calls and status", "cancel and retry", "markdown and code rendering", "optimistic UI"],
+      "whenToUse": "Any time a user waits on an agent; streaming makes latency bearable.",
+      "build": "A chat UI that shows streamed text plus live tool-call cards from a LangGraph agent.",
+      "lesson": null
+    },
+    {
+      "id": "33.04",
+      "title": "Human-in-the-loop in the UI",
+      "concepts": ["approval cards for interrupts", "editing proposed actions", "resuming threads", "showing agent plans", "undo and audit"],
+      "whenToUse": "When an agent proposes consequential actions that a person should approve.",
+      "build": "An approve/edit/reject flow in the UI wired to LangGraph interrupt and resume.",
+      "lesson": null
+    },
+    {
+      "id": "33.05",
+      "title": "Authentication and per-user isolation",
+      "concepts": ["hosted auth providers (Clerk, Auth0)", "JWT verification in FastAPI (JWKS)", "user ids on threads, memory and files", "organizations and roles", "session expiry"],
+      "whenToUse": "As soon as more than one person uses the product.",
+      "build": "Sign-in on the frontend, JWT verification on the backend, and threads scoped per user.",
+      "lesson": null
+    },
+    {
+      "id": "33.06",
+      "title": "Subscriptions, plans and usage limits",
+      "concepts": ["plans and entitlements", "Stripe or Clerk Billing checkout", "webhooks for subscription state", "metering tokens and runs", "rate limits per plan", "graceful limit messages"],
+      "whenToUse": "When the product has paying users or must cap cost per user.",
+      "build": "A free and a premium plan where premium unlocks a stronger model and higher limits.",
+      "lesson": null
+    },
+    {
+      "id": "33.07",
+      "title": "Deploying the stack: Vercel, containers and environments",
+      "concepts": ["frontend on Vercel", "backend as a container", "preview vs production environments", "environment variables and secrets", "CORS and custom domains"],
+      "whenToUse": "When moving from localhost to a URL other people can use.",
+      "build": "Production and preview deployments of the full app, each with its own backend URL and secrets.",
+      "lesson": null
+    },
+    {
+      "id": "33.08",
+      "title": "Files, uploads and documents in products",
+      "concepts": ["signed upload URLs", "object storage", "virus and type checks", "per-user document RAG", "deletion and retention"],
+      "whenToUse": "When users bring their own documents or images to the agent.",
+      "build": "Users upload PDFs that are indexed into their own RAG namespace and can delete them.",
+      "lesson": null
+    },
+    {
+      "id": "33.09",
+      "title": "Feedback, analytics and product iteration",
+      "concepts": ["thumbs up/down and comments", "linking feedback to traces", "product analytics events", "privacy-safe logging", "turning feedback into eval cases"],
+      "whenToUse": "From the first real user onward.",
+      "build": "Feedback buttons that attach to the trace and feed a weekly review of failed conversations.",
+      "lesson": null
+    },
+    {
+      "id": "33.10",
+      "title": "Building fast with coding agents, safely",
+      "concepts": ["Claude Code, Codex and Gemini CLI workflows", "AGENTS.md and project rules", "spec-first prompting", "reviewing AI-written diffs", "tests as guardrails"],
+      "whenToUse": "Throughout product work, to cut boilerplate while keeping control of quality.",
+      "build": "Use a coding agent to add a settings page, with a written spec, tests and a reviewed diff.",
+      "lesson": null
+    },
+    {
+      "id": "33.11",
+      "title": "Launch checklist for an AI product",
+      "concepts": ["onboarding and empty states", "error and outage messages", "terms, privacy and data handling notes", "cost alarms", "support channel"],
+      "whenToUse": "Before sharing the product outside your own team.",
+      "build": "A completed launch checklist and a short demo video script for the product.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "33.L1", "title": "Prototype to product", "description": "Ship the MDM assistant as a Gradio prototype, then rebuild it as Next.js + FastAPI with streaming and tool-call cards." },
+    { "id": "33.L2", "title": "Accounts and plans", "description": "Add sign-in, per-user threads and a premium plan that unlocks a stronger model and higher limits." },
+    { "id": "33.L3", "title": "Approvals in the UI", "description": "Implement approve/edit/reject for agent actions using LangGraph interrupts, with an audit log page." }
+  ],
+  "assignment": "Take one agent you built earlier and turn it into a deployed product with sign-in, saved history, streaming, a usage limit and a feedback button. Share the URL with two colleagues and summarize their feedback.",
+  "miniProject": { "title": "Personal AI workspace SaaS", "description": "A deployed web app where you sign in, chat with your personal agent, approve its actions, upload documents for RAG and see your usage, with free and premium plans." },
+  "templates": ["tpl-gradio-demo", "tpl-saas-starter"],
+  "qualityGate": [
+    "No user can read another user's threads, files or memory (verified by a test)",
+    "Streaming works end to end, including cancel",
+    "Plan limits are enforced on the backend, not only hidden in the UI",
+    "Preview and production deployments use separate secrets"
+  ],
+  "references": [
+    { "title": "Next.js docs", "url": "https://nextjs.org/docs" },
+    { "title": "Gradio docs", "url": "https://www.gradio.app/docs" },
+    { "title": "Streamlit docs", "url": "https://docs.streamlit.io" },
+    { "title": "Clerk docs", "url": "https://clerk.com/docs" },
+    { "title": "Stripe docs", "url": "https://docs.stripe.com" },
+    { "title": "Vercel docs", "url": "https://vercel.com/docs" }
+  ]
+}

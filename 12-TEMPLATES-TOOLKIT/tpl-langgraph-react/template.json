@@ -3,7 +3,7 @@
   "id": "tpl-langgraph-react",
   "title": "LangGraph ReAct Agent",
   "category": "agents",
-  "builtIn": "14-langgraph-core",
+  "builtIn": "16-langgraph-core",
   "status": "planned",
   "description": "Explicit StateGraph agent: typed state, model node, ToolNode, conditional routing, streaming. The base for most custom agents.",
   "pluginPoints": [

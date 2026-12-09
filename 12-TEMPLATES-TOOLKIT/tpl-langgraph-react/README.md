@@ -1,6 +1,6 @@
 # LangGraph ReAct Agent
 
-`tpl-langgraph-react` · category: **agents** · built in module `14-langgraph-core` · status: **planned**
+`tpl-langgraph-react` · category: **agents** · built in module `16-langgraph-core` · status: **planned**
 
 Explicit StateGraph agent: typed state, model node, ToolNode, conditional routing, streaming. The base for most custom agents.
 

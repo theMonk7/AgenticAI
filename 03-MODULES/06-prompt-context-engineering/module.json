@@ -9,7 +9,10 @@
   "contentStatus": "planned",
   "summary": "Go beyond prompt tricks to systematic prompt and context engineering: writing clear instructions and system prompts, few-shot examples, delimiters and structure, chain-of-thought vs reasoning models, templating and versioning prompts as code, selecting, compressing and ordering context, long-context strategies, prompt caching, prompt-injection awareness, and testing prompts with datasets.",
   "whyItMatters": "In agents, the context window is the program's working memory. What you put in it, in what order and at what size determines quality, cost and safety more than model choice.",
-  "prerequisites": ["04-llm-fundamentals", "05-model-providers-apis"],
+  "prerequisites": [
+    "04-llm-fundamentals",
+    "05-model-providers-apis"
+  ],
   "outcomes": [
     "Can write system prompts with role, task, constraints, format and examples",
     "Can manage prompts as versioned, tested templates",
@@ -17,12 +20,25 @@
     "Can use prompt caching to reduce cost and latency",
     "Can recognise and mitigate basic prompt-injection risks"
   ],
-  "tools": ["jinja2", "pydantic", "pyyaml", "promptfoo (optional)", "pytest"],
+  "tools": [
+    "jinja2",
+    "pydantic",
+    "pyyaml",
+    "promptfoo (optional)",
+    "pytest"
+  ],
   "topics": [
     {
       "id": "06.01",
       "title": "Anatomy of a good prompt",
-      "concepts": ["role and audience", "task statement", "constraints", "output format", "success criteria", "positive instructions over negations"],
+      "concepts": [
+        "role and audience",
+        "task statement",
+        "constraints",
+        "output format",
+        "success criteria",
+        "positive instructions over negations"
+      ],
       "whenToUse": "Every time you write instructions for a model.",
       "build": "Rewrite three weak prompts for IT support tasks and measure the improvement.",
       "lesson": null
@@ -30,7 +46,13 @@
     {
       "id": "06.02",
       "title": "System prompts and instruction hierarchy",
-      "concepts": ["system/developer vs user messages", "instructions parameter", "persona vs policy", "instruction precedence", "keeping system prompts maintainable"],
+      "concepts": [
+        "system/developer vs user messages",
+        "instructions parameter",
+        "persona vs policy",
+        "instruction precedence",
+        "keeping system prompts maintainable"
+      ],
       "whenToUse": "When defining an assistant's stable behaviour separate from per-request input.",
       "build": "A layered system prompt for an MDM helpdesk assistant (policy, tone, tools, format).",
       "lesson": null
@@ -38,7 +60,13 @@
     {
       "id": "06.03",
       "title": "Few-shot examples and demonstrations",
-      "concepts": ["zero-shot vs few-shot", "example selection", "diverse and edge-case examples", "example ordering bias", "dynamic few-shot via retrieval"],
+      "concepts": [
+        "zero-shot vs few-shot",
+        "example selection",
+        "diverse and edge-case examples",
+        "example ordering bias",
+        "dynamic few-shot via retrieval"
+      ],
       "whenToUse": "When the format or judgement is hard to describe but easy to show.",
       "build": "A ticket-priority classifier with dynamically selected examples.",
       "lesson": null
@@ -46,7 +74,13 @@
     {
       "id": "06.04",
       "title": "Structure: delimiters, XML/Markdown sections and placement",
-      "concepts": ["delimiting untrusted input", "XML-style tags", "Markdown headers", "instructions before vs after documents", "query at the end for long context"],
+      "concepts": [
+        "delimiting untrusted input",
+        "XML-style tags",
+        "Markdown headers",
+        "instructions before vs after documents",
+        "query at the end for long context"
+      ],
       "whenToUse": "Whenever prompts mix instructions with documents, logs or user content.",
       "build": "Restructure a long log-analysis prompt and compare accuracy.",
       "lesson": null
@@ -54,7 +88,14 @@
     {
       "id": "06.05",
       "title": "Reasoning: chain-of-thought vs reasoning models",
-      "concepts": ["step-by-step prompting", "when CoT helps non-reasoning models", "reasoning models need less scaffolding", "planning prompts", "self-check and verification prompts", "not exposing reasoning to end users"],
+      "concepts": [
+        "step-by-step prompting",
+        "when CoT helps non-reasoning models",
+        "reasoning models need less scaffolding",
+        "planning prompts",
+        "self-check and verification prompts",
+        "not exposing reasoning to end users"
+      ],
       "whenToUse": "For multi-step problems; choose explicit CoT for small models and effort controls for reasoning models.",
       "build": "Compare explicit CoT on a fast model with a reasoning model on troubleshooting puzzles.",
       "lesson": null
@@ -62,7 +103,14 @@
     {
       "id": "06.06",
       "title": "Prompt templates and versioning as code",
-      "concepts": ["Jinja2 templates", "prompt files in repo", "variables and defaults", "semantic versioning prompts", "prompt registry", "changelog for prompts"],
+      "concepts": [
+        "Jinja2 templates",
+        "prompt files in repo",
+        "variables and defaults",
+        "semantic versioning prompts",
+        "prompt registry",
+        "changelog for prompts"
+      ],
       "whenToUse": "As soon as a prompt is used in more than one place or changes over time.",
       "build": "A prompt library that loads versioned templates from files with typed variables.",
       "lesson": null
@@ -70,7 +118,14 @@
     {
       "id": "06.07",
       "title": "Context engineering: what goes in the window",
-      "concepts": ["context sources (instructions, memory, retrieval, tool results, history)", "context budget", "relevance selection", "ordering", "context rot and distraction", "just-in-time context loading"],
+      "concepts": [
+        "context sources (instructions, memory, retrieval, tool results, history)",
+        "context budget",
+        "relevance selection",
+        "ordering",
+        "context rot and distraction",
+        "just-in-time context loading"
+      ],
       "whenToUse": "In every agent and RAG system, especially long-running ones.",
       "build": "A context assembler that fills a token budget from prioritised sources.",
       "lesson": null
@@ -78,7 +133,14 @@
     {
       "id": "06.08",
       "title": "Compression, summarisation and history management",
-      "concepts": ["conversation summarisation", "sliding windows", "tool-result trimming", "structured notes", "compaction", "information loss trade-offs"],
+      "concepts": [
+        "conversation summarisation",
+        "sliding windows",
+        "tool-result trimming",
+        "structured notes",
+        "compaction",
+        "information loss trade-offs"
+      ],
       "whenToUse": "When conversations or agent runs exceed the useful context size.",
       "build": "A chat that summarises older turns when history exceeds N tokens, with a quality check.",
       "lesson": null
@@ -86,7 +148,13 @@
     {
       "id": "06.09",
       "title": "Long context vs retrieval",
-      "concepts": ["1M-token windows", "cost and latency of long prompts", "recall degradation", "hybrid: retrieve then long-context", "document ordering"],
+      "concepts": [
+        "1M-token windows",
+        "cost and latency of long prompts",
+        "recall degradation",
+        "hybrid: retrieve then long-context",
+        "document ordering"
+      ],
       "whenToUse": "When deciding whether to send whole documents or retrieve pieces.",
       "build": "Answer questions over a 200-page manual with full context vs retrieval and compare.",
       "lesson": null
@@ -94,7 +162,13 @@
     {
       "id": "06.10",
       "title": "Prompt caching",
-      "concepts": ["implicit vs explicit caching", "stable prefix design", "cache hit metrics in usage", "cached token pricing", "server-side state and cache hits"],
+      "concepts": [
+        "implicit vs explicit caching",
+        "stable prefix design",
+        "cache hit metrics in usage",
+        "cached token pricing",
+        "server-side state and cache hits"
+      ],
       "whenToUse": "When the same long instructions or documents are reused across many calls.",
       "build": "Restructure prompts for cache hits and measure cost/latency before and after.",
       "lesson": null
@@ -102,7 +176,14 @@
     {
       "id": "06.11",
       "title": "Prompt injection and untrusted content awareness",
-      "concepts": ["direct vs indirect injection", "untrusted data in context (emails, web, tool output)", "instruction/data separation", "least privilege for tools", "detection heuristics", "OWASP LLM risks"],
+      "concepts": [
+        "direct vs indirect injection",
+        "untrusted data in context (emails, web, tool output)",
+        "instruction/data separation",
+        "least privilege for tools",
+        "detection heuristics",
+        "OWASP LLM risks"
+      ],
       "whenToUse": "Whenever any content not written by you enters the prompt.",
       "build": "Attack your own email-summariser with injected instructions and add mitigations.",
       "lesson": null
@@ -110,20 +191,44 @@
     {
       "id": "06.12",
       "title": "Testing and iterating prompts",
-      "concepts": ["prompt test datasets", "assertions and graders", "regression testing", "A/B comparison", "LLM-as-judge preview", "promptfoo-style test configs"],
+      "concepts": [
+        "prompt test datasets",
+        "assertions and graders",
+        "regression testing",
+        "A/B comparison",
+        "LLM-as-judge preview",
+        "promptfoo-style test configs"
+      ],
       "whenToUse": "Before changing any prompt that is used in production or in a template.",
       "build": "A pytest-based prompt regression suite with 20 cases and pass/fail thresholds.",
       "lesson": null
     }
   ],
   "labs": [
-    { "id": "06.L1", "title": "Helpdesk system prompt", "description": "Design, version and test a system prompt for an MDM helpdesk assistant across 20 realistic queries, iterating at least three times with measured results." },
-    { "id": "06.L2", "title": "Context assembler", "description": "Build a component that assembles context from instructions, user profile, retrieved snippets and history under a token budget, with ordering rules and tests." },
-    { "id": "06.L3", "title": "Injection red-team", "description": "Craft indirect prompt-injection attacks against an email or document summariser and implement and measure mitigations." }
+    {
+      "id": "06.L1",
+      "title": "Helpdesk system prompt",
+      "description": "Design, version and test a system prompt for an MDM helpdesk assistant across 20 realistic queries, iterating at least three times with measured results."
+    },
+    {
+      "id": "06.L2",
+      "title": "Context assembler",
+      "description": "Build a component that assembles context from instructions, user profile, retrieved snippets and history under a token budget, with ordering rules and tests."
+    },
+    {
+      "id": "06.L3",
+      "title": "Injection red-team",
+      "description": "Craft indirect prompt-injection attacks against an email or document summariser and implement and measure mitigations."
+    }
   ],
   "assignment": "Create a prompt library of at least five versioned prompts (classification, summarisation, extraction, planning, answer-with-citations) with a regression test suite and a changelog showing measured improvements between versions.",
-  "miniProject": { "title": "Prompt library + context builder", "description": "A reusable package providing versioned Jinja2 prompt templates, a token-budgeted context assembler, cache-friendly prompt layout and a regression test runner, used by all later projects." },
-  "templates": ["tpl-prompt-library"],
+  "miniProject": {
+    "title": "Prompt library + context builder",
+    "description": "A reusable package providing versioned Jinja2 prompt templates, a token-budgeted context assembler, cache-friendly prompt layout and a regression test runner, used by all later projects."
+  },
+  "templates": [
+    "tpl-prompt-library"
+  ],
   "qualityGate": [
     "All prompts live in versioned files, not inline strings",
     "Prompt changes are validated by a regression suite before merge",
@@ -131,10 +236,25 @@
     "Demonstrated at least one successful injection mitigation"
   ],
   "references": [
-    { "title": "OpenAI platform docs", "url": "https://platform.openai.com/docs" },
-    { "title": "Gemini API docs", "url": "https://ai.google.dev/gemini-api/docs" },
-    { "title": "OWASP GenAI Security Project", "url": "https://genai.owasp.org" },
-    { "title": "Jinja documentation", "url": "https://jinja.palletsprojects.com" },
-    { "title": "promptfoo", "url": "https://www.promptfoo.dev" }
+    {
+      "title": "OpenAI platform docs",
+      "url": "https://platform.openai.com/docs"
+    },
+    {
+      "title": "Gemini API docs",
+      "url": "https://ai.google.dev/gemini-api/docs"
+    },
+    {
+      "title": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org"
+    },
+    {
+      "title": "Jinja documentation",
+      "url": "https://jinja.palletsprojects.com"
+    },
+    {
+      "title": "promptfoo",
+      "url": "https://www.promptfoo.dev"
+    }
   ]
 }

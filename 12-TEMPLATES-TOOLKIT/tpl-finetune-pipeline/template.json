@@ -1,0 +1,22 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-finetune-pipeline",
+  "title": "Fine-Tuning Pipeline",
+  "category": "llm",
+  "builtIn": "13-fine-tuning-llms",
+  "status": "planned",
+  "description": "Dataset curation and splits, baselines, hosted-API fine-tuning and QLoRA training with PEFT/TRL, W&B tracking and a standard evaluation report.",
+  "pluginPoints": [
+    "Swap dataset and target field",
+    "Switch base model",
+    "Hosted API or open QLoRA path"
+  ],
+  "stack": [
+    "datasets",
+    "peft",
+    "trl",
+    "bitsandbytes",
+    "wandb",
+    "scikit-learn"
+  ]
+}

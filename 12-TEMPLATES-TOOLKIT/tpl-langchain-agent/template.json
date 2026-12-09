@@ -3,7 +3,7 @@
   "id": "tpl-langchain-agent",
   "title": "LangChain Agent",
   "category": "agents",
-  "builtIn": "13-langchain",
+  "builtIn": "15-langchain",
   "status": "planned",
   "description": "create_agent with tools, structured output and middleware (summarization, PII redaction, HITL, model fallback).",
   "pluginPoints": [

@@ -1,6 +1,6 @@
 # n8n Workflow Pack
 
-`tpl-n8n-workflows` · category: **automation** · built in module `21-n8n-workflow-automation` · status: **planned**
+`tpl-n8n-workflows` · category: **automation** · built in module `23-n8n-workflow-automation` · status: **planned**
 
 Importable n8n JSON workflows: webhook to agent API, scheduled digest, error workflow, approval via chat, and an MCP-enabled AI Agent.
 

@@ -1,0 +1,271 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "29-evaluation-testing",
+  "order": 29,
+  "title": "Evaluation & Testing of LLM Systems",
+  "phase": 8,
+  "level": "advanced",
+  "estimatedHours": 18,
+  "contentStatus": "planned",
+  "summary": "Make LLM systems measurable: golden datasets, deterministic tests vs LLM-as-judge, rubric design, RAG metrics with Ragas, agent trajectory and tool-call evals, DeepEval and promptfoo, regression evals in CI, red-team sets, online evals from production traces, human review loops and basic statistics so you know when a change is really better.",
+  "whyItMatters": "Without evals every prompt tweak or model upgrade is a guess. Evals are how you ship changes confidently, catch regressions and prove your agent works.",
+  "prerequisites": [
+    "02-software-engineering-for-ai",
+    "07-structured-outputs",
+    "11-rag-engineering",
+    "16-langgraph-core"
+  ],
+  "outcomes": [
+    "Can build and version a golden dataset for a task.",
+    "Can combine deterministic checks, model-graded rubrics and human review appropriately.",
+    "Can evaluate RAG retrieval and answer quality and agent trajectories.",
+    "Can run regression evals in CI and block merges on quality drops.",
+    "Can reason about sample size and significance when comparing variants."
+  ],
+  "tools": [
+    "pytest",
+    "Ragas",
+    "DeepEval",
+    "promptfoo",
+    "LangSmith evaluations",
+    "Langfuse datasets",
+    "GitHub Actions"
+  ],
+  "topics": [
+    {
+      "id": "29.01",
+      "title": "Why evals: the testing pyramid for LLM apps",
+      "concepts": [
+        "unit vs integration vs eval",
+        "non-determinism",
+        "offline vs online evals",
+        "eval-driven development",
+        "what to measure (quality, safety, cost, latency)"
+      ],
+      "whenToUse": "At the start of any LLM project, before the first prompt is 'done'.",
+      "build": "An eval plan for your RAG assistant listing metrics, datasets and thresholds.",
+      "lesson": null
+    },
+    {
+      "id": "29.02",
+      "title": "Error analysis: read traces and build a failure taxonomy",
+      "concepts": [
+        "reading 50-100 real traces",
+        "open coding then axial coding",
+        "failure categories and counts",
+        "prioritizing by frequency and impact",
+        "turning categories into evals"
+      ],
+      "whenToUse": "First, before writing any metric: you can only evaluate failures you have looked at.",
+      "build": "A labeled spreadsheet of 60 traces from your RAG assistant grouped into a failure taxonomy with counts.",
+      "lesson": null
+    },
+    {
+      "id": "29.03",
+      "title": "Golden datasets",
+      "concepts": [
+        "sourcing examples (real, synthetic, adversarial)",
+        "labeling guidelines",
+        "coverage and stratification",
+        "dataset versioning",
+        "train/eval leakage",
+        "synthetic data generation"
+      ],
+      "whenToUse": "Whenever you need a repeatable yardstick for a task.",
+      "build": "A versioned 50-example golden set for ticket classification with labeling guidelines.",
+      "lesson": null
+    },
+    {
+      "id": "29.04",
+      "title": "Deterministic checks and mocked tests",
+      "concepts": [
+        "schema validation",
+        "exact/regex/contains assertions",
+        "mocked LLM responses",
+        "snapshot tests",
+        "property-based tests",
+        "fast feedback"
+      ],
+      "whenToUse": "For anything that can be checked without judgement — always first.",
+      "build": "A pytest suite with mocked providers covering parsing, routing and tool-selection logic.",
+      "lesson": null
+    },
+    {
+      "id": "29.05",
+      "title": "LLM-as-judge and rubric design",
+      "concepts": [
+        "pointwise vs pairwise judging",
+        "rubrics with anchors",
+        "judge bias (position, verbosity, self-preference)",
+        "judge calibration against humans",
+        "structured judge outputs",
+        "cost of judging"
+      ],
+      "whenToUse": "When quality requires judgement (helpfulness, faithfulness, tone) at scale.",
+      "build": "A calibrated judge for answer faithfulness with agreement measured against 30 human labels.",
+      "lesson": null
+    },
+    {
+      "id": "29.06",
+      "title": "RAG evaluation with Ragas",
+      "concepts": [
+        "context precision/recall",
+        "faithfulness",
+        "answer relevancy",
+        "retrieval hit rate and MRR",
+        "component vs end-to-end evals"
+      ],
+      "whenToUse": "When tuning chunking, embeddings, rerankers or prompts in a RAG system.",
+      "build": "A Ragas report comparing two chunking strategies on your golden set.",
+      "lesson": null
+    },
+    {
+      "id": "29.07",
+      "title": "Agent and tool-call evaluation",
+      "concepts": [
+        "final-outcome vs trajectory evals",
+        "tool selection accuracy",
+        "argument correctness",
+        "step efficiency",
+        "safety violations",
+        "simulated environments"
+      ],
+      "whenToUse": "When evaluating agents that plan and call tools, where the path matters as much as the answer.",
+      "build": "A trajectory evaluator for your LangGraph ops agent checking tool order, args and approvals.",
+      "lesson": null
+    },
+    {
+      "id": "29.08",
+      "title": "Eval frameworks: DeepEval and promptfoo",
+      "concepts": [
+        "DeepEval metrics and test cases",
+        "promptfoo configs and providers",
+        "assertions and graders",
+        "matrix comparisons across models/prompts",
+        "reports"
+      ],
+      "whenToUse": "When you want a standard harness instead of hand-rolled eval scripts.",
+      "build": "A promptfoo matrix comparing two prompts across OpenAI and Gemini models on your golden set.",
+      "lesson": null
+    },
+    {
+      "id": "29.09",
+      "title": "Regression evals in CI",
+      "concepts": [
+        "eval as a CI job",
+        "thresholds and quality gates",
+        "caching responses",
+        "cost control in CI",
+        "flaky eval handling",
+        "PR comments with results"
+      ],
+      "whenToUse": "Once more than one person (or one future you) changes prompts and code.",
+      "build": "A GitHub Actions workflow that runs evals on PRs and fails if faithfulness drops below threshold.",
+      "lesson": null
+    },
+    {
+      "id": "29.10",
+      "title": "Red-team and safety eval sets",
+      "concepts": [
+        "prompt injection cases",
+        "jailbreak attempts",
+        "data exfiltration probes",
+        "harmful action probes",
+        "automated red-teaming",
+        "severity scoring"
+      ],
+      "whenToUse": "Before giving an agent tools or exposing it to untrusted input.",
+      "build": "A 30-case red-team suite run against your tool-using agent.",
+      "lesson": null
+    },
+    {
+      "id": "29.11",
+      "title": "Online evals and production feedback",
+      "concepts": [
+        "sampling production traces",
+        "user feedback signals",
+        "online judges",
+        "turning failures into dataset items",
+        "A/B tests",
+        "guarding privacy"
+      ],
+      "whenToUse": "After launch, to keep quality measured on real traffic.",
+      "build": "A pipeline that samples traces, judges them and adds failures to the golden set.",
+      "lesson": null
+    },
+    {
+      "id": "29.12",
+      "title": "Human review loops",
+      "concepts": [
+        "annotation queues",
+        "inter-annotator agreement",
+        "review UIs",
+        "escalation criteria",
+        "cost of human review"
+      ],
+      "whenToUse": "When stakes are high or judges disagree with humans.",
+      "build": "A simple review queue (Langfuse or LangSmith annotation) for low-confidence outputs.",
+      "lesson": null
+    },
+    {
+      "id": "29.13",
+      "title": "Statistics for evals",
+      "concepts": [
+        "sample size",
+        "confidence intervals",
+        "bootstrap",
+        "paired comparisons",
+        "variance from non-determinism",
+        "practical vs statistical significance"
+      ],
+      "whenToUse": "Whenever you claim variant B is better than variant A.",
+      "build": "A notebook that bootstraps confidence intervals for two prompt variants.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "29.L1",
+      "title": "Golden set + deterministic tests",
+      "description": "Build a 50-item golden set and a mocked pytest suite for a ticket classifier."
+    },
+    {
+      "id": "29.L2",
+      "title": "RAG and judge evals",
+      "description": "Run Ragas and a calibrated LLM judge on your RAG assistant; compare two configurations with confidence intervals."
+    },
+    {
+      "id": "29.L3",
+      "title": "CI regression gate",
+      "description": "GitHub Actions job that runs promptfoo/DeepEval on PRs and blocks merges on regressions."
+    }
+  ],
+  "assignment": "Create a complete eval suite for your LangGraph ops agent: golden dataset, deterministic tests, trajectory evals, faithfulness judge calibrated against your own labels, red-team cases and a CI gate. Write a one-page eval report comparing two models with confidence intervals.",
+  "miniProject": {
+    "title": "Eval Harness for Agents",
+    "description": "A reusable eval harness (datasets, metrics, judges, CI integration) usable by every project in the course; becomes tpl-eval-harness."
+  },
+  "templates": [
+    "tpl-eval-harness"
+  ],
+  "qualityGate": [
+    "Golden dataset is versioned and has documented labeling guidelines.",
+    "LLM judge agreement with human labels is measured and reported.",
+    "CI blocks a deliberately degraded prompt.",
+    "Variant comparisons include confidence intervals, not just averages."
+  ],
+  "references": [
+    {
+      "title": "Ragas docs",
+      "url": "https://docs.ragas.io"
+    },
+    {
+      "title": "LangSmith docs",
+      "url": "https://docs.smith.langchain.com"
+    },
+    {
+      "title": "Langfuse docs",
+      "url": "https://langfuse.com/docs"
+    }
+  ]
+}

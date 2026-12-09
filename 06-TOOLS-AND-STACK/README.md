@@ -35,7 +35,7 @@ Local models for offline/private labs and cost-free iteration (e.g. Gemma 4 fami
 | OpenAI Agents SDK | ⚠️ ~0.24 | Lightweight agents/handoffs/guardrails on OpenAI |
 | Google ADK | ✅ active | Gemini-native agents, managed agents |
 | Pydantic AI | active | Type-safe agents, great with structured output |
-| CrewAI / Microsoft Agent Framework / LlamaIndex / DSPy | active | Compared in module 18 |
+| CrewAI / Microsoft Agent Framework / LlamaIndex / DSPy | active | Compared in module 20 |
 
 ## Protocols
 
@@ -71,7 +71,7 @@ DEFAULT_PROVIDER=openai                   # openai | gemini | ollama
 MODEL_CONFIG=config/models.yaml           # model IDs live here, not in code
 LOG_LEVEL=INFO
 DATABASE_URL=postgresql://localhost/agentic   # sqlite:///./dev.db early on
-LANGSMITH_API_KEY=                         # optional, from module 13
+LANGSMITH_API_KEY=                         # optional, from module 15
 ```
 
 ## Sources (checked 2026-12-09)

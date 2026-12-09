@@ -1,0 +1,285 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "11-rag-engineering",
+  "order": 11,
+  "title": "RAG Engineering: Grounded Answers from Your Data",
+  "phase": 3,
+  "level": "intermediate",
+  "estimatedHours": 16,
+  "contentStatus": "planned",
+  "summary": "Build production-quality retrieval-augmented generation end to end: RAG architecture, document parsing (Docling, Unstructured, PDFs, HTML), chunking strategies, ingestion pipelines with incremental updates, retrieval, reranking, citation and grounding, prompt assembly, provider-hosted file search (OpenAI file search, Gemini File Search) vs self-built, and RAG evaluation with Ragas.",
+  "whyItMatters": "Most enterprise AI value comes from answering questions over private documents. RAG done badly hallucinates with citations; done well it is trustworthy and auditable.",
+  "prerequisites": [
+    "06-prompt-context-engineering",
+    "07-structured-outputs",
+    "10-embeddings-vector-search"
+  ],
+  "outcomes": [
+    "Can build an ingestion pipeline that parses, chunks, embeds and incrementally updates a corpus",
+    "Can implement retrieval with reranking and grounded, cited answers",
+    "Can decide between hosted file search and a self-built RAG stack",
+    "Can evaluate RAG with retrieval and answer-quality metrics",
+    "Can diagnose whether a bad answer is a retrieval or generation failure"
+  ],
+  "tools": [
+    "docling",
+    "unstructured",
+    "pypdf",
+    "openai",
+    "google-genai>=2.3",
+    "pgvector or qdrant-client",
+    "sentence-transformers (cross-encoder rerankers)",
+    "ragas",
+    "pydantic v2"
+  ],
+  "topics": [
+    {
+      "id": "11.01",
+      "title": "RAG architecture and the two pipelines",
+      "concepts": [
+        "offline ingestion pipeline",
+        "online query pipeline",
+        "retrieve-then-generate",
+        "grounding",
+        "failure points map",
+        "RAG vs fine-tuning vs long context"
+      ],
+      "whenToUse": "When answers must come from private, changing or citable documents.",
+      "build": "Draw and implement a naive RAG baseline over an MDM policy guide.",
+      "lesson": null
+    },
+    {
+      "id": "11.02",
+      "title": "Document parsing: PDFs, HTML, Office and scans",
+      "concepts": [
+        "text extraction vs layout-aware parsing",
+        "Docling",
+        "Unstructured",
+        "tables and figures",
+        "OCR for scans",
+        "parsing quality checks"
+      ],
+      "whenToUse": "Whenever source documents are not clean plain text.",
+      "build": "Parse a PDF admin guide with tables using Docling and inspect structure.",
+      "lesson": null
+    },
+    {
+      "id": "11.03",
+      "title": "Chunking strategies in depth",
+      "concepts": [
+        "structure-aware (headings) chunking",
+        "semantic chunking",
+        "parent-document retrieval",
+        "sentence-window",
+        "contextual chunk headers",
+        "table-aware chunks"
+      ],
+      "whenToUse": "When naive fixed-size chunks split answers or lose context.",
+      "build": "Implement heading-aware and parent-child chunking; compare retrieval metrics.",
+      "lesson": null
+    },
+    {
+      "id": "11.04",
+      "title": "Metadata, enrichment and document identity",
+      "concepts": [
+        "source, section, page, version metadata",
+        "document IDs and content hashes",
+        "LLM-generated summaries/keywords",
+        "access-control metadata",
+        "lineage"
+      ],
+      "whenToUse": "To enable filtering, citations, updates and permission-aware retrieval.",
+      "build": "Enrich chunks with section path, product version and ACL tags.",
+      "lesson": null
+    },
+    {
+      "id": "11.05",
+      "title": "Ingestion pipelines and incremental updates",
+      "concepts": [
+        "idempotent ingestion",
+        "change detection by hash",
+        "upsert/delete propagation",
+        "batching and rate limits",
+        "ingestion status tracking",
+        "scheduled re-ingestion"
+      ],
+      "whenToUse": "When the document set changes over time and must stay in sync.",
+      "build": "An ingestion pipeline that only re-embeds changed documents.",
+      "lesson": null
+    },
+    {
+      "id": "11.06",
+      "title": "Retrieval strategies",
+      "concepts": [
+        "top-k selection",
+        "hybrid retrieval",
+        "metadata-filtered retrieval",
+        "multi-query / query rewriting",
+        "MMR for diversity",
+        "score thresholds"
+      ],
+      "whenToUse": "When baseline vector search misses relevant chunks or returns duplicates.",
+      "build": "Add query rewriting and MMR and measure recall changes.",
+      "lesson": null
+    },
+    {
+      "id": "11.07",
+      "title": "Reranking",
+      "concepts": [
+        "bi-encoder vs cross-encoder",
+        "hosted rerank APIs",
+        "LLM-based reranking",
+        "retrieve-many-rerank-few",
+        "latency and cost trade-offs"
+      ],
+      "whenToUse": "When the right chunk is in top-50 but not top-5.",
+      "build": "Add a cross-encoder reranker and measure precision@5 improvement.",
+      "lesson": null
+    },
+    {
+      "id": "11.08",
+      "title": "Prompt assembly, grounding and citations",
+      "concepts": [
+        "context formatting with source IDs",
+        "answer-only-from-context instructions",
+        "inline citations",
+        "abstention when context is insufficient",
+        "structured answer with sources",
+        "quote verification"
+      ],
+      "whenToUse": "Whenever users must trust and verify answers.",
+      "build": "A structured answer model with claims linked to source chunk IDs, plus citation validation.",
+      "lesson": null
+    },
+    {
+      "id": "11.09",
+      "title": "Conversational RAG",
+      "concepts": [
+        "follow-up question condensation",
+        "chat history in retrieval",
+        "memory vs retrieval",
+        "session-scoped document sets"
+      ],
+      "whenToUse": "For chat assistants where users ask follow-ups like 'what about iOS?'.",
+      "build": "Add question condensation so follow-ups retrieve correctly.",
+      "lesson": null
+    },
+    {
+      "id": "11.10",
+      "title": "Hosted RAG: OpenAI file search and Gemini File Search",
+      "concepts": [
+        "managed vector stores",
+        "file upload and indexing",
+        "built-in citations",
+        "limits on control and tuning",
+        "data retention and cost",
+        "build vs buy decision"
+      ],
+      "whenToUse": "For fast prototypes or when managed infrastructure outweighs control needs.",
+      "build": "Recreate your RAG assistant with each hosted file search and compare quality and cost.",
+      "lesson": null
+    },
+    {
+      "id": "11.11",
+      "title": "Evaluating RAG",
+      "concepts": [
+        "retrieval metrics (recall@k, MRR)",
+        "faithfulness/groundedness",
+        "answer relevance",
+        "context precision/recall",
+        "Ragas",
+        "golden datasets and synthetic test generation"
+      ],
+      "whenToUse": "Before shipping and on every change to parsing, chunking, retrieval or prompts.",
+      "build": "A Ragas-based evaluation of your RAG pipeline on 40 Q&A pairs.",
+      "lesson": null
+    },
+    {
+      "id": "11.12",
+      "title": "Debugging RAG failures",
+      "concepts": [
+        "retrieval vs generation failure",
+        "missing content vs missed retrieval",
+        "chunk boundary issues",
+        "stale index",
+        "trace inspection",
+        "error taxonomy"
+      ],
+      "whenToUse": "Whenever an answer is wrong and you need to find which stage broke.",
+      "build": "Classify 20 failed answers by root cause and fix the top two causes.",
+      "lesson": null
+    },
+    {
+      "id": "11.13",
+      "title": "RAG service design",
+      "concepts": [
+        "RAG as an API",
+        "streaming answers with sources",
+        "caching frequent queries",
+        "permission-aware retrieval",
+        "feedback capture"
+      ],
+      "whenToUse": "When the RAG pipeline must be consumed by agents, UIs or automations.",
+      "build": "Expose ask(question, filters) as a typed service function with streaming and sources.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "11.L1",
+      "title": "End-to-end RAG baseline",
+      "description": "Ingest an MDM admin guide (PDF) with Docling, chunk, embed into pgvector or Qdrant, and answer questions with cited sources."
+    },
+    {
+      "id": "11.L2",
+      "title": "Improve with reranking and better chunking",
+      "description": "Add heading-aware chunking, hybrid retrieval and a cross-encoder reranker; show metric improvements on a labelled set."
+    },
+    {
+      "id": "11.L3",
+      "title": "Build vs buy",
+      "description": "Implement the same assistant with OpenAI file search and Gemini File Search; compare quality, latency, cost and control."
+    }
+  ],
+  "assignment": "Build a policy Q&A assistant over at least three document types with incremental ingestion, permission-aware retrieval, cited structured answers, abstention, and a Ragas evaluation report with a failure analysis.",
+  "miniProject": {
+    "title": "Document intelligence assistant",
+    "description": "A reusable RAG service (ingestion pipeline, retriever, reranker, grounded answerer with citations, evaluation harness) for enterprise documentation, used later by agents and MCP servers."
+  },
+  "templates": [
+    "tpl-ingestion-pipeline",
+    "tpl-rag-service"
+  ],
+  "qualityGate": [
+    "Every answer includes citations that resolve to real chunks (validated)",
+    "Assistant abstains when context is insufficient (tested)",
+    "Re-running ingestion on unchanged docs performs zero re-embeddings",
+    "Evaluation report includes retrieval and faithfulness metrics on at least 40 questions"
+  ],
+  "references": [
+    {
+      "title": "Docling",
+      "url": "https://github.com/docling-project/docling"
+    },
+    {
+      "title": "Unstructured documentation",
+      "url": "https://docs.unstructured.io"
+    },
+    {
+      "title": "Ragas documentation",
+      "url": "https://docs.ragas.io"
+    },
+    {
+      "title": "OpenAI platform docs",
+      "url": "https://platform.openai.com/docs"
+    },
+    {
+      "title": "Gemini API docs",
+      "url": "https://ai.google.dev/gemini-api/docs"
+    },
+    {
+      "title": "LangChain docs",
+      "url": "https://docs.langchain.com"
+    }
+  ]
+}

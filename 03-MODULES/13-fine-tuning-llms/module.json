@@ -1,0 +1,141 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "13-fine-tuning-llms",
+  "order": 13,
+  "title": "Fine-Tuning LLMs: Data, Baselines, LoRA/QLoRA and Evaluation",
+  "phase": 3,
+  "level": "advanced",
+  "estimatedHours": 22,
+  "contentStatus": "planned",
+  "summary": "Learn when fine-tuning beats prompting and RAG, and how to do it properly end to end. Curate and split a real dataset, build traditional-ML and zero-shot baselines, fine-tune a hosted frontier model through its API, then fine-tune an open model with LoRA/QLoRA using PEFT and TRL on a free or cheap GPU. Track experiments, evaluate against the baselines, push adapters to the Hub, serve them, and combine the fine-tuned model with RAG in an ensemble.",
+  "whyItMatters": "Fine-tuning is how you get a small, cheap, private model to match a large one on a narrow task. Done without baselines and clean data, it wastes money and quietly makes things worse.",
+  "prerequisites": ["09-open-models-huggingface", "11-rag-engineering"],
+  "outcomes": [
+    "Can decide between prompting, RAG and fine-tuning for a given problem and defend the choice",
+    "Can curate, clean, deduplicate and split a dataset without leakage",
+    "Can build traditional-ML and zero-shot LLM baselines to beat",
+    "Can fine-tune a hosted model through its API and an open model with QLoRA",
+    "Can evaluate a fine-tuned model fairly against baselines and frontier models",
+    "Can serve a LoRA adapter and use it inside an agent or ensemble"
+  ],
+  "tools": ["datasets", "transformers", "peft", "trl", "bitsandbytes", "wandb", "scikit-learn", "openai (fine-tuning API)", "modal"],
+  "topics": [
+    {
+      "id": "13.01",
+      "title": "Prompting vs RAG vs fine-tuning: choosing the lever",
+      "concepts": ["knowledge vs behavior vs format", "what fine-tuning cannot fix", "cost of data, training and serving", "the 'try prompting first' rule", "hybrid: fine-tune plus RAG"],
+      "whenToUse": "Before spending any time or money on training.",
+      "build": "A decision record for three candidate use cases from your work, choosing the right lever for each.",
+      "lesson": null
+    },
+    {
+      "id": "13.02",
+      "title": "Dataset curation: sourcing, cleaning and deduplication",
+      "concepts": ["Hugging Face datasets", "schema and field selection", "cleaning text and outliers", "near-duplicate removal", "balancing and resampling", "PII scrubbing"],
+      "whenToUse": "At the start of every fine-tuning or ML project; data quality sets the ceiling.",
+      "build": "A curated dataset of resolved IT tickets with cleaned text, a target field and a data card.",
+      "lesson": null
+    },
+    {
+      "id": "13.03",
+      "title": "Splits, leakage and evaluation design",
+      "concepts": ["train/validation/test splits", "temporal and group splits", "leakage sources", "metrics for regression vs classification", "error bands and significance"],
+      "whenToUse": "Before training, so the test score means something.",
+      "build": "Fixed, versioned splits pushed to the Hub with an evaluation script everyone uses.",
+      "lesson": null
+    },
+    {
+      "id": "13.04",
+      "title": "Baselines: heuristics, traditional ML and zero-shot LLMs",
+      "concepts": ["constant and rule baselines", "bag-of-words and TF-IDF", "linear models and random forests", "embedding-based models", "zero-shot and few-shot frontier calls", "a human baseline"],
+      "whenToUse": "Always, so you know whether fine-tuning added anything.",
+      "build": "A leaderboard of six baselines on the ticket dataset, from a rule to a frontier model.",
+      "lesson": null
+    },
+    {
+      "id": "13.05",
+      "title": "Fine-tuning a hosted frontier model through its API",
+      "concepts": ["training file formats (JSONL chat)", "upload, job creation and monitoring", "epochs and hyperparameters", "validation files", "cost estimation", "provider availability and data policies (verify per provider)"],
+      "whenToUse": "When you want a better small hosted model quickly without managing GPUs.",
+      "build": "A fine-tuned hosted model on 500 examples, compared with its untuned version on the test split.",
+      "lesson": null
+    },
+    {
+      "id": "13.06",
+      "title": "LoRA and QLoRA: how parameter-efficient tuning works",
+      "concepts": ["low-rank adapters", "rank, alpha and target modules", "4-bit base model with QLoRA", "trainable parameter counts", "merging vs keeping adapters"],
+      "whenToUse": "When you need to fine-tune an open model on a single modest GPU.",
+      "build": "A notebook that wraps a base model with LoRA and prints exactly which parameters will train.",
+      "lesson": null
+    },
+    {
+      "id": "13.07",
+      "title": "Preparing prompts and completions for training",
+      "concepts": ["prompt/completion construction", "chat template at train time", "token-length analysis and truncation", "masking the prompt in the loss", "pushing a training set to the Hub"],
+      "whenToUse": "Right before training an open model.",
+      "build": "A tokenized training set with a length histogram and a chosen cutoff, published to the Hub.",
+      "lesson": null
+    },
+    {
+      "id": "13.08",
+      "title": "Training with TRL SFTTrainer and PEFT",
+      "concepts": ["SFTTrainer and SFTConfig", "learning rate, batch size, gradient accumulation", "warmup and schedulers", "checkpoints", "out-of-memory troubleshooting", "training on Colab or Modal"],
+      "whenToUse": "When running the actual QLoRA training job.",
+      "build": "A QLoRA run of a 3-8B base model on the ticket dataset with checkpoints saved to the Hub.",
+      "lesson": null
+    },
+    {
+      "id": "13.09",
+      "title": "Experiment tracking with Weights & Biases",
+      "concepts": ["runs, configs and metrics", "loss curves and overfitting", "comparing runs", "hyperparameter sweeps (intro)", "linking runs to datasets and code versions"],
+      "whenToUse": "For every training run, so you can explain what changed and why it helped.",
+      "build": "A W&B project comparing three runs with different ranks and learning rates.",
+      "lesson": null
+    },
+    {
+      "id": "13.10",
+      "title": "Evaluating the fine-tuned model",
+      "concepts": ["inference with adapters", "same test split, same metric", "error analysis by segment", "regression on general ability", "cost and latency per prediction"],
+      "whenToUse": "After training and before anyone relies on the model.",
+      "build": "An evaluation report placing the tuned model on the baseline leaderboard with error analysis.",
+      "lesson": null
+    },
+    {
+      "id": "13.11",
+      "title": "Serving adapters and ensembling with RAG and frontier models",
+      "concepts": ["loading adapters at inference", "serving on Modal or vLLM with LoRA", "RAG-augmented prediction", "ensembles and simple stacking", "fallbacks"],
+      "whenToUse": "When the tuned model is good but not good enough alone, or must run as a service.",
+      "build": "An ensemble service combining the tuned model, a RAG-based estimator and a frontier model, exposed as an agent tool.",
+      "lesson": null
+    },
+    {
+      "id": "13.12",
+      "title": "Beyond SFT: function-calling tuning, preference tuning and distillation",
+      "concepts": ["fine-tuning for tool calls", "DPO and preference data (overview)", "distilling a large model into a small one", "when to stop tuning", "keeping a model card"],
+      "whenToUse": "When behavior (tool use, tone, refusals) rather than knowledge is the problem.",
+      "build": "A small distillation experiment: frontier-labeled data used to tune a small model for ticket routing.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    { "id": "13.L1", "title": "Baseline leaderboard", "description": "Curate and split an IT-ticket dataset, then build and score six baselines from rules to a zero-shot frontier model." },
+    { "id": "13.L2", "title": "Frontier fine-tune vs open QLoRA", "description": "Fine-tune a hosted model via API and an open model with QLoRA on the same data; track both and compare on the test split." },
+    { "id": "13.L3", "title": "Tuned model as an agent tool", "description": "Serve the adapter on Modal, wrap it with RAG in an ensemble, and call it from an agent that explains its estimate." }
+  ],
+  "assignment": "Predict resolution time (or priority) for IT tickets. Beat your best baseline with a fine-tuned model, show the error analysis, and report the cost to train and to serve 10,000 predictions.",
+  "miniProject": { "title": "Autonomous ticket-insight agent", "description": "An agent system that scans new tickets, estimates priority and resolution time with an ensemble (tuned model + RAG + frontier), flags outliers, and sends a notification. Modeled on a multi-agent deal-finder pattern, applied to IT operations." },
+  "templates": ["tpl-finetune-pipeline", "tpl-open-model-serving"],
+  "qualityGate": [
+    "Test split is fixed and never used for tuning decisions",
+    "At least four baselines are reported alongside the fine-tuned result",
+    "Every training run is tracked with config, data version and metrics",
+    "Fine-tuned model beats the best baseline by a margin larger than run-to-run noise, or the write-up explains why it didn't"
+  ],
+  "references": [
+    { "title": "Hugging Face PEFT docs", "url": "https://huggingface.co/docs/peft/index" },
+    { "title": "Hugging Face TRL docs", "url": "https://huggingface.co/docs/trl/index" },
+    { "title": "Hugging Face Datasets docs", "url": "https://huggingface.co/docs/datasets/index" },
+    { "title": "Weights & Biases docs", "url": "https://docs.wandb.ai" },
+    { "title": "OpenAI platform docs", "url": "https://platform.openai.com/docs" }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "19-multi-agent-systems",
+  "order": 19,
+  "title": "Multi-Agent Systems and Deep Agents",
+  "phase": 4,
+  "level": "advanced",
+  "estimatedHours": 16,
+  "contentStatus": "planned",
+  "summary": "Learn when splitting work across agents helps and how to do it: supervisor, hierarchical teams, handoffs and swarms, agents-as-tools, shared versus isolated context, the deep agents pattern (planning todos, a virtual filesystem and subagents), debate and critique, coordination failures, cost control and evaluating multi-agent systems.",
+  "whyItMatters": "Multi-agent designs can isolate context, parallelize research and specialize prompts, but they also multiply cost, latency and failure modes. Knowing the trade-offs keeps you from building a committee when one good agent would do.",
+  "prerequisites": [
+    "17-langgraph-advanced",
+    "18-memory-state"
+  ],
+  "outcomes": [
+    "Can decide with evidence whether a task needs multiple agents",
+    "Can implement supervisor, handoff and agents-as-tools architectures in LangGraph",
+    "Can build a deep agent with planning, a virtual filesystem and subagents",
+    "Can control context sharing, cost and termination across agents",
+    "Can evaluate multi-agent systems against a single-agent baseline"
+  ],
+  "tools": [
+    "langgraph 1.2.x",
+    "langgraph-supervisor / langgraph-swarm (optional)",
+    "deepagents",
+    "langsmith",
+    "pydantic v2"
+  ],
+  "topics": [
+    {
+      "id": "19.01",
+      "title": "When multi-agent beats single-agent",
+      "concepts": [
+        "context isolation",
+        "specialization",
+        "parallel exploration",
+        "token cost multiplier",
+        "coordination overhead",
+        "single-agent baseline"
+      ],
+      "whenToUse": "Before choosing any multi-agent architecture.",
+      "build": "A benchmark plan comparing one agent vs three specialists on 20 research-style IT questions.",
+      "lesson": null
+    },
+    {
+      "id": "19.02",
+      "title": "Supervisor architecture",
+      "concepts": [
+        "supervisor routing",
+        "worker agents",
+        "task delegation messages",
+        "result aggregation",
+        "supervisor prompt design",
+        "termination by supervisor"
+      ],
+      "whenToUse": "When one coordinator should decide which specialist handles each step.",
+      "build": "A supervisor coordinating device-diagnostics, KB-research and ticket-writer agents.",
+      "lesson": null
+    },
+    {
+      "id": "19.03",
+      "title": "Hierarchical teams",
+      "concepts": [
+        "nested supervisors",
+        "team subgraphs",
+        "escalation paths",
+        "span of control",
+        "state boundaries between teams",
+        "observability of nested runs"
+      ],
+      "whenToUse": "When work naturally splits into teams that each have several specialists.",
+      "build": "A two-level hierarchy: investigation team and communication team under a top supervisor.",
+      "lesson": null
+    },
+    {
+      "id": "19.04",
+      "title": "Handoffs and swarms",
+      "concepts": [
+        "handoff tools",
+        "Command(goto) across agents",
+        "active agent tracking",
+        "swarm pattern",
+        "conversation continuity",
+        "handoff loops"
+      ],
+      "whenToUse": "When agents should pass control directly to each other based on conversation needs.",
+      "build": "A support swarm where triage hands off to enrollment or compliance specialists and back.",
+      "lesson": null
+    },
+    {
+      "id": "19.05",
+      "title": "Agents as tools",
+      "concepts": [
+        "wrapping an agent as a tool",
+        "input/output contracts",
+        "caller retains control",
+        "nested tracing",
+        "timeouts per sub-agent",
+        "tool vs handoff trade-off"
+      ],
+      "whenToUse": "When a main agent needs a specialist's answer but should stay in charge.",
+      "build": "A main assistant calling a 'log-analyst' agent as a tool with a typed result.",
+      "lesson": null
+    },
+    {
+      "id": "19.06",
+      "title": "Shared vs isolated context",
+      "concepts": [
+        "shared message history",
+        "private scratchpads",
+        "context passing summaries",
+        "information loss at boundaries",
+        "state schemas per agent",
+        "context poisoning"
+      ],
+      "whenToUse": "Whenever agents exchange information, to balance coherence and context size.",
+      "build": "Compare shared-history vs summary-handoff designs on token use and answer quality.",
+      "lesson": null
+    },
+    {
+      "id": "19.07",
+      "title": "Deep agents: planning, filesystem and subagents",
+      "concepts": [
+        "planning todo tool",
+        "virtual filesystem as memory",
+        "subagent spawning",
+        "detailed system prompts",
+        "long-horizon tasks",
+        "deepagents package"
+      ],
+      "whenToUse": "For long, open-ended tasks like research reports or multi-step investigations.",
+      "build": "A deep agent that researches a new OS update's impact on device policies and writes a report to files.",
+      "lesson": null
+    },
+    {
+      "id": "19.08",
+      "title": "Debate, critique and consensus",
+      "concepts": [
+        "multi-agent debate",
+        "critic agents",
+        "judge agents",
+        "consensus and voting",
+        "diversity of models",
+        "diminishing returns"
+      ],
+      "whenToUse": "When decisions benefit from adversarial review and errors are costly.",
+      "build": "A proposer-critic-judge flow reviewing a proposed remediation plan.",
+      "lesson": null
+    },
+    {
+      "id": "19.09",
+      "title": "Coordination failures and safety",
+      "concepts": [
+        "infinite handoffs",
+        "duplicate work",
+        "conflicting actions",
+        "responsibility gaps",
+        "global budgets",
+        "permission scoping per agent"
+      ],
+      "whenToUse": "When hardening any multi-agent system for unattended use.",
+      "build": "Failure-injection tests for handoff loops, conflicting writes and budget exhaustion.",
+      "lesson": null
+    },
+    {
+      "id": "19.10",
+      "title": "Cost and latency engineering for multi-agent",
+      "concepts": [
+        "per-agent model selection",
+        "parallel subagents",
+        "caching shared context",
+        "early termination",
+        "cost attribution per agent",
+        "latency critical path"
+      ],
+      "whenToUse": "When multi-agent runs are too slow or expensive.",
+      "build": "A cost report attributing tokens and time to each agent, then a 30% cost reduction.",
+      "lesson": null
+    },
+    {
+      "id": "19.11",
+      "title": "Evaluating multi-agent systems",
+      "concepts": [
+        "end-to-end task success",
+        "per-agent metrics",
+        "trajectory evaluation",
+        "handoff accuracy",
+        "baseline comparison",
+        "regression suites"
+      ],
+      "whenToUse": "Before claiming a multi-agent design is better than a single agent.",
+      "build": "An eval suite comparing your supervisor system to the single-agent baseline on success, cost and latency.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "19.L1",
+      "title": "Supervisor vs swarm",
+      "description": "Implement the same IT-support task with a supervisor and with handoffs; compare traces, cost and success on a shared test set."
+    },
+    {
+      "id": "19.L2",
+      "title": "Deep research agent",
+      "description": "Build a deep agent with a todo planner, virtual filesystem and two subagents that produces a cited impact report, with global budgets."
+    }
+  ],
+  "assignment": "Take one task where you believe multi-agent helps. Build the single-agent baseline and the multi-agent version, evaluate both on 20 cases, and write an ADR recommending one with data.",
+  "miniProject": {
+    "title": "Multi-agent IT operations team",
+    "description": "A reusable tpl-multi-agent-supervisor: configurable specialists, supervisor routing, agents-as-tools option, global budgets, per-agent permissions, nested tracing and an evaluation harness against a single-agent baseline."
+  },
+  "templates": [
+    "tpl-multi-agent-supervisor"
+  ],
+  "qualityGate": [
+    "Multi-agent design is justified by an eval against a single-agent baseline",
+    "Handoff loops and budget exhaustion are covered by tests",
+    "Each agent has scoped tool permissions documented and enforced",
+    "Can explain the deep agents pattern and when to use it"
+  ],
+  "references": [
+    {
+      "title": "LangChain & LangGraph docs",
+      "url": "https://docs.langchain.com"
+    },
+    {
+      "title": "OpenAI Agents SDK docs",
+      "url": "https://openai.github.io/openai-agents-python/"
+    }
+  ]
+}

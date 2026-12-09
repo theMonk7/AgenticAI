@@ -1,0 +1,20 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-open-model-serving",
+  "title": "Open Model Serving",
+  "category": "llm",
+  "builtIn": "09-open-models-huggingface",
+  "status": "planned",
+  "description": "Serve an open-weight model (or a LoRA adapter) behind an OpenAI-compatible endpoint on vLLM, Ollama or Modal serverless GPUs, so the LLM gateway can route to it by config.",
+  "pluginPoints": [
+    "Swap model or adapter by name",
+    "Local (Ollama) or GPU (vLLM/Modal) backend",
+    "Warm-start and scale-down settings"
+  ],
+  "stack": [
+    "transformers",
+    "vllm",
+    "modal",
+    "ollama"
+  ]
+}

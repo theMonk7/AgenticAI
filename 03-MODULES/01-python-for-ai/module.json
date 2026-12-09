@@ -9,7 +9,9 @@
   "contentStatus": "planned",
   "summary": "A fast but deep refresh of the Python features that every agent framework relies on: type hints, dataclasses and Pydantic v2 models, iterators and generators, decorators, context managers, exceptions, logging, file and JSON handling, HTTP with httpx, functools, and structural typing with Protocols. Each feature is tied to how it appears in LangChain, LangGraph, the OpenAI/Gemini SDKs and MCP.",
   "whyItMatters": "Agent frameworks are built from typed schemas, decorators, generators and context managers. If these feel like magic, framework code becomes impossible to debug or extend.",
-  "prerequisites": ["00-setup-and-orientation"],
+  "prerequisites": [
+    "00-setup-and-orientation"
+  ],
   "outcomes": [
     "Can write fully type-hinted functions and classes that pass a type checker",
     "Can choose between dataclass, TypedDict and Pydantic model for a given data contract",
@@ -17,12 +19,28 @@
     "Can stream data with generators and explain lazy evaluation",
     "Can call a REST API with httpx, handle errors and parse JSON into validated models"
   ],
-  "tools": ["python 3.12/3.13", "pydantic v2", "httpx", "uv", "ruff", "pytest", "rich"],
+  "tools": [
+    "python 3.12/3.13",
+    "pydantic v2",
+    "httpx",
+    "uv",
+    "ruff",
+    "pytest",
+    "rich"
+  ],
   "topics": [
     {
       "id": "01.01",
       "title": "Modern type hints and why AI frameworks depend on them",
-      "concepts": ["built-in generics (list[str])", "Optional and union (X | None)", "Literal", "TypedDict", "Annotated", "type aliases", "generics with TypeVar"],
+      "concepts": [
+        "built-in generics (list[str])",
+        "Optional and union (X | None)",
+        "Literal",
+        "TypedDict",
+        "Annotated",
+        "type aliases",
+        "generics with TypeVar"
+      ],
       "whenToUse": "Always; frameworks turn type hints into tool schemas, state definitions and validation rules.",
       "build": "Type-annotate a small device-inventory module and make it pass a strict type check.",
       "lesson": null
@@ -30,7 +48,14 @@
     {
       "id": "01.02",
       "title": "Data containers: dataclasses, TypedDict and NamedTuple",
-      "concepts": ["@dataclass", "field defaults and default_factory", "frozen and slots", "TypedDict for dict-shaped state", "NamedTuple", "equality and hashing"],
+      "concepts": [
+        "@dataclass",
+        "field defaults and default_factory",
+        "frozen and slots",
+        "TypedDict for dict-shaped state",
+        "NamedTuple",
+        "equality and hashing"
+      ],
       "whenToUse": "For internal data with no validation needs, or dict-shaped state such as LangGraph state.",
       "build": "Model a device log event three ways and compare ergonomics and performance.",
       "lesson": null
@@ -38,7 +63,15 @@
     {
       "id": "01.03",
       "title": "Pydantic v2 models as data contracts",
-      "concepts": ["BaseModel", "Field constraints", "validators (field and model)", "model_dump / model_validate", "JSON Schema generation", "strict vs lax mode", "ConfigDict"],
+      "concepts": [
+        "BaseModel",
+        "Field constraints",
+        "validators (field and model)",
+        "model_dump / model_validate",
+        "JSON Schema generation",
+        "strict vs lax mode",
+        "ConfigDict"
+      ],
       "whenToUse": "At every boundary: API input/output, LLM structured output, tool arguments, config files.",
       "build": "A validated `DeviceComplianceReport` model that parses messy JSON and emits its JSON Schema.",
       "lesson": null
@@ -46,7 +79,14 @@
     {
       "id": "01.04",
       "title": "Iterators, generators and lazy pipelines",
-      "concepts": ["iterator protocol", "yield and generator functions", "generator expressions", "yield from", "itertools", "memory-efficient streaming"],
+      "concepts": [
+        "iterator protocol",
+        "yield and generator functions",
+        "generator expressions",
+        "yield from",
+        "itertools",
+        "memory-efficient streaming"
+      ],
       "whenToUse": "When processing large logs or streaming tokens, where loading everything into memory is wasteful.",
       "build": "A generator pipeline that reads a large MDM log file, filters errors and batches them in groups of 50.",
       "lesson": null
@@ -54,7 +94,15 @@
     {
       "id": "01.05",
       "title": "Functions as objects, closures and decorators",
-      "concepts": ["first-class functions", "closures", "decorator syntax", "functools.wraps", "decorators with arguments", "inspect.signature", "how @tool decorators build schemas"],
+      "concepts": [
+        "first-class functions",
+        "closures",
+        "decorator syntax",
+        "functools.wraps",
+        "decorators with arguments",
+        "inspect.signature",
+        "how @tool decorators build schemas"
+      ],
       "whenToUse": "To add cross-cutting behaviour (timing, retries, logging, registration) without touching the function body.",
       "build": "A `@register_tool` decorator that records a function's name, docstring and signature into a registry.",
       "lesson": null
@@ -62,7 +110,14 @@
     {
       "id": "01.06",
       "title": "Context managers and resource safety",
-      "concepts": ["with statement", "__enter__/__exit__", "contextlib.contextmanager", "ExitStack", "async context managers preview", "cleanup on exceptions"],
+      "concepts": [
+        "with statement",
+        "__enter__/__exit__",
+        "contextlib.contextmanager",
+        "ExitStack",
+        "async context managers preview",
+        "cleanup on exceptions"
+      ],
       "whenToUse": "Whenever something must be opened and reliably closed: files, HTTP clients, DB sessions, timers, tracing spans.",
       "build": "A `timed_span` context manager that logs duration and errors for any code block.",
       "lesson": null
@@ -70,7 +125,15 @@
     {
       "id": "01.07",
       "title": "Exceptions and error design",
-      "concepts": ["exception hierarchy", "custom exception classes", "raise from (chaining)", "try/except/else/finally", "ExceptionGroup", "fail fast vs recover", "errors as data for agents"],
+      "concepts": [
+        "exception hierarchy",
+        "custom exception classes",
+        "raise from (chaining)",
+        "try/except/else/finally",
+        "ExceptionGroup",
+        "fail fast vs recover",
+        "errors as data for agents"
+      ],
       "whenToUse": "When code calls unreliable things (networks, LLMs, tools) and must decide what to retry, surface or convert.",
       "build": "A small exception hierarchy (ProviderError, RateLimitError, ValidationFailed) used by an API client.",
       "lesson": null
@@ -78,7 +141,14 @@
     {
       "id": "01.08",
       "title": "Logging done right",
-      "concepts": ["logging module", "loggers, handlers, formatters", "log levels", "structured/JSON logs", "never log secrets or PII", "rich for readable dev logs"],
+      "concepts": [
+        "logging module",
+        "loggers, handlers, formatters",
+        "log levels",
+        "structured/JSON logs",
+        "never log secrets or PII",
+        "rich for readable dev logs"
+      ],
       "whenToUse": "Instead of print, in anything you may need to debug later or run unattended.",
       "build": "Configure JSON logging with a redaction filter that masks API keys and email addresses.",
       "lesson": null
@@ -86,7 +156,15 @@
     {
       "id": "01.09",
       "title": "Files, paths, JSON and serialization",
-      "concepts": ["pathlib", "text vs binary IO", "encoding (utf-8)", "json / jsonl", "csv", "datetime and timezones", "orjson for speed"],
+      "concepts": [
+        "pathlib",
+        "text vs binary IO",
+        "encoding (utf-8)",
+        "json / jsonl",
+        "csv",
+        "datetime and timezones",
+        "orjson for speed"
+      ],
       "whenToUse": "For datasets, eval files, logs and checkpoints that agents read and write.",
       "build": "Convert a CSV of support tickets into validated JSONL records with timezone-aware timestamps.",
       "lesson": null
@@ -94,7 +172,15 @@
     {
       "id": "01.10",
       "title": "HTTP and REST APIs with httpx",
-      "concepts": ["httpx.Client", "headers and auth", "timeouts", "status codes and raise_for_status", "query params and JSON bodies", "pagination", "streaming responses"],
+      "concepts": [
+        "httpx.Client",
+        "headers and auth",
+        "timeouts",
+        "status codes and raise_for_status",
+        "query params and JSON bodies",
+        "pagination",
+        "streaming responses"
+      ],
       "whenToUse": "When integrating any external API that has no SDK, or to understand what SDKs do underneath.",
       "build": "A typed client for a public REST API that paginates results and parses them into Pydantic models.",
       "lesson": null
@@ -102,7 +188,14 @@
     {
       "id": "01.11",
       "title": "functools, caching and useful standard library",
-      "concepts": ["lru_cache / cache", "partial", "singledispatch", "collections (defaultdict, Counter, deque)", "enum", "dataclass vs enum for config"],
+      "concepts": [
+        "lru_cache / cache",
+        "partial",
+        "singledispatch",
+        "collections (defaultdict, Counter, deque)",
+        "enum",
+        "dataclass vs enum for config"
+      ],
       "whenToUse": "To avoid re-computation and to write cleaner dispatch and aggregation code.",
       "build": "Cache an expensive embedding-like function and measure hit rates.",
       "lesson": null
@@ -110,7 +203,14 @@
     {
       "id": "01.12",
       "title": "OOP, ABCs and Protocols (structural typing)",
-      "concepts": ["classes and composition over inheritance", "abc.ABC and abstractmethod", "typing.Protocol", "duck typing", "dunder methods", "interfaces for swappable components"],
+      "concepts": [
+        "classes and composition over inheritance",
+        "abc.ABC and abstractmethod",
+        "typing.Protocol",
+        "duck typing",
+        "dunder methods",
+        "interfaces for swappable components"
+      ],
       "whenToUse": "When you want swappable implementations, such as multiple LLM providers or vector stores behind one interface.",
       "build": "Define a `ChatModel` Protocol and two fake implementations that a function can use interchangeably.",
       "lesson": null
@@ -118,19 +218,41 @@
     {
       "id": "01.13",
       "title": "Packaging and modules with uv",
-      "concepts": ["packages and __init__.py", "src layout", "absolute vs relative imports", "entry points / scripts", "editable installs", "workspace members"],
+      "concepts": [
+        "packages and __init__.py",
+        "src layout",
+        "absolute vs relative imports",
+        "entry points / scripts",
+        "editable installs",
+        "workspace members"
+      ],
       "whenToUse": "When code grows beyond one file or will be reused across course projects.",
       "build": "Turn your utilities into an installable package with a console script entry point.",
       "lesson": null
     }
   ],
   "labs": [
-    { "id": "01.L1", "title": "Log stream processor", "description": "Build a generator-based pipeline that parses a synthetic device log file, validates each record with Pydantic, and writes valid/invalid records to separate JSONL files." },
-    { "id": "01.L2", "title": "Tool registry from decorators", "description": "Write a decorator that registers functions as 'tools' and auto-generates a JSON Schema for their parameters from type hints, mirroring how LangChain's @tool works." },
-    { "id": "01.L3", "title": "Typed API client", "description": "Build an httpx-based client with timeouts, custom exceptions, JSON logging and Pydantic response models; test it against a public API." }
+    {
+      "id": "01.L1",
+      "title": "Log stream processor",
+      "description": "Build a generator-based pipeline that parses a synthetic device log file, validates each record with Pydantic, and writes valid/invalid records to separate JSONL files."
+    },
+    {
+      "id": "01.L2",
+      "title": "Tool registry from decorators",
+      "description": "Write a decorator that registers functions as 'tools' and auto-generates a JSON Schema for their parameters from type hints, mirroring how LangChain's @tool works."
+    },
+    {
+      "id": "01.L3",
+      "title": "Typed API client",
+      "description": "Build an httpx-based client with timeouts, custom exceptions, JSON logging and Pydantic response models; test it against a public API."
+    }
   ],
   "assignment": "Refactor a provided messy script (untyped, print-debugging, bare excepts) into a typed, logged, tested package. Submit a short note explaining each design choice.",
-  "miniProject": { "title": "Device log toolkit", "description": "A small installable package that ingests MDM-style device logs, validates and summarises them (error counts per device, top failure reasons), exposes a CLI entry point, and has unit tests." },
+  "miniProject": {
+    "title": "Device log toolkit",
+    "description": "A small installable package that ingests MDM-style device logs, validates and summarises them (error counts per device, top failure reasons), exposes a CLI entry point, and has unit tests."
+  },
   "templates": [],
   "qualityGate": [
     "Code passes ruff and a strict type check with zero errors",
@@ -139,9 +261,21 @@
     "All labs have pytest tests covering happy path and at least two failure cases"
   ],
   "references": [
-    { "title": "Python documentation", "url": "https://docs.python.org/3/" },
-    { "title": "Pydantic documentation", "url": "https://docs.pydantic.dev/latest/" },
-    { "title": "HTTPX documentation", "url": "https://www.python-httpx.org/" },
-    { "title": "uv documentation", "url": "https://docs.astral.sh/uv/" }
+    {
+      "title": "Python documentation",
+      "url": "https://docs.python.org/3/"
+    },
+    {
+      "title": "Pydantic documentation",
+      "url": "https://docs.pydantic.dev/latest/"
+    },
+    {
+      "title": "HTTPX documentation",
+      "url": "https://www.python-httpx.org/"
+    },
+    {
+      "title": "uv documentation",
+      "url": "https://docs.astral.sh/uv/"
+    }
   ]
 }

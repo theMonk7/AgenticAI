@@ -3,7 +3,7 @@
   "id": "tpl-eval-harness",
   "title": "Eval Harness",
   "category": "ops",
-  "builtIn": "27-evaluation-testing",
+  "builtIn": "29-evaluation-testing",
   "status": "planned",
   "description": "Dataset-driven evals: deterministic checks, LLM-as-judge rubrics, RAG metrics and agent trajectory checks, with a CI regression gate.",
   "pluginPoints": [

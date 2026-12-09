@@ -1,6 +1,6 @@
 # Agent API Service
 
-`tpl-agent-api-service` · category: **deploy** · built in module `30-backend-apis-deployment` · status: **planned**
+`tpl-agent-api-service` · category: **deploy** · built in module `32-backend-apis-deployment` · status: **planned**
 
 FastAPI service wrapping any agent, with SSE streaming, auth, thread/session ids, background jobs, health checks and OpenAPI.
 

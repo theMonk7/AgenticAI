@@ -11,7 +11,7 @@ uv python install 3.12
 git --version && uv --version
 ```
 
-Optional: Docker Desktop (needed from module 21), Ollama (optional local models), VS Code + Python + Ruff extensions.
+Optional: Docker Desktop (needed from module 23), Ollama (optional local models), VS Code + Python + Ruff extensions.
 
 ## 2. Repo
 

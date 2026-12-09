@@ -1,6 +1,6 @@
 # Durable HITL Workflow
 
-`tpl-langgraph-hitl-workflow` · category: **agents** · built in module `15-langgraph-advanced` · status: **planned**
+`tpl-langgraph-hitl-workflow` · category: **agents** · built in module `17-langgraph-advanced` · status: **planned**
 
 Checkpointed workflow with interrupt-for-approval, resume, idempotent side effects and Postgres/SQLite persistence.
 

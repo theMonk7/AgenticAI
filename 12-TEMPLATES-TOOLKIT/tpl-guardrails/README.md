@@ -1,6 +1,6 @@
 # Guardrails Layer
 
-`tpl-guardrails` · category: **ops** · built in module `29-security-guardrails-governance` · status: **planned**
+`tpl-guardrails` · category: **ops** · built in module `31-security-guardrails-governance` · status: **planned**
 
 Input/output guards: prompt-injection heuristics, PII and secret redaction, topic/policy checks, tool-permission enforcement and audit.
 

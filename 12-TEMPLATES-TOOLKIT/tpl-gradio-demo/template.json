@@ -1,0 +1,17 @@
+{
+  "schema": "agentic-course/template@1",
+  "id": "tpl-gradio-demo",
+  "title": "Gradio Demo Shell",
+  "category": "foundation",
+  "builtIn": "09-open-models-huggingface",
+  "status": "planned",
+  "description": "A ready Gradio app with streaming chat, file upload, model picker and side-by-side comparison, wired to the LLM gateway. For demos and internal tools in minutes.",
+  "pluginPoints": [
+    "Point at any agent function",
+    "Add tabs for tools",
+    "Deploy to Spaces or Render"
+  ],
+  "stack": [
+    "gradio"
+  ]
+}

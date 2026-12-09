@@ -1,6 +1,6 @@
 # A2A Agent
 
-`tpl-a2a-agent` · category: **protocols** · built in module `20-a2a-interoperability` · status: **planned**
+`tpl-a2a-agent` · category: **protocols** · built in module `22-a2a-interoperability` · status: **planned**
 
 Expose an agent as an A2A server (agent card, tasks, streaming) and call remote A2A agents as tools.
 

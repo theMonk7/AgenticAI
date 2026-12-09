@@ -1,6 +1,6 @@
 # Framework-free Agent Loop
 
-`tpl-agent-loop` · category: **agents** · built in module `12-agent-patterns-from-scratch` · status: **planned**
+`tpl-agent-loop` · category: **agents** · built in module `14-agent-patterns-from-scratch` · status: **planned**
 
 A small, readable ReAct loop with budgets, stop conditions, tool errors as observations and trace events. Use it to understand frameworks or when you need zero dependencies.
 

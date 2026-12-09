@@ -1,6 +1,6 @@
 # Personal Assistant Kit
 
-`tpl-personal-assistant` · category: **integration** · built in module `24-personal-agents-integrations` · status: **planned**
+`tpl-personal-assistant` · category: **integration** · built in module `26-personal-agents-integrations` · status: **planned**
 
 OAuth connectors (Gmail, Calendar, Slack/Telegram, Notion, GitHub), a daily brief, inbox triage and notification routing with least-privilege scopes.
 

@@ -24,6 +24,11 @@
       "at": "2026-12-09T05:30:20.244Z",
       "by": "dashboard",
       "event": "00.01 → To do (How this course works: modules, lessons, checkpoints and the dashboard)"
+    },
+    {
+      "at": "2026-12-09T12:00:00Z",
+      "by": "claude",
+      "event": "Course v2.1: compared with Ed Donner's Core/Agentic/Production tracks; added modules 09 (open models), 13 (fine-tuning), 33 (full-stack products), 34 (cloud & IaC); renumbered to 37 modules, 451 topics, 35 templates. See 08-REFERENCES/COURSE-COMPARISON.md."
     }
   ]
 }

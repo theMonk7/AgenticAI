@@ -3,7 +3,7 @@
   "id": "tpl-n8n-workflows",
   "title": "n8n Workflow Pack",
   "category": "automation",
-  "builtIn": "21-n8n-workflow-automation",
+  "builtIn": "23-n8n-workflow-automation",
   "status": "planned",
   "description": "Importable n8n JSON workflows: webhook to agent API, scheduled digest, error workflow, approval via chat, and an MCP-enabled AI Agent.",
   "pluginPoints": [

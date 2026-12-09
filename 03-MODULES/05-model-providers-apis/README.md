@@ -64,13 +64,13 @@ Learn the current provider APIs in depth and hide them behind a clean, provider-
 
 **You will build:** A multi-turn Gemini chat in stateful mode and a stateless store=false variant; compare cost and behaviour.
 
-### 05.06 Legacy and compatibility surfaces · _lesson not written yet_
+### 05.06 Other providers and compatibility surfaces · _lesson not written yet_
 
-**Concepts:** generateContent (still supported) · OpenAI-compatible endpoints (Gemini, Ollama, others) · chat completions in older code · migration guides · reading old tutorials safely
+**Concepts:** OpenAI-compatible endpoints (Gemini, Ollama, Groq, OpenRouter, DeepSeek) · Anthropic Messages API differences · generateContent (legacy, still supported) · chat completions in older code · aggregators vs direct APIs · reading migration guides
 
 **When to use:** When maintaining older code, using frameworks that expect OpenAI-compatible APIs, or reading older examples.
 
-**You will build:** Call Gemini through its OpenAI-compatible endpoint with the OpenAI SDK and note what is lost.
+**You will build:** Call four providers through one OpenAI-compatible client and record where each one differs.
 
 ### 05.07 Optional: Ollama and local inference · _lesson not written yet_
 

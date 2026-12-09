@@ -1,6 +1,6 @@
 # Cost & Latency Router
 
-`tpl-cost-router` · category: **ops** · built in module `31-performance-cost-optimization` · status: **planned**
+`tpl-cost-router` · category: **ops** · built in module `35-performance-cost-optimization` · status: **planned**
 
 Route requests across models by difficulty and budget, with prompt/semantic caching, batch/flex modes and budget alerts.
 

@@ -2,7 +2,7 @@
 
 A Python course that takes you from beginner to building production-grade AI agents, personal agents and automations. It is taught concept-first: every topic explains **what**, **why**, **how it works inside**, **when to use it and when not to**, then a generic example, then a real engineering example, then a lab you build yourself.
 
-**33 modules · 398 topics · 94 labs · 30 reusable templates · ~524 hours** (34 weeks at 15 h/week, but go at whatever pace you can sustain)
+**37 modules · 451 topics · 109 labs · 35 reusable templates · ~607 hours** (about 40 weeks at 15 h/week; go at whatever pace you can sustain)
 
 | | |
 |---|---|
@@ -47,7 +47,7 @@ A Python course that takes you from beginner to building production-grade AI age
 
 Everything is a file that follows a naming convention. Nothing is registered by hand:
 
-- New lesson: `03-MODULES/14-langgraph-core/lessons/14.03-conditional-routing.md` appears under topic 14.03 automatically.
+- New lesson: `03-MODULES/16-langgraph-core/lessons/16.03-conditional-routing.md` appears under topic 16.03 automatically.
 - New module: a new folder with a `module.json` appears in the roadmap automatically.
 - New template: `12-TEMPLATES-TOOLKIT/<tpl-id>/template.json` appears in the Toolkit tab automatically.
 

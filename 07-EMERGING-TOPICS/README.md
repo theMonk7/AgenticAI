@@ -2,11 +2,11 @@
 
 ## Watch list: what changed recently (as of 2026-12-09)
 
-- **Gemini Interactions API** went GA in June 2026 and is the recommended surface. `generateContent` is legacy. Managed agents (Deep Research, Antigravity) are called through the same API → modules 05, 18.
-- **MCP spec 2026-07-28** made the core stateless (no initialize handshake). Extensions: Tasks, MCP Apps, Skills over MCP → module 19.
-- **Hosted agent runtimes**: OpenAI's hosted Agents API (beta) and Gemini managed agents shift the loop server-side. Compare them with self-hosted LangGraph → modules 18, 30.
-- **A2A v1.0** and Linux Foundation governance for agent standards → module 20.
-- **Deep-agent harnesses** (planning + filesystem + subagents) → module 17.
+- **Gemini Interactions API** went GA in June 2026 and is the recommended surface. `generateContent` is legacy. Managed agents (Deep Research, Antigravity) are called through the same API → modules 05, 20.
+- **MCP spec 2026-07-28** made the core stateless (no initialize handshake). Extensions: Tasks, MCP Apps, Skills over MCP → module 21.
+- **Hosted agent runtimes**: OpenAI's hosted Agents API (beta) and Gemini managed agents shift the loop server-side. Compare them with self-hosted LangGraph → modules 20, 32, 34.
+- **A2A v1.0** and Linux Foundation governance for agent standards → module 22.
+- **Deep-agent harnesses** (planning + filesystem + subagents) → module 19.
 - Model churn: OpenAI GPT-6.x family and Gemini 4 family, with deprecations every few months. This is why the course uses a config-driven model registry → module 05.
 
 These topics are included as dedicated lessons or advanced electives. Their maturity varies; distinguish stable engineering practices from preview APIs and fast-moving research.

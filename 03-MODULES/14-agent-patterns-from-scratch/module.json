@@ -1,0 +1,304 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "14-agent-patterns-from-scratch",
+  "order": 14,
+  "title": "Agent Patterns from Scratch",
+  "phase": 4,
+  "level": "intermediate",
+  "estimatedHours": 16,
+  "contentStatus": "planned",
+  "summary": "Learn what an agent actually is by building every core pattern in plain Python with no framework: the augmented LLM, prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, the ReAct tool loop, plan-and-execute, reflection, budgets and stopping conditions, error recovery and human-in-the-loop. Frameworks in later modules will then feel like conveniences, not magic.",
+  "whyItMatters": "Teams that jump straight to frameworks cannot debug them. Knowing that an agent is 'an LLM calling tools in a loop with state and a stop condition' lets you pick the least autonomous pattern that works and reason about cost, latency and safety.",
+  "prerequisites": [
+    "05-model-providers-apis",
+    "07-structured-outputs",
+    "08-tool-calling"
+  ],
+  "outcomes": [
+    "Can explain the difference between a workflow and an agent and choose the right autonomy level",
+    "Can implement a ReAct-style tool loop from a blank file with budgets and stop conditions",
+    "Can implement the five canonical workflow patterns with typed inputs and outputs",
+    "Can add reflection, retries and human approval without a framework",
+    "Can trace every step of an agent run and explain its cost"
+  ],
+  "tools": [
+    "python 3.12+",
+    "pydantic v2",
+    "httpx",
+    "your tpl-llm-gateway",
+    "your tpl-tool-registry",
+    "pytest"
+  ],
+  "topics": [
+    {
+      "id": "14.01",
+      "title": "Workflows vs agents and the autonomy spectrum",
+      "concepts": [
+        "deterministic workflow",
+        "agentic loop",
+        "autonomy levels",
+        "predictability vs flexibility",
+        "cost of autonomy",
+        "start simple principle"
+      ],
+      "whenToUse": "At the start of every design, to decide whether you need an agent at all.",
+      "build": "A decision worksheet classifying 10 real tasks (ticket triage, daily brief, incident RCA) by required autonomy.",
+      "lesson": null
+    },
+    {
+      "id": "14.02",
+      "title": "The augmented LLM: model + tools + retrieval + memory",
+      "concepts": [
+        "augmented LLM",
+        "tool interface",
+        "retrieval interface",
+        "memory interface",
+        "system prompt contract",
+        "dependency injection"
+      ],
+      "whenToUse": "As the building block every other pattern composes.",
+      "build": "An AugmentedLLM class that wraps your gateway with pluggable tools, retriever and memory.",
+      "lesson": null
+    },
+    {
+      "id": "14.03",
+      "title": "Prompt chaining with gates",
+      "concepts": [
+        "sequential steps",
+        "intermediate validation gates",
+        "typed step outputs",
+        "early exit",
+        "chain debugging",
+        "latency stacking"
+      ],
+      "whenToUse": "When a task decomposes into fixed, ordered steps and each step can be checked.",
+      "build": "A chain that extracts log errors, validates them, summarizes impact and drafts a ticket comment.",
+      "lesson": null
+    },
+    {
+      "id": "14.04",
+      "title": "Routing",
+      "concepts": [
+        "intent classification",
+        "structured route output",
+        "confidence thresholds",
+        "fallback route",
+        "model routing by difficulty",
+        "route evaluation"
+      ],
+      "whenToUse": "When inputs fall into distinct categories that need different prompts, tools or models.",
+      "build": "A ticket router sending enrollment, compliance, app-install and 'other' tickets to specialised handlers.",
+      "lesson": null
+    },
+    {
+      "id": "14.05",
+      "title": "Parallelization: sectioning and voting",
+      "concepts": [
+        "asyncio.gather fan-out",
+        "sectioning",
+        "voting / self-consistency",
+        "aggregation",
+        "partial failure handling",
+        "rate-limit aware concurrency"
+      ],
+      "whenToUse": "When independent subtasks can run at once or you want multiple opinions for higher confidence.",
+      "build": "A parallel log analyzer that checks security, performance and config issues concurrently and merges findings.",
+      "lesson": null
+    },
+    {
+      "id": "14.06",
+      "title": "Orchestrator-workers",
+      "concepts": [
+        "dynamic task decomposition",
+        "worker prompts",
+        "result synthesis",
+        "task schema",
+        "max workers budget",
+        "orchestrator vs planner"
+      ],
+      "whenToUse": "When you cannot know the subtasks in advance, e.g. research or multi-file changes.",
+      "build": "An orchestrator that splits 'audit our compliance policies' into per-policy worker reviews and synthesizes a report.",
+      "lesson": null
+    },
+    {
+      "id": "14.07",
+      "title": "Evaluator-optimizer",
+      "concepts": [
+        "generator and evaluator roles",
+        "rubric-based critique",
+        "iteration cap",
+        "convergence criteria",
+        "evaluator bias",
+        "cost per iteration"
+      ],
+      "whenToUse": "When clear evaluation criteria exist and iterative refinement measurably improves output.",
+      "build": "A loop that drafts a customer-facing incident summary and refines it against a clarity/accuracy rubric.",
+      "lesson": null
+    },
+    {
+      "id": "14.08",
+      "title": "The ReAct tool loop from scratch",
+      "concepts": [
+        "think-act-observe loop",
+        "tool call parsing",
+        "observation messages",
+        "message history as state",
+        "max steps",
+        "final answer detection"
+      ],
+      "whenToUse": "When the model must decide which tools to call, in what order, based on what it observes.",
+      "build": "A 100-line agent loop that uses get_device, search_kb and create_ticket tools to resolve a support request.",
+      "lesson": null
+    },
+    {
+      "id": "14.09",
+      "title": "Planning and plan-and-execute",
+      "concepts": [
+        "explicit plan generation",
+        "plan as structured output",
+        "step execution",
+        "re-planning on failure",
+        "plan visibility to users",
+        "ReWOO-style planning"
+      ],
+      "whenToUse": "When tasks are long, multi-step and benefit from an upfront plan users can inspect.",
+      "build": "A planner that produces a typed step list for onboarding a new device fleet, then executes and re-plans.",
+      "lesson": null
+    },
+    {
+      "id": "14.10",
+      "title": "Reflection and self-correction",
+      "concepts": [
+        "self-critique",
+        "reflexion memory",
+        "tool-grounded verification",
+        "when reflection hurts",
+        "critique prompts",
+        "verification vs opinion"
+      ],
+      "whenToUse": "When outputs can be checked against tools or tests rather than the model's own opinion.",
+      "build": "An agent that writes a device-query SQL, runs it, inspects errors and corrects itself.",
+      "lesson": null
+    },
+    {
+      "id": "14.11",
+      "title": "Budgets, stopping conditions and loop safety",
+      "concepts": [
+        "step budget",
+        "token and cost budget",
+        "wall-clock timeout",
+        "repetition detection",
+        "graceful termination",
+        "budget telemetry"
+      ],
+      "whenToUse": "In every agent loop, before it ever runs unattended.",
+      "build": "A Budget object enforced by the loop with tests for infinite-loop and runaway-cost scenarios.",
+      "lesson": null
+    },
+    {
+      "id": "14.12",
+      "title": "Error recovery and robust tool execution",
+      "concepts": [
+        "tool error as observation",
+        "retry with backoff",
+        "malformed tool call repair",
+        "idempotency keys",
+        "circuit breakers",
+        "partial progress"
+      ],
+      "whenToUse": "Whenever tools call real systems that can fail, time out or return garbage.",
+      "build": "Failure injection tests where tools randomly fail and the agent recovers or reports clearly.",
+      "lesson": null
+    },
+    {
+      "id": "14.13",
+      "title": "Human-in-the-loop basics",
+      "concepts": [
+        "side-effect classification",
+        "approval gates",
+        "confirmation prompts",
+        "editable tool arguments",
+        "audit records",
+        "pause and resume"
+      ],
+      "whenToUse": "Before any tool that changes external state (wipe device, send email, close ticket).",
+      "build": "An approval gate in your loop that pauses on side-effecting tools and records approver decisions.",
+      "lesson": null
+    },
+    {
+      "id": "14.14",
+      "title": "Tracing your agent and choosing a pattern",
+      "concepts": [
+        "step-level traces",
+        "run IDs",
+        "cost per run",
+        "pattern selection matrix",
+        "composition of patterns",
+        "when to adopt a framework"
+      ],
+      "whenToUse": "To debug runs and to justify a pattern choice in design reviews.",
+      "build": "A JSONL tracer for your loop and a one-page pattern decision matrix for your toolkit.",
+      "lesson": null
+    },
+    {
+      "id": "14.15",
+      "title": "Ship your first agent: a personal digital twin",
+      "concepts": [
+        "persona and knowledge from your own documents",
+        "tools: record a lead, record an unknown question",
+        "push notifications (Pushover, ntfy or Telegram)",
+        "evaluator pass before replying",
+        "deploying a small agent publicly (Hugging Face Spaces or Render)"
+      ],
+      "whenToUse": "As soon as you can build a tool loop: shipping something real early beats polishing patterns.",
+      "build": "A deployed chat agent that answers questions about your work history, notifies your phone on new contacts and logs questions it couldn't answer.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "14.L1",
+      "title": "Five workflow patterns",
+      "description": "Implement chaining, routing, parallelization, orchestrator-workers and evaluator-optimizer over the same ticket dataset and compare quality, latency and cost."
+    },
+    {
+      "id": "14.L2",
+      "title": "ReAct agent from a blank file",
+      "description": "Build a framework-free tool-calling agent with budgets, error recovery and JSONL tracing; it must work with both OpenAI and Gemini via your gateway."
+    },
+    {
+      "id": "14.L3",
+      "title": "Approval and failure injection",
+      "description": "Add human approval for side-effecting tools and a failure-injection test suite proving the agent never loops forever or repeats a side effect."
+    },
+    {
+      "id": "14.L4",
+      "title": "Deploy the digital twin",
+      "description": "Build the 14.15 agent with tools, an evaluator step and push notifications, deploy it to a public URL and share it."
+    }
+  ],
+  "assignment": "Solve one real task (e.g. 'investigate why device X is non-compliant and propose a fix') twice: once as a fixed workflow and once as a ReAct agent. Submit traces, cost, success rate over 10 runs and a written recommendation of which to ship.",
+  "miniProject": {
+    "title": "Framework-free IT Helpdesk Agent",
+    "description": "A reusable agent loop package (tpl-agent-loop) with tools for device lookup, KB search and ticket drafting, routing, budgets, approvals and traces, used later as the baseline to compare LangChain, LangGraph and agent SDKs against."
+  },
+  "templates": [
+    "tpl-agent-loop"
+  ],
+  "qualityGate": [
+    "Can write a working tool loop from a blank file in under 30 minutes",
+    "Agent enforces step, token and time budgets with passing tests",
+    "No side-effecting tool executes without an approval record in tests",
+    "Can justify the chosen pattern for three different tasks using the decision matrix"
+  ],
+  "references": [
+    {
+      "title": "LangChain & LangGraph docs",
+      "url": "https://docs.langchain.com"
+    },
+    {
+      "title": "OpenAI Agents SDK docs",
+      "url": "https://openai.github.io/openai-agents-python/"
+    }
+  ]
+}

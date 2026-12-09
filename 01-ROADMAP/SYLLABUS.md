@@ -2,7 +2,7 @@
 
 # Full syllabus
 
-33 modules · 398 topics · ~524 hours
+37 modules · 451 topics · ~607 hours
 
 ## Phase 0: Orientation & Setup (beginner, weeks 0)
 
@@ -45,7 +45,7 @@ _beginner · 14 h_ · A fast but deep refresh of the Python features that every 
 - **01.13** Packaging and modules with uv: packages and __init__.py, src layout, absolute vs relative imports, entry points / scripts, editable installs, workspace members
 
 ### [02 · Software Engineering Foundations for AI Systems](../03-MODULES/02-software-engineering-for-ai/README.md)
-_beginner · 14 h_ · Learn to structure AI projects so they stay maintainable: project layout, configuration with pydantic-settings, dependency injection, the design patterns that recur in every agent system (adapter, strategy, registry, pipeline, repository), testing with pytest including mocking LLMs, linting and type checking, CLIs with Typer, structured logging, git workflow and architecture decision records.
+_beginner · 15 h_ · Learn to structure AI projects so they stay maintainable: project layout, configuration with pydantic-settings, dependency injection, the design patterns that recur in every agent system (adapter, strategy, registry, pipeline, repository), testing with pytest including mocking LLMs, linting and type checking, CLIs with Typer, structured logging, git workflow and architecture decision records.
 
 - **02.01** Project layout for AI applications: src layout, domain vs infrastructure folders, prompts as files, tests mirror structure, scripts vs library code, README and .env.example
 - **02.02** Configuration with pydantic-settings: BaseSettings, env vars and .env files, nested settings, SecretStr, per-environment config, validation at startup, 12-factor config
@@ -59,6 +59,7 @@ _beginner · 14 h_ · Learn to structure AI projects so they stay maintainable: 
 - **02.10** Command-line interfaces with Typer: commands and subcommands, options and arguments, type-driven parsing, rich output, exit codes, CLI as a test harness
 - **02.11** Structured logging and correlation IDs: structlog, key-value logs, request/run IDs, context variables, log sampling, logs vs traces vs metrics preview
 - **02.12** Git workflow, code review and ADRs: feature branches, small commits, pull requests, conventional commits, architecture decision records, changelogs
+- **02.13** Building with coding agents: Claude Code, Codex, Gemini CLI and Cursor: agentic coding workflow (plan, edit, test), AGENTS.md / CLAUDE.md project instructions, spec-first prompting, small diffs and frequent commits, reviewing AI-written code, tests as the safety net
 
 ### [03 · Async, Concurrency and Streaming](../03-MODULES/03-async-concurrency/README.md)
 _intermediate · 12 h_ · Master asyncio for AI workloads: coroutines, tasks, gather and TaskGroup, semaphores and rate limiting, timeouts and cancellation, async generators for token streaming, queues for producer/consumer pipelines, threads vs processes, retries with exponential backoff, and the basics of Server-Sent Events and WebSockets that streaming APIs and voice agents use.
@@ -76,9 +77,9 @@ _intermediate · 12 h_ · Master asyncio for AI workloads: coroutines, tasks, ga
 - **03.11** Server-Sent Events and WebSockets basics: HTTP streaming, SSE event format, WebSocket full-duplex, heartbeats and reconnects, when SSE vs WebSocket, realtime APIs preview
 - **03.12** Testing and debugging async code: pytest-asyncio / anyio plugin, async fixtures, debug mode and slow callback warnings, deadlocks and forgotten awaits, deterministic fakes for timing
 
-## Phase 2: LLM Foundations (beginner, weeks 4-7)
+## Phase 2: LLM Foundations (beginner, weeks 4-8)
 
-How LLMs work, the OpenAI and Gemini APIs, prompting and context engineering, structured outputs and tool calling.
+How LLMs work, the OpenAI and Gemini APIs, prompting and context engineering, structured outputs, tool calling, and running open-weight models with Hugging Face.
 
 ### [04 · LLM Fundamentals: How Language Models Actually Work](../03-MODULES/04-llm-fundamentals/README.md)
 _beginner · 10 h_ · Build an accurate mental model of large language models: tokens and tokenization, the transformer and attention at an intuitive level, training stages (pre-training, instruction tuning, RLHF), context windows, sampling parameters, reasoning/thinking models and effort controls, embeddings, hallucination, multimodality, open vs closed weights, and how to select models by quality, latency and cost.
@@ -104,7 +105,7 @@ _beginner · 14 h_ · Learn the current provider APIs in depth and hide them beh
 - **05.03** OpenAI conversation state and streaming: previous_response_id, Conversations API, manual history management, streaming events, delta accumulation, background mode for long tasks
 - **05.04** Gemini Interactions API essentials (google-genai): genai.Client, client.interactions.create, input and system_instruction, output_text and execution steps, generation_config and thinking_level, API key vs Vertex/Cloud auth
 - **05.05** Gemini state, storage, streaming and background execution: previous_interaction_id, interaction-scoped params (tools, system_instruction re-sent each turn), store=false and retention windows, background=true for long tasks, streaming, implicit caching
-- **05.06** Legacy and compatibility surfaces: generateContent (still supported), OpenAI-compatible endpoints (Gemini, Ollama, others), chat completions in older code, migration guides, reading old tutorials safely
+- **05.06** Other providers and compatibility surfaces: OpenAI-compatible endpoints (Gemini, Ollama, Groq, OpenRouter, DeepSeek), Anthropic Messages API differences, generateContent (legacy, still supported), chat completions in older code, aggregators vs direct APIs, reading migration guides
 - **05.07** Optional: Ollama and local inference: Ollama Python client, OpenAI-compatible local endpoint, model capability gaps (tools, JSON), latency/throughput on laptop hardware, privacy-first routing
 - **05.08** Designing a provider-neutral gateway: ChatProvider Protocol, normalized request/response models, capability flags, adapter per provider, streaming interface, fallback chain
 - **05.09** Model registry from configuration: logical model names (fast, smart, cheap), YAML/TOML model config, pricing table, capabilities per model, deprecation handling, never hardcode model IDs
@@ -161,415 +162,483 @@ _intermediate · 14 h_ · Learn how models call functions and how to execute tho
 - **08.11** Sandboxed code and command execution: never exec untrusted code in-process, containers and resource limits, network egress control, filesystem isolation, hosted code execution vs self-hosted sandboxes
 - **08.12** Tool design guidelines and anti-patterns: fewer, well-scoped tools, avoiding overlapping tools, token-efficient results, pagination in tools, tool count vs accuracy, naming conventions
 
-## Phase 3: Knowledge & Retrieval (intermediate, weeks 8-10)
+### [09 · Open-Weight Models with Hugging Face: Run, Compare and Serve](../03-MODULES/09-open-models-huggingface/README.md)
+_intermediate · 14 h_ · Work hands-on with open-weight models instead of only calling hosted APIs. Use the Hugging Face Hub, pipelines, tokenizers and chat templates, load models in 4-bit on a free GPU (Colab), compare open and frontier models on a real task, serve a model behind an API with vLLM or Ollama, and deploy it to serverless GPUs with Modal. Ends with a code-generation benchmark that picks the best model for a job by measurement, not reputation.
 
-Embeddings, vector search, RAG pipelines and advanced/agentic RAG.
+- **09.01** The open-weight ecosystem and the Hugging Face Hub: open-weight vs open-source, model cards and licenses, Hub repos: models, datasets, Spaces, gated models and access tokens, huggingface_hub client, choosing by size, license and benchmark
+- **09.02** Pipelines: the fastest way to run a model: transformers.pipeline, task types (text-generation, summarization, classification, ASR), device placement, batching, pipeline limits
+- **09.03** Tokenizers, special tokens and chat templates: AutoTokenizer, encode/decode, special and control tokens, apply_chat_template, why the wrong template silently degrades output, token counting for cost and limits
+- **09.04** Loading models: precision, quantization and memory: AutoModelForCausalLM, fp16/bf16, 4-bit and 8-bit with bitsandbytes, device_map=auto, estimating VRAM from parameter count, generate() and streaming with TextStreamer
+- **09.05** GPU environments: Colab, notebooks and remote GPUs: Colab runtimes and limits, secrets in notebooks, moving from notebook to script, GPU types and what they cost, reproducibility (seeds, pinned versions)
+- **09.06** Open vs frontier: comparing models on your task: task-specific eval sets, leaderboards and their blind spots, cost per correct answer, latency percentiles, privacy and data residency as criteria
+- **09.07** Serving open models: vLLM, Ollama and OpenAI-compatible endpoints: inference servers vs plain transformers, continuous batching and paged attention (intuition), OpenAI-compatible APIs, plugging a self-hosted model into the LLM gateway, throughput vs latency
+- **09.08** Serverless GPU deployment with Modal: Modal apps, functions and classes, images and dependencies, secrets, ephemeral runs vs modal deploy, cold starts, min containers and scaledown windows, calling a deployed function from Python
+- **09.09** Quick UIs for model demos with Gradio: gr.Interface and gr.ChatInterface, streaming responses, multimodal inputs (audio, image), sharing and Hugging Face Spaces, when to graduate to a real frontend
+- **09.10** Code generation and model selection by benchmark: LLM-generated code as a task, execution-based evaluation, sandboxed execution, speed and correctness scoring, picking the cheapest model that passes
+- **09.11** Synthetic data generation with open and frontier models: seed examples and diversity prompts, structured generation, deduplication and quality filters, label leakage, licensing of generated data
 
-### [09 · Embeddings & Vector Search](../03-MODULES/09-embeddings-vector-search/README.md)
+## Phase 3: Knowledge & Retrieval (intermediate, weeks 9-13)
+
+Embeddings, vector search, RAG pipelines, advanced/agentic RAG, and fine-tuning with LoRA/QLoRA.
+
+### [10 · Embeddings & Vector Search](../03-MODULES/10-embeddings-vector-search/README.md)
 _intermediate · 12 h_ · Understand and engineer semantic search: embedding models (including OpenAI text embeddings and multimodal Gemini embeddings), similarity metrics, chunking basics, approximate nearest neighbour indexes (HNSW, IVF), vector databases (pgvector, Qdrant, Chroma, LanceDB), metadata filtering, hybrid BM25 + dense search, dimensionality reduction and Matryoshka embeddings, and cost/performance trade-offs.
 
-- **09.01** Embeddings deep dive: vector representations, semantic space, training objectives (contrastive), symmetric vs asymmetric search, query vs document embeddings / task types, normalisation
-- **09.02** Embedding models: hosted, multimodal and local: OpenAI text-embedding-3 family, Gemini embeddings incl. multimodal gemini-embedding-2, open-source models (sentence-transformers), MTEB leaderboard caution, re-embedding cost on model change
-- **09.03** Similarity metrics and brute-force search: cosine similarity, dot product, Euclidean distance, normalised vectors, brute-force kNN with NumPy, score thresholds
-- **09.04** Chunking fundamentals for retrieval: why chunk, fixed-size with overlap, recursive/structural splitting, chunk size vs precision, parent-child chunks preview, keeping metadata with chunks
-- **09.05** Approximate nearest neighbour indexes: why ANN, HNSW graph (M, ef_construction, ef_search), IVF and product quantization, recall vs latency trade-off, index build time and memory
-- **09.06** pgvector: vectors in Postgres: vector column type, HNSW and IVFFlat indexes, distance operators, SQL filters with vectors, transactions and joins, when Postgres is enough
-- **09.07** Dedicated vector databases: Qdrant, Chroma, LanceDB: collections and points, payloads/metadata, embedded vs server mode, persistence, scaling and sharding basics, choosing a store
-- **09.08** Metadata filtering and multi-tenancy: pre- vs post-filtering, payload indexes, tenant isolation, access-control filters, time-based filters
-- **09.09** Hybrid search: BM25 + dense: lexical search and BM25, sparse vectors, why dense misses exact terms (error codes, IDs), reciprocal rank fusion, weighting strategies
-- **09.10** Dimensions, Matryoshka embeddings and quantization: dimension vs quality vs storage, Matryoshka truncation, scalar/binary quantization, rescoring, memory budgeting
-- **09.11** Measuring retrieval quality: labelled query sets, recall@k, precision@k, MRR, nDCG, failure analysis
-- **09.12** Operational concerns: updates, cost and re-indexing: upserts and deletes, embedding cache, batch embedding, re-embedding migrations, cost estimation, backup and restore
+- **10.01** Embeddings deep dive: vector representations, semantic space, training objectives (contrastive), symmetric vs asymmetric search, query vs document embeddings / task types, normalisation
+- **10.02** Embedding models: hosted, multimodal and local: OpenAI text-embedding-3 family, Gemini embeddings incl. multimodal gemini-embedding-2, open-source models (sentence-transformers), MTEB leaderboard caution, re-embedding cost on model change
+- **10.03** Similarity metrics and brute-force search: cosine similarity, dot product, Euclidean distance, normalised vectors, brute-force kNN with NumPy, score thresholds
+- **10.04** Chunking fundamentals for retrieval: why chunk, fixed-size with overlap, recursive/structural splitting, chunk size vs precision, parent-child chunks preview, keeping metadata with chunks
+- **10.05** Approximate nearest neighbour indexes: why ANN, HNSW graph (M, ef_construction, ef_search), IVF and product quantization, recall vs latency trade-off, index build time and memory
+- **10.06** pgvector: vectors in Postgres: vector column type, HNSW and IVFFlat indexes, distance operators, SQL filters with vectors, transactions and joins, when Postgres is enough
+- **10.07** Dedicated vector databases: Qdrant, Chroma, LanceDB: collections and points, payloads/metadata, embedded vs server mode, persistence, scaling and sharding basics, choosing a store
+- **10.08** Metadata filtering and multi-tenancy: pre- vs post-filtering, payload indexes, tenant isolation, access-control filters, time-based filters
+- **10.09** Hybrid search: BM25 + dense: lexical search and BM25, sparse vectors, why dense misses exact terms (error codes, IDs), reciprocal rank fusion, weighting strategies
+- **10.10** Dimensions, Matryoshka embeddings and quantization: dimension vs quality vs storage, Matryoshka truncation, scalar/binary quantization, rescoring, memory budgeting
+- **10.11** Measuring retrieval quality: labelled query sets, recall@k, precision@k, MRR, nDCG, failure analysis
+- **10.12** Operational concerns: updates, cost and re-indexing: upserts and deletes, embedding cache, batch embedding, re-embedding migrations, cost estimation, backup and restore
 
-### [10 · RAG Engineering: Grounded Answers from Your Data](../03-MODULES/10-rag-engineering/README.md)
+### [11 · RAG Engineering: Grounded Answers from Your Data](../03-MODULES/11-rag-engineering/README.md)
 _intermediate · 16 h_ · Build production-quality retrieval-augmented generation end to end: RAG architecture, document parsing (Docling, Unstructured, PDFs, HTML), chunking strategies, ingestion pipelines with incremental updates, retrieval, reranking, citation and grounding, prompt assembly, provider-hosted file search (OpenAI file search, Gemini File Search) vs self-built, and RAG evaluation with Ragas.
 
-- **10.01** RAG architecture and the two pipelines: offline ingestion pipeline, online query pipeline, retrieve-then-generate, grounding, failure points map, RAG vs fine-tuning vs long context
-- **10.02** Document parsing: PDFs, HTML, Office and scans: text extraction vs layout-aware parsing, Docling, Unstructured, tables and figures, OCR for scans, parsing quality checks
-- **10.03** Chunking strategies in depth: structure-aware (headings) chunking, semantic chunking, parent-document retrieval, sentence-window, contextual chunk headers, table-aware chunks
-- **10.04** Metadata, enrichment and document identity: source, section, page, version metadata, document IDs and content hashes, LLM-generated summaries/keywords, access-control metadata, lineage
-- **10.05** Ingestion pipelines and incremental updates: idempotent ingestion, change detection by hash, upsert/delete propagation, batching and rate limits, ingestion status tracking, scheduled re-ingestion
-- **10.06** Retrieval strategies: top-k selection, hybrid retrieval, metadata-filtered retrieval, multi-query / query rewriting, MMR for diversity, score thresholds
-- **10.07** Reranking: bi-encoder vs cross-encoder, hosted rerank APIs, LLM-based reranking, retrieve-many-rerank-few, latency and cost trade-offs
-- **10.08** Prompt assembly, grounding and citations: context formatting with source IDs, answer-only-from-context instructions, inline citations, abstention when context is insufficient, structured answer with sources, quote verification
-- **10.09** Conversational RAG: follow-up question condensation, chat history in retrieval, memory vs retrieval, session-scoped document sets
-- **10.10** Hosted RAG: OpenAI file search and Gemini File Search: managed vector stores, file upload and indexing, built-in citations, limits on control and tuning, data retention and cost, build vs buy decision
-- **10.11** Evaluating RAG: retrieval metrics (recall@k, MRR), faithfulness/groundedness, answer relevance, context precision/recall, Ragas, golden datasets and synthetic test generation
-- **10.12** Debugging RAG failures: retrieval vs generation failure, missing content vs missed retrieval, chunk boundary issues, stale index, trace inspection, error taxonomy
-- **10.13** RAG service design: RAG as an API, streaming answers with sources, caching frequent queries, permission-aware retrieval, feedback capture
+- **11.01** RAG architecture and the two pipelines: offline ingestion pipeline, online query pipeline, retrieve-then-generate, grounding, failure points map, RAG vs fine-tuning vs long context
+- **11.02** Document parsing: PDFs, HTML, Office and scans: text extraction vs layout-aware parsing, Docling, Unstructured, tables and figures, OCR for scans, parsing quality checks
+- **11.03** Chunking strategies in depth: structure-aware (headings) chunking, semantic chunking, parent-document retrieval, sentence-window, contextual chunk headers, table-aware chunks
+- **11.04** Metadata, enrichment and document identity: source, section, page, version metadata, document IDs and content hashes, LLM-generated summaries/keywords, access-control metadata, lineage
+- **11.05** Ingestion pipelines and incremental updates: idempotent ingestion, change detection by hash, upsert/delete propagation, batching and rate limits, ingestion status tracking, scheduled re-ingestion
+- **11.06** Retrieval strategies: top-k selection, hybrid retrieval, metadata-filtered retrieval, multi-query / query rewriting, MMR for diversity, score thresholds
+- **11.07** Reranking: bi-encoder vs cross-encoder, hosted rerank APIs, LLM-based reranking, retrieve-many-rerank-few, latency and cost trade-offs
+- **11.08** Prompt assembly, grounding and citations: context formatting with source IDs, answer-only-from-context instructions, inline citations, abstention when context is insufficient, structured answer with sources, quote verification
+- **11.09** Conversational RAG: follow-up question condensation, chat history in retrieval, memory vs retrieval, session-scoped document sets
+- **11.10** Hosted RAG: OpenAI file search and Gemini File Search: managed vector stores, file upload and indexing, built-in citations, limits on control and tuning, data retention and cost, build vs buy decision
+- **11.11** Evaluating RAG: retrieval metrics (recall@k, MRR), faithfulness/groundedness, answer relevance, context precision/recall, Ragas, golden datasets and synthetic test generation
+- **11.12** Debugging RAG failures: retrieval vs generation failure, missing content vs missed retrieval, chunk boundary issues, stale index, trace inspection, error taxonomy
+- **11.13** RAG service design: RAG as an API, streaming answers with sources, caching frequent queries, permission-aware retrieval, feedback capture
 
-### [11 · Advanced & Agentic RAG](../03-MODULES/11-advanced-agentic-rag/README.md)
+### [12 · Advanced & Agentic RAG](../03-MODULES/12-advanced-agentic-rag/README.md)
 _advanced · 18 h_ · Move beyond naive retrieve-then-generate. Learn query transformation, hybrid search and reranking tuning, contextual and hierarchical chunking, agentic RAG where retrieval is a tool the agent decides to call, corrective and self-reflective RAG loops, knowledge-graph RAG, multimodal RAG, structured/SQL retrieval, and ACL-aware retrieval, all driven by an evaluation set rather than intuition.
 
-- **11.01** RAG failure taxonomy and the eval-first workflow: retrieval vs generation failures, recall@k and MRR, faithfulness and answer relevance, golden question sets, error analysis loop, ablation testing
-- **11.02** Query transformation: rewriting, multi-query, HyDE, step-back: query rewriting, multi-query fan-out, HyDE hypothetical documents, step-back prompting, query decomposition, reciprocal rank fusion
-- **11.03** Hybrid search and reranking tuning: BM25 + dense fusion, alpha weighting, cross-encoder rerankers, rerank depth vs latency, score normalization, metadata filtering
-- **11.04** Contextual retrieval and smarter chunking: contextual chunk headers, parent-child (small-to-big) retrieval, late chunking, sentence-window retrieval, semantic chunking, chunk overlap trade-offs
-- **11.05** Context assembly and compression: context window budgeting, deduplication, lost-in-the-middle ordering, extractive compression, citation mapping, token accounting
-- **11.06** Agentic RAG: retrieval as a tool: retrieve tool schema, decide-to-retrieve, iterative retrieval, multi-source routing, stop criteria, answer-with-citations contract
-- **11.07** Corrective and self-reflective RAG loops: relevance grading, CRAG fallback, Self-RAG critique, hallucination check, query re-planning, bounded retries
-- **11.08** GraphRAG and knowledge graphs: entity and relation extraction, knowledge graph schema, graph traversal retrieval, community summaries, local vs global queries, graph + vector hybrid
-- **11.09** Multimodal RAG: multimodal embeddings, unified embedding space, screenshot and diagram retrieval, PDF page images, caption vs native image embedding, modality-aware reranking
-- **11.10** Structured and SQL retrieval: text-to-SQL, schema linking, read-only query guards, semantic layer, routing between SQL and vector, result verbalization
-- **11.11** Freshness, versioning and access control: ACL-aware filtering, tenant isolation, document versioning, incremental re-indexing, TTL and recency boosting, deletion propagation
-- **11.12** Eval-driven tuning and RAG in production: offline eval suites, LLM-as-judge calibration, regression gates in CI, online feedback signals, cost and latency budgets, A/B comparison of pipelines
+- **12.01** RAG failure taxonomy and the eval-first workflow: retrieval vs generation failures, recall@k and MRR, faithfulness and answer relevance, golden question sets, error analysis loop, ablation testing
+- **12.02** Query transformation: rewriting, multi-query, HyDE, step-back: query rewriting, multi-query fan-out, HyDE hypothetical documents, step-back prompting, query decomposition, reciprocal rank fusion
+- **12.03** Hybrid search and reranking tuning: BM25 + dense fusion, alpha weighting, cross-encoder rerankers, rerank depth vs latency, score normalization, metadata filtering
+- **12.04** Contextual retrieval and smarter chunking: contextual chunk headers, parent-child (small-to-big) retrieval, late chunking, sentence-window retrieval, semantic chunking, chunk overlap trade-offs
+- **12.05** Context assembly and compression: context window budgeting, deduplication, lost-in-the-middle ordering, extractive compression, citation mapping, token accounting
+- **12.06** Agentic RAG: retrieval as a tool: retrieve tool schema, decide-to-retrieve, iterative retrieval, multi-source routing, stop criteria, answer-with-citations contract
+- **12.07** Corrective and self-reflective RAG loops: relevance grading, CRAG fallback, Self-RAG critique, hallucination check, query re-planning, bounded retries
+- **12.08** GraphRAG and knowledge graphs: entity and relation extraction, knowledge graph schema, graph traversal retrieval, community summaries, local vs global queries, graph + vector hybrid
+- **12.09** Multimodal RAG: multimodal embeddings, unified embedding space, screenshot and diagram retrieval, PDF page images, caption vs native image embedding, modality-aware reranking
+- **12.10** Structured and SQL retrieval: text-to-SQL, schema linking, read-only query guards, semantic layer, routing between SQL and vector, result verbalization
+- **12.11** Freshness, versioning and access control: ACL-aware filtering, tenant isolation, document versioning, incremental re-indexing, TTL and recency boosting, deletion propagation
+- **12.12** Eval-driven tuning and RAG in production: offline eval suites, LLM-as-judge calibration, regression gates in CI, online feedback signals, cost and latency budgets, A/B comparison of pipelines
 
-## Phase 4: Agents & Frameworks (intermediate, weeks 11-17)
+### [13 · Fine-Tuning LLMs: Data, Baselines, LoRA/QLoRA and Evaluation](../03-MODULES/13-fine-tuning-llms/README.md)
+_advanced · 22 h_ · Learn when fine-tuning beats prompting and RAG, and how to do it properly end to end. Curate and split a real dataset, build traditional-ML and zero-shot baselines, fine-tune a hosted frontier model through its API, then fine-tune an open model with LoRA/QLoRA using PEFT and TRL on a free or cheap GPU. Track experiments, evaluate against the baselines, push adapters to the Hub, serve them, and combine the fine-tuned model with RAG in an ensemble.
+
+- **13.01** Prompting vs RAG vs fine-tuning: choosing the lever: knowledge vs behavior vs format, what fine-tuning cannot fix, cost of data, training and serving, the 'try prompting first' rule, hybrid: fine-tune plus RAG
+- **13.02** Dataset curation: sourcing, cleaning and deduplication: Hugging Face datasets, schema and field selection, cleaning text and outliers, near-duplicate removal, balancing and resampling, PII scrubbing
+- **13.03** Splits, leakage and evaluation design: train/validation/test splits, temporal and group splits, leakage sources, metrics for regression vs classification, error bands and significance
+- **13.04** Baselines: heuristics, traditional ML and zero-shot LLMs: constant and rule baselines, bag-of-words and TF-IDF, linear models and random forests, embedding-based models, zero-shot and few-shot frontier calls, a human baseline
+- **13.05** Fine-tuning a hosted frontier model through its API: training file formats (JSONL chat), upload, job creation and monitoring, epochs and hyperparameters, validation files, cost estimation, provider availability and data policies (verify per provider)
+- **13.06** LoRA and QLoRA: how parameter-efficient tuning works: low-rank adapters, rank, alpha and target modules, 4-bit base model with QLoRA, trainable parameter counts, merging vs keeping adapters
+- **13.07** Preparing prompts and completions for training: prompt/completion construction, chat template at train time, token-length analysis and truncation, masking the prompt in the loss, pushing a training set to the Hub
+- **13.08** Training with TRL SFTTrainer and PEFT: SFTTrainer and SFTConfig, learning rate, batch size, gradient accumulation, warmup and schedulers, checkpoints, out-of-memory troubleshooting, training on Colab or Modal
+- **13.09** Experiment tracking with Weights & Biases: runs, configs and metrics, loss curves and overfitting, comparing runs, hyperparameter sweeps (intro), linking runs to datasets and code versions
+- **13.10** Evaluating the fine-tuned model: inference with adapters, same test split, same metric, error analysis by segment, regression on general ability, cost and latency per prediction
+- **13.11** Serving adapters and ensembling with RAG and frontier models: loading adapters at inference, serving on Modal or vLLM with LoRA, RAG-augmented prediction, ensembles and simple stacking, fallbacks
+- **13.12** Beyond SFT: function-calling tuning, preference tuning and distillation: fine-tuning for tool calls, DPO and preference data (overview), distilling a large model into a small one, when to stop tuning, keeping a model card
+
+## Phase 4: Agents & Frameworks (intermediate, weeks 14-20)
 
 Agent patterns from scratch, then LangChain, LangGraph, memory, multi-agent systems and the wider SDK landscape.
 
-### [12 · Agent Patterns from Scratch](../03-MODULES/12-agent-patterns-from-scratch/README.md)
+### [14 · Agent Patterns from Scratch](../03-MODULES/14-agent-patterns-from-scratch/README.md)
 _intermediate · 16 h_ · Learn what an agent actually is by building every core pattern in plain Python with no framework: the augmented LLM, prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, the ReAct tool loop, plan-and-execute, reflection, budgets and stopping conditions, error recovery and human-in-the-loop. Frameworks in later modules will then feel like conveniences, not magic.
 
-- **12.01** Workflows vs agents and the autonomy spectrum: deterministic workflow, agentic loop, autonomy levels, predictability vs flexibility, cost of autonomy, start simple principle
-- **12.02** The augmented LLM: model + tools + retrieval + memory: augmented LLM, tool interface, retrieval interface, memory interface, system prompt contract, dependency injection
-- **12.03** Prompt chaining with gates: sequential steps, intermediate validation gates, typed step outputs, early exit, chain debugging, latency stacking
-- **12.04** Routing: intent classification, structured route output, confidence thresholds, fallback route, model routing by difficulty, route evaluation
-- **12.05** Parallelization: sectioning and voting: asyncio.gather fan-out, sectioning, voting / self-consistency, aggregation, partial failure handling, rate-limit aware concurrency
-- **12.06** Orchestrator-workers: dynamic task decomposition, worker prompts, result synthesis, task schema, max workers budget, orchestrator vs planner
-- **12.07** Evaluator-optimizer: generator and evaluator roles, rubric-based critique, iteration cap, convergence criteria, evaluator bias, cost per iteration
-- **12.08** The ReAct tool loop from scratch: think-act-observe loop, tool call parsing, observation messages, message history as state, max steps, final answer detection
-- **12.09** Planning and plan-and-execute: explicit plan generation, plan as structured output, step execution, re-planning on failure, plan visibility to users, ReWOO-style planning
-- **12.10** Reflection and self-correction: self-critique, reflexion memory, tool-grounded verification, when reflection hurts, critique prompts, verification vs opinion
-- **12.11** Budgets, stopping conditions and loop safety: step budget, token and cost budget, wall-clock timeout, repetition detection, graceful termination, budget telemetry
-- **12.12** Error recovery and robust tool execution: tool error as observation, retry with backoff, malformed tool call repair, idempotency keys, circuit breakers, partial progress
-- **12.13** Human-in-the-loop basics: side-effect classification, approval gates, confirmation prompts, editable tool arguments, audit records, pause and resume
-- **12.14** Tracing your agent and choosing a pattern: step-level traces, run IDs, cost per run, pattern selection matrix, composition of patterns, when to adopt a framework
+- **14.01** Workflows vs agents and the autonomy spectrum: deterministic workflow, agentic loop, autonomy levels, predictability vs flexibility, cost of autonomy, start simple principle
+- **14.02** The augmented LLM: model + tools + retrieval + memory: augmented LLM, tool interface, retrieval interface, memory interface, system prompt contract, dependency injection
+- **14.03** Prompt chaining with gates: sequential steps, intermediate validation gates, typed step outputs, early exit, chain debugging, latency stacking
+- **14.04** Routing: intent classification, structured route output, confidence thresholds, fallback route, model routing by difficulty, route evaluation
+- **14.05** Parallelization: sectioning and voting: asyncio.gather fan-out, sectioning, voting / self-consistency, aggregation, partial failure handling, rate-limit aware concurrency
+- **14.06** Orchestrator-workers: dynamic task decomposition, worker prompts, result synthesis, task schema, max workers budget, orchestrator vs planner
+- **14.07** Evaluator-optimizer: generator and evaluator roles, rubric-based critique, iteration cap, convergence criteria, evaluator bias, cost per iteration
+- **14.08** The ReAct tool loop from scratch: think-act-observe loop, tool call parsing, observation messages, message history as state, max steps, final answer detection
+- **14.09** Planning and plan-and-execute: explicit plan generation, plan as structured output, step execution, re-planning on failure, plan visibility to users, ReWOO-style planning
+- **14.10** Reflection and self-correction: self-critique, reflexion memory, tool-grounded verification, when reflection hurts, critique prompts, verification vs opinion
+- **14.11** Budgets, stopping conditions and loop safety: step budget, token and cost budget, wall-clock timeout, repetition detection, graceful termination, budget telemetry
+- **14.12** Error recovery and robust tool execution: tool error as observation, retry with backoff, malformed tool call repair, idempotency keys, circuit breakers, partial progress
+- **14.13** Human-in-the-loop basics: side-effect classification, approval gates, confirmation prompts, editable tool arguments, audit records, pause and resume
+- **14.14** Tracing your agent and choosing a pattern: step-level traces, run IDs, cost per run, pattern selection matrix, composition of patterns, when to adopt a framework
+- **14.15** Ship your first agent: a personal digital twin: persona and knowledge from your own documents, tools: record a lead, record an unknown question, push notifications (Pushover, ntfy or Telegram), evaluator pass before replying, deploying a small agent publicly (Hugging Face Spaces or Render)
 
-### [13 · LangChain 1.x: Models, Tools and Agents](../03-MODULES/13-langchain/README.md)
+### [15 · LangChain 1.x: Models, Tools and Agents](../03-MODULES/15-langchain/README.md)
 _intermediate · 14 h_ · Learn modern LangChain (1.x): provider-agnostic chat models, messages and content blocks, tools, the create_agent API built on LangGraph, middleware for summarization, human approval, PII handling and model fallback, structured output, retrievers and vector store integrations, streaming, and LangSmith tracing. Also learn legacy runnables/LCEL so you can read older code, and when LangChain is the wrong choice.
 
-- **13.01** LangChain 1.x architecture and package layout: langchain vs langchain-core, provider integration packages, langchain-classic for legacy, relationship to LangGraph, versioning and pinning, when LangChain adds value
-- **13.02** Chat models and init_chat_model: init_chat_model, provider:model strings, invoke / batch / stream, model parameters, rate limiters, configurable models
-- **13.03** Messages and standard content blocks: SystemMessage / HumanMessage / AIMessage / ToolMessage, standard content blocks, multimodal content, reasoning blocks, usage metadata, message serialization
-- **13.04** Tools: @tool, schemas and runtime context: @tool decorator, args schema from type hints, tool descriptions as prompts, ToolRuntime / injected context, tool errors, returning artifacts
-- **13.05** create_agent: the standard agent: create_agent, system prompt, tool loop under the hood, agent state, invoke vs stream, recursion limits
-- **13.06** Middleware: built-in: summarization middleware, human-in-the-loop middleware, PII redaction middleware, model fallback middleware, tool call limits, middleware ordering
-- **13.07** Middleware: writing your own: before_model / after_model hooks, wrap_model_call / wrap_tool_call, dynamic prompts, dynamic tool selection, state extension, testing middleware
-- **13.08** Structured output in agents: response_format, provider-native vs tool-based strategy, pydantic schemas, validation errors and retries, partial outputs, schema design for agents
-- **13.09** Retrievers, vector stores and RAG integrations: document loaders, text splitters, embeddings integrations, vector store interface, retriever as tool, integration vs custom code trade-off
-- **13.10** Streaming agent output: token streaming, stream modes (updates, messages, custom), tool progress events, async streaming, streaming to a web client, backpressure
-- **13.11** Runnables and LCEL (legacy literacy): Runnable interface, pipe operator, RunnableParallel / RunnablePassthrough, legacy chains, migration to create_agent / LangGraph, reading old tutorials
-- **13.12** LangSmith tracing and debugging: tracing env setup, runs and traces, metadata and tags, comparing runs, datasets from traces, data privacy in traces
-- **13.13** When not to use LangChain: abstraction cost, direct SDK calls, dependency surface, debuggability, framework lock-in, hybrid approach
+- **15.01** LangChain 1.x architecture and package layout: langchain vs langchain-core, provider integration packages, langchain-classic for legacy, relationship to LangGraph, versioning and pinning, when LangChain adds value
+- **15.02** Chat models and init_chat_model: init_chat_model, provider:model strings, invoke / batch / stream, model parameters, rate limiters, configurable models
+- **15.03** Messages and standard content blocks: SystemMessage / HumanMessage / AIMessage / ToolMessage, standard content blocks, multimodal content, reasoning blocks, usage metadata, message serialization
+- **15.04** Tools: @tool, schemas and runtime context: @tool decorator, args schema from type hints, tool descriptions as prompts, ToolRuntime / injected context, tool errors, returning artifacts
+- **15.05** create_agent: the standard agent: create_agent, system prompt, tool loop under the hood, agent state, invoke vs stream, recursion limits
+- **15.06** Middleware: built-in: summarization middleware, human-in-the-loop middleware, PII redaction middleware, model fallback middleware, tool call limits, middleware ordering
+- **15.07** Middleware: writing your own: before_model / after_model hooks, wrap_model_call / wrap_tool_call, dynamic prompts, dynamic tool selection, state extension, testing middleware
+- **15.08** Structured output in agents: response_format, provider-native vs tool-based strategy, pydantic schemas, validation errors and retries, partial outputs, schema design for agents
+- **15.09** Retrievers, vector stores and RAG integrations: document loaders, text splitters, embeddings integrations, vector store interface, retriever as tool, integration vs custom code trade-off
+- **15.10** Streaming agent output: token streaming, stream modes (updates, messages, custom), tool progress events, async streaming, streaming to a web client, backpressure
+- **15.11** Runnables and LCEL (legacy literacy): Runnable interface, pipe operator, RunnableParallel / RunnablePassthrough, legacy chains, migration to create_agent / LangGraph, reading old tutorials
+- **15.12** LangSmith tracing and debugging: tracing env setup, runs and traces, metadata and tags, comparing runs, datasets from traces, data privacy in traces
+- **15.13** When not to use LangChain: abstraction cost, direct SDK calls, dependency surface, debuggability, framework lock-in, hybrid approach
 
-### [14 · LangGraph Core: Stateful Graphs](../03-MODULES/14-langgraph-core/README.md)
+### [16 · LangGraph Core: Stateful Graphs](../03-MODULES/16-langgraph-core/README.md)
 _intermediate · 16 h_ · Learn LangGraph (1.2.x) as a low-level orchestration runtime: typed state, reducers, nodes and edges, conditional routing, loops, map-reduce with the Send API, Command for combined updates and routing, prebuilt ToolNode and ReAct agents, the Functional API, streaming modes, visualization and testing.
 
-- **14.01** The graph mental model: state, nodes, edges: StateGraph, node as function of state, edges, START and END, compile(), super-steps
-- **14.02** Typed state: TypedDict, dataclasses and Pydantic: state schema, TypedDict vs Pydantic, input/output schemas, private state, partial updates, state validation
-- **14.03** Reducers and messages state: reducer functions, Annotated state keys, operator.add, add_messages, MessagesState, overwrite vs append semantics
-- **14.04** Conditional edges and routing: add_conditional_edges, router functions, path maps, LLM-driven routing, deterministic guards, default routes
-- **14.05** Loops, cycles and recursion limits: cycles, loop exit conditions, recursion_limit, GraphRecursionError, counters in state, remaining steps
-- **14.06** Parallel branches and map-reduce with Send: fan-out / fan-in, Send API, dynamic parallelism, join semantics, deferred nodes, parallel error behavior
-- **14.07** Command: update state and route together: Command(update, goto), routing from inside nodes, graph=Command.PARENT, edgeless graphs, Command vs conditional edges, handoff foundations
-- **14.08** Tools in graphs: ToolNode and the ReAct agent: bind_tools, ToolNode, tools_condition, prebuilt ReAct agent, hand-written agent graph, tool error handling
-- **14.09** The Functional API: @entrypoint and @task: @entrypoint, @task, futures, plain control flow, Functional vs Graph API, mixing both
-- **14.10** Streaming modes: stream_mode values/updates/messages/custom/debug, token streaming from nodes, custom progress events, multiple stream modes, async streaming, subgraph streaming
-- **14.11** Visualizing and debugging graphs: get_graph().draw_mermaid(), LangSmith traces, state inspection per step, debug stream mode, common wiring errors, LangGraph Studio overview
-- **14.12** Testing graphs: unit testing nodes, fake/mocked models, testing routers, end-to-end graph tests, snapshot of state transitions, deterministic seeds
+- **16.01** The graph mental model: state, nodes, edges: StateGraph, node as function of state, edges, START and END, compile(), super-steps
+- **16.02** Typed state: TypedDict, dataclasses and Pydantic: state schema, TypedDict vs Pydantic, input/output schemas, private state, partial updates, state validation
+- **16.03** Reducers and messages state: reducer functions, Annotated state keys, operator.add, add_messages, MessagesState, overwrite vs append semantics
+- **16.04** Conditional edges and routing: add_conditional_edges, router functions, path maps, LLM-driven routing, deterministic guards, default routes
+- **16.05** Loops, cycles and recursion limits: cycles, loop exit conditions, recursion_limit, GraphRecursionError, counters in state, remaining steps
+- **16.06** Parallel branches and map-reduce with Send: fan-out / fan-in, Send API, dynamic parallelism, join semantics, deferred nodes, parallel error behavior
+- **16.07** Command: update state and route together: Command(update, goto), routing from inside nodes, graph=Command.PARENT, edgeless graphs, Command vs conditional edges, handoff foundations
+- **16.08** Tools in graphs: ToolNode and the ReAct agent: bind_tools, ToolNode, tools_condition, prebuilt ReAct agent, hand-written agent graph, tool error handling
+- **16.09** The Functional API: @entrypoint and @task: @entrypoint, @task, futures, plain control flow, Functional vs Graph API, mixing both
+- **16.10** Streaming modes: stream_mode values/updates/messages/custom/debug, token streaming from nodes, custom progress events, multiple stream modes, async streaming, subgraph streaming
+- **16.11** Visualizing and debugging graphs: get_graph().draw_mermaid(), LangSmith traces, state inspection per step, debug stream mode, common wiring errors, LangGraph Studio overview
+- **16.12** Testing graphs: unit testing nodes, fake/mocked models, testing routers, end-to-end graph tests, snapshot of state transitions, deterministic seeds
 
-### [15 · LangGraph Advanced: Persistence, Human-in-the-Loop and Deployment](../03-MODULES/15-langgraph-advanced/README.md)
+### [17 · LangGraph Advanced: Persistence, Human-in-the-Loop and Deployment](../03-MODULES/17-langgraph-advanced/README.md)
 _advanced · 18 h_ · Make graphs durable and production-ready: checkpointers (SQLite, Postgres), thread identity, interrupts for human approval and editing, resuming with Command(resume), time travel (replay and fork), durability modes and idempotent side effects, subgraphs, the long-term Store, streaming to UIs, retries and node caching, and deploying with the LangGraph CLI / Agent Server, LangSmith deployment and Studio.
 
-- **15.01** Checkpointers and threads: checkpointer, thread_id, checkpoint per super-step, InMemorySaver vs SQLite vs Postgres, get_state / get_state_history, checkpoint namespaces
-- **15.02** Production persistence with Postgres: PostgresSaver setup, connection pooling, async checkpointers, schema migrations, retention and cleanup, encryption of checkpoints
-- **15.03** Interrupts and human approval: interrupt(), static vs dynamic interrupts, approval payloads, approve / edit / reject patterns, interrupt inside tools, multiple interrupts
-- **15.04** Resuming with Command(resume): Command(resume=...), node re-execution on resume, resume value mapping, timeouts for pending approvals, resuming from another process, approval audit trail
-- **15.05** Time travel: replay and fork: checkpoint_id, replaying from a checkpoint, update_state, forking a thread, as_node, debugging with history
-- **15.06** Durability modes and idempotent side effects: durability modes (exit/async/sync), at-least-once execution, idempotency keys, tasks wrapping side effects, outbox pattern, replay safety
-- **15.07** Subgraphs and composition: subgraph as node, shared vs different state schemas, state transformation at boundaries, subgraph checkpointing, streaming from subgraphs, reusable graph modules
-- **15.08** Long-term memory with the Store: BaseStore, namespaces, put / get / search, semantic search in store, checkpointer vs store, store backends
-- **15.09** Retries, timeouts and node caching: RetryPolicy, retry_on exceptions, timeouts, CachePolicy / node caching, fallback branches, error state handling
-- **15.10** Streaming to UIs and multi-user threads: streaming over SSE, thread per user/session, resumable streams, interrupt UX, concurrency on one thread, double-texting strategies
-- **15.11** Deployment: LangGraph CLI, Agent Server and LangSmith: langgraph.json, langgraph dev, Agent Server API (assistants, threads, runs), self-hosted vs managed deployment, cron runs and background runs, configuration and secrets
-- **15.12** LangGraph Studio and operational debugging: Studio graph view, editing state in Studio, interrupt debugging, trace correlation, assistant configurations, runbooks for stuck threads
+- **17.01** Checkpointers and threads: checkpointer, thread_id, checkpoint per super-step, InMemorySaver vs SQLite vs Postgres, get_state / get_state_history, checkpoint namespaces
+- **17.02** Production persistence with Postgres: PostgresSaver setup, connection pooling, async checkpointers, schema migrations, retention and cleanup, encryption of checkpoints
+- **17.03** Interrupts and human approval: interrupt(), static vs dynamic interrupts, approval payloads, approve / edit / reject patterns, interrupt inside tools, multiple interrupts
+- **17.04** Resuming with Command(resume): Command(resume=...), node re-execution on resume, resume value mapping, timeouts for pending approvals, resuming from another process, approval audit trail
+- **17.05** Time travel: replay and fork: checkpoint_id, replaying from a checkpoint, update_state, forking a thread, as_node, debugging with history
+- **17.06** Durability modes and idempotent side effects: durability modes (exit/async/sync), at-least-once execution, idempotency keys, tasks wrapping side effects, outbox pattern, replay safety
+- **17.07** Subgraphs and composition: subgraph as node, shared vs different state schemas, state transformation at boundaries, subgraph checkpointing, streaming from subgraphs, reusable graph modules
+- **17.08** Long-term memory with the Store: BaseStore, namespaces, put / get / search, semantic search in store, checkpointer vs store, store backends
+- **17.09** Retries, timeouts and node caching: RetryPolicy, retry_on exceptions, timeouts, CachePolicy / node caching, fallback branches, error state handling
+- **17.10** Streaming to UIs and multi-user threads: streaming over SSE, thread per user/session, resumable streams, interrupt UX, concurrency on one thread, double-texting strategies
+- **17.11** Deployment: LangGraph CLI, Agent Server and LangSmith: langgraph.json, langgraph dev, Agent Server API (assistants, threads, runs), self-hosted vs managed deployment, cron runs and background runs, configuration and secrets
+- **17.12** LangGraph Studio and operational debugging: Studio graph view, editing state in Studio, interrupt debugging, trace correlation, assistant configurations, runbooks for stuck threads
 
-### [16 · Memory, State and Personalization](../03-MODULES/16-memory-state/README.md)
+### [18 · Memory, State and Personalization](../03-MODULES/18-memory-state/README.md)
 _intermediate · 12 h_ · Design agent memory deliberately: short-term conversation state versus long-term memory, trimming and summarization, semantic, episodic and procedural memory, write policies (what to remember, when and why), LangGraph Store, memory services such as Mem0, Zep and Letta, user profiles, consent, forgetting and PII, and evaluating whether memory actually helps.
 
-- **16.01** Memory taxonomy: state, memory and knowledge: short-term (thread) memory, long-term memory, knowledge base vs memory, working memory in context, hot path vs background writes, memory scope (user, team, org)
-- **16.02** Conversation buffers, trimming and summarization: message trimming, token-based windows, running summaries, summary + recent messages, tool message pairing, summarization drift
-- **16.03** Semantic memory: facts and profiles: fact extraction, profile schemas, collection vs profile memory, upserts and conflict resolution, confidence and provenance, memory retrieval by similarity
-- **16.04** Episodic memory: learning from past runs: episode records, few-shot from past successes, outcome labelling, similar-situation retrieval, episode summarization, stale episode pruning
-- **16.05** Procedural memory: updating instructions: self-updating prompts, instruction memory, feedback-driven prompt edits, guardrails on self-modification, versioned instructions, rollback
-- **16.06** Memory write policies: what to remember, explicit vs implicit capture, importance scoring, deduplication, background memory jobs, write rate limits
-- **16.07** LangGraph Store in practice: namespaces per user, semantic search index, store in nodes and tools, store vs checkpointer, Postgres-backed store, memory tools for agents
-- **16.08** Memory services: Mem0, Zep and Letta: managed memory APIs, temporal knowledge graphs, stateful agent runtimes, build vs buy, data residency, lock-in
-- **16.09** Personalization without creepiness: preference application, transparency to users, personalization boundaries, context injection, cold start, A/B testing personalization
-- **16.10** Consent, forgetting and PII: user-visible memory, right to delete, PII detection and redaction, retention policies, encryption at rest, tenant isolation
-- **16.11** Evaluating memory: recall accuracy, contradiction rate, staleness, task success with vs without memory, memory poisoning tests, long-conversation benchmarks
+- **18.01** Memory taxonomy: state, memory and knowledge: short-term (thread) memory, long-term memory, knowledge base vs memory, working memory in context, hot path vs background writes, memory scope (user, team, org)
+- **18.02** Conversation buffers, trimming and summarization: message trimming, token-based windows, running summaries, summary + recent messages, tool message pairing, summarization drift
+- **18.03** Semantic memory: facts and profiles: fact extraction, profile schemas, collection vs profile memory, upserts and conflict resolution, confidence and provenance, memory retrieval by similarity
+- **18.04** Episodic memory: learning from past runs: episode records, few-shot from past successes, outcome labelling, similar-situation retrieval, episode summarization, stale episode pruning
+- **18.05** Procedural memory: updating instructions: self-updating prompts, instruction memory, feedback-driven prompt edits, guardrails on self-modification, versioned instructions, rollback
+- **18.06** Memory write policies: what to remember, explicit vs implicit capture, importance scoring, deduplication, background memory jobs, write rate limits
+- **18.07** LangGraph Store in practice: namespaces per user, semantic search index, store in nodes and tools, store vs checkpointer, Postgres-backed store, memory tools for agents
+- **18.08** Memory services: Mem0, Zep and Letta: managed memory APIs, temporal knowledge graphs, stateful agent runtimes, build vs buy, data residency, lock-in
+- **18.09** Personalization without creepiness: preference application, transparency to users, personalization boundaries, context injection, cold start, A/B testing personalization
+- **18.10** Consent, forgetting and PII: user-visible memory, right to delete, PII detection and redaction, retention policies, encryption at rest, tenant isolation
+- **18.11** Evaluating memory: recall accuracy, contradiction rate, staleness, task success with vs without memory, memory poisoning tests, long-conversation benchmarks
 
-### [17 · Multi-Agent Systems and Deep Agents](../03-MODULES/17-multi-agent-systems/README.md)
+### [19 · Multi-Agent Systems and Deep Agents](../03-MODULES/19-multi-agent-systems/README.md)
 _advanced · 16 h_ · Learn when splitting work across agents helps and how to do it: supervisor, hierarchical teams, handoffs and swarms, agents-as-tools, shared versus isolated context, the deep agents pattern (planning todos, a virtual filesystem and subagents), debate and critique, coordination failures, cost control and evaluating multi-agent systems.
 
-- **17.01** When multi-agent beats single-agent: context isolation, specialization, parallel exploration, token cost multiplier, coordination overhead, single-agent baseline
-- **17.02** Supervisor architecture: supervisor routing, worker agents, task delegation messages, result aggregation, supervisor prompt design, termination by supervisor
-- **17.03** Hierarchical teams: nested supervisors, team subgraphs, escalation paths, span of control, state boundaries between teams, observability of nested runs
-- **17.04** Handoffs and swarms: handoff tools, Command(goto) across agents, active agent tracking, swarm pattern, conversation continuity, handoff loops
-- **17.05** Agents as tools: wrapping an agent as a tool, input/output contracts, caller retains control, nested tracing, timeouts per sub-agent, tool vs handoff trade-off
-- **17.06** Shared vs isolated context: shared message history, private scratchpads, context passing summaries, information loss at boundaries, state schemas per agent, context poisoning
-- **17.07** Deep agents: planning, filesystem and subagents: planning todo tool, virtual filesystem as memory, subagent spawning, detailed system prompts, long-horizon tasks, deepagents package
-- **17.08** Debate, critique and consensus: multi-agent debate, critic agents, judge agents, consensus and voting, diversity of models, diminishing returns
-- **17.09** Coordination failures and safety: infinite handoffs, duplicate work, conflicting actions, responsibility gaps, global budgets, permission scoping per agent
-- **17.10** Cost and latency engineering for multi-agent: per-agent model selection, parallel subagents, caching shared context, early termination, cost attribution per agent, latency critical path
-- **17.11** Evaluating multi-agent systems: end-to-end task success, per-agent metrics, trajectory evaluation, handoff accuracy, baseline comparison, regression suites
+- **19.01** When multi-agent beats single-agent: context isolation, specialization, parallel exploration, token cost multiplier, coordination overhead, single-agent baseline
+- **19.02** Supervisor architecture: supervisor routing, worker agents, task delegation messages, result aggregation, supervisor prompt design, termination by supervisor
+- **19.03** Hierarchical teams: nested supervisors, team subgraphs, escalation paths, span of control, state boundaries between teams, observability of nested runs
+- **19.04** Handoffs and swarms: handoff tools, Command(goto) across agents, active agent tracking, swarm pattern, conversation continuity, handoff loops
+- **19.05** Agents as tools: wrapping an agent as a tool, input/output contracts, caller retains control, nested tracing, timeouts per sub-agent, tool vs handoff trade-off
+- **19.06** Shared vs isolated context: shared message history, private scratchpads, context passing summaries, information loss at boundaries, state schemas per agent, context poisoning
+- **19.07** Deep agents: planning, filesystem and subagents: planning todo tool, virtual filesystem as memory, subagent spawning, detailed system prompts, long-horizon tasks, deepagents package
+- **19.08** Debate, critique and consensus: multi-agent debate, critic agents, judge agents, consensus and voting, diversity of models, diminishing returns
+- **19.09** Coordination failures and safety: infinite handoffs, duplicate work, conflicting actions, responsibility gaps, global budgets, permission scoping per agent
+- **19.10** Cost and latency engineering for multi-agent: per-agent model selection, parallel subagents, caching shared context, early termination, cost attribution per agent, latency critical path
+- **19.11** Evaluating multi-agent systems: end-to-end task success, per-agent metrics, trajectory evaluation, handoff accuracy, baseline comparison, regression suites
 
-### [18 · Agent SDKs Landscape: OpenAI, Google ADK, Pydantic AI and More](../03-MODULES/18-agent-sdks-landscape/README.md)
-_advanced · 16 h_ · Survey and use the major agent SDKs beyond LangChain/LangGraph: the OpenAI Agents SDK (agents, tools, handoffs, guardrails, sessions, tracing) and OpenAI's hosted agent offerings and ChatKit; Google ADK with the Gemini Interactions API and Gemini managed agents (Deep Research, Antigravity); Pydantic AI; CrewAI; Microsoft Agent Framework; LlamaIndex Workflows; and DSPy. Finish with a decision matrix and by porting one agent across three SDKs.
+### [20 · Agent SDKs Landscape: OpenAI, Google ADK, Pydantic AI and More](../03-MODULES/20-agent-sdks-landscape/README.md)
+_advanced · 20 h_ · Survey and use the major agent SDKs beyond LangChain/LangGraph: the OpenAI Agents SDK (agents, tools, handoffs, guardrails, sessions, tracing) and OpenAI's hosted agent offerings and ChatKit; Google ADK with the Gemini Interactions API and Gemini managed agents (Deep Research, Antigravity); Pydantic AI; CrewAI; Microsoft Agent Framework; LlamaIndex Workflows; and DSPy. Finish with a decision matrix and by porting one agent across three SDKs.
 
-- **18.01** How to evaluate an agent SDK: who owns the loop, state and session model, tool definition style, multi-agent primitives, observability hooks, deployment and lock-in
-- **18.02** OpenAI Agents SDK: agents, tools and the runner: Agent, Runner.run / run_sync / streaming, function tools, hosted tools (web search, file search, computer use), Responses API under the hood, structured output_type
-- **18.03** OpenAI Agents SDK: handoffs, guardrails, sessions and tracing: handoffs, input and output guardrails, tripwires, sessions / conversation state, built-in tracing, non-OpenAI models via adapters
-- **18.04** OpenAI hosted agents and ChatKit: hosted agent APIs, ChatKit embeddable UI, AgentKit status and deprecations, managed sandboxes, build vs hosted trade-offs, verifying current docs
-- **18.05** Google ADK fundamentals: LlmAgent, tools and function tools, workflow agents (sequential, parallel, loop), sessions, state and memory services, adk web / adk run, callbacks
-- **18.06** Gemini Interactions API and managed agents: Interactions API, previous_interaction_id server-side state, background execution, Deep Research agent, Antigravity managed agent, store=false and data retention
-- **18.07** Pydantic AI: Agent with typed deps, output types, tools with RunContext, dependency injection, model-agnostic providers, Logfire / OTel instrumentation
-- **18.08** CrewAI: agents with roles and goals, tasks, crews and processes, flows, tools, when role-play abstractions fit
-- **18.09** Microsoft Agent Framework: successor to AutoGen and Semantic Kernel, agents and threads, workflows, multi-agent orchestration patterns, Azure integration, Python and .NET parity
-- **18.10** LlamaIndex Workflows: event-driven workflows, steps and events, context/state, agent workflows, data connectors, RAG-centric strengths
-- **18.11** DSPy: programming, not prompting: signatures, modules, optimizers, metrics, compiled prompts, when optimization beats hand-tuning
-- **18.12** Decision matrix and portable agent design: SDK decision matrix, ports-and-adapters for agents, SDK-independent tools, shared eval suite, migration strategy, avoiding lock-in
+- **20.01** How to evaluate an agent SDK: who owns the loop, state and session model, tool definition style, multi-agent primitives, observability hooks, deployment and lock-in
+- **20.02** OpenAI Agents SDK: agents, tools and the runner: Agent, Runner.run / run_sync / streaming, function tools, hosted tools (web search, file search, computer use), Responses API under the hood, structured output_type
+- **20.03** OpenAI Agents SDK: handoffs, guardrails, sessions and tracing: handoffs, input and output guardrails, tripwires, sessions / conversation state, built-in tracing, non-OpenAI models via adapters
+- **20.04** OpenAI hosted agents and ChatKit: hosted agent APIs, ChatKit embeddable UI, AgentKit status and deprecations, managed sandboxes, build vs hosted trade-offs, verifying current docs
+- **20.05** Google ADK fundamentals: LlmAgent, tools and function tools, workflow agents (sequential, parallel, loop), sessions, state and memory services, adk web / adk run, callbacks
+- **20.06** Gemini Interactions API and managed agents: Interactions API, previous_interaction_id server-side state, background execution, Deep Research agent, Antigravity managed agent, store=false and data retention
+- **20.07** Pydantic AI: Agent with typed deps, output types, tools with RunContext, dependency injection, model-agnostic providers, Logfire / OTel instrumentation
+- **20.08** CrewAI: agents with roles and goals, tasks, crews and processes, flows, tools, when role-play abstractions fit
+- **20.09** Microsoft Agent Framework: successor to AutoGen and Semantic Kernel, agents and threads, workflows, multi-agent orchestration patterns, Azure integration, Python and .NET parity
+- **20.10** LlamaIndex Workflows: event-driven workflows, steps and events, context/state, agent workflows, data connectors, RAG-centric strengths
+- **20.11** DSPy: programming, not prompting: signatures, modules, optimizers, metrics, compiled prompts, when optimization beats hand-tuning
+- **20.12** Decision matrix and portable agent design: SDK decision matrix, ports-and-adapters for agents, SDK-independent tools, shared eval suite, migration strategy, avoiding lock-in
+- **20.13** AWS Strands Agents: model-driven agent loop, @tool decorators, multi-agent patterns in Strands, Bedrock and other model providers, deployment to Bedrock AgentCore
+- **20.14** Lightweight frameworks: Agno, smolagents and Mastra: Agno agents and teams, smolagents code agents, Mastra for TypeScript stacks, framework weight vs control, when no framework is the right answer
+- **20.15** Agent harnesses: driving coding agents programmatically: harness vs framework, Claude Agent SDK and Codex SDK (verify current names), headless coding agents in CI, giving harnesses tools and MCP servers, guardrails and cost limits
 
-## Phase 5: Protocols & Interoperability (advanced, weeks 18-19)
+## Phase 5: Protocols & Interoperability (advanced, weeks 21-22)
 
 MCP servers and clients, A2A, Agent Skills and AGENTS.md.
 
-### [19 · Model Context Protocol (MCP)](../03-MODULES/19-mcp/README.md)
+### [21 · Model Context Protocol (MCP)](../03-MODULES/21-mcp/README.md)
 _advanced · 18 h_ · Learn MCP as of the 2026-07-28 specification: hosts, clients and servers; the stateless core with per-request capability negotiation; tools, resources and prompts; elicitation; stdio and streamable HTTP transports; building servers with the Python SDK / FastMCP and building clients; connecting MCP to LangGraph, OpenAI and Gemini agents; authorization with OAuth; extensions such as Tasks, MCP Apps and Skills over MCP; security threats like tool poisoning and confused deputy; registries; and testing with MCP Inspector.
 
-- **19.01** Why MCP exists and its architecture: N x M integration problem, host, client, server, JSON-RPC 2.0, LSP analogy
-- **19.02** The stateless core and capability negotiation: self-contained requests, per-request version and capabilities, removal of initialize handshake/sessions, error reporting, progress and cancellation, spec versioning
-- **19.03** Server features: tools, resources and prompts: tools and input schemas, tool annotations (untrusted), resources and URIs, resource templates, prompts, choosing the right primitive
-- **19.04** Building a server with the Python SDK / FastMCP: FastMCP server, @tool / @resource / @prompt decorators, typed parameters, structured tool output, context object, logging
-- **19.05** Transports: stdio and streamable HTTP: stdio for local servers, streamable HTTP for remote servers, server-sent streaming responses, deployment behind a reverse proxy, statelessness and horizontal scaling, choosing a transport
-- **19.06** Client features: elicitation: elicitation requests, requesting user input mid-tool, schemas for elicited data, user consent, URL-based flows, fallback when unsupported
-- **19.07** Building MCP clients: client session lifecycle, listing tools/resources/prompts, calling tools, handling elicitation, multiple servers, timeouts and retries
-- **19.08** Connecting MCP to agents: LangGraph, OpenAI and Gemini: langchain-mcp-adapters, MCP in OpenAI Agents SDK, remote MCP tools in provider APIs, tool filtering, mapping MCP schemas to function calling, provider support limits
-- **19.09** Authorization and OAuth for remote servers: OAuth 2.1 flows, protected resource metadata, token audience validation, scopes and least privilege, per-user authorization, secret handling
-- **19.10** Extensions: Tasks, MCP Apps and Skills over MCP: opt-in extensions, Tasks for long-running operations, polling and durable handles, MCP Apps interactive UI, Skills over MCP, extension negotiation
-- **19.11** MCP security: threats and mitigations: tool poisoning, prompt injection via tool results, confused deputy, rug-pull server updates, token passthrough risks, sandboxing and allowlists
-- **19.12** Testing, debugging and registries: MCP Inspector, contract tests for tools, protocol-level logging, versioning servers, MCP registries and discovery, publishing a server
+- **21.01** Why MCP exists and its architecture: N x M integration problem, host, client, server, JSON-RPC 2.0, LSP analogy
+- **21.02** The stateless core and capability negotiation: self-contained requests, per-request version and capabilities, removal of initialize handshake/sessions, error reporting, progress and cancellation, spec versioning
+- **21.03** Server features: tools, resources and prompts: tools and input schemas, tool annotations (untrusted), resources and URIs, resource templates, prompts, choosing the right primitive
+- **21.04** Building a server with the Python SDK / FastMCP: FastMCP server, @tool / @resource / @prompt decorators, typed parameters, structured tool output, context object, logging
+- **21.05** Transports: stdio and streamable HTTP: stdio for local servers, streamable HTTP for remote servers, server-sent streaming responses, deployment behind a reverse proxy, statelessness and horizontal scaling, choosing a transport
+- **21.06** Client features: elicitation: elicitation requests, requesting user input mid-tool, schemas for elicited data, user consent, URL-based flows, fallback when unsupported
+- **21.07** Building MCP clients: client session lifecycle, listing tools/resources/prompts, calling tools, handling elicitation, multiple servers, timeouts and retries
+- **21.08** Connecting MCP to agents: LangGraph, OpenAI and Gemini: langchain-mcp-adapters, MCP in OpenAI Agents SDK, remote MCP tools in provider APIs, tool filtering, mapping MCP schemas to function calling, provider support limits
+- **21.09** Authorization and OAuth for remote servers: OAuth 2.1 flows, protected resource metadata, token audience validation, scopes and least privilege, per-user authorization, secret handling
+- **21.10** Extensions: Tasks, MCP Apps and Skills over MCP: opt-in extensions, Tasks for long-running operations, polling and durable handles, MCP Apps interactive UI, Skills over MCP, extension negotiation
+- **21.11** MCP security: threats and mitigations: tool poisoning, prompt injection via tool results, confused deputy, rug-pull server updates, token passthrough risks, sandboxing and allowlists
+- **21.12** Testing, debugging and registries: MCP Inspector, contract tests for tools, protocol-level logging, versioning servers, MCP registries and discovery, publishing a server
 
-### [20 · A2A and Agent Interoperability Standards](../03-MODULES/20-a2a-interoperability/README.md)
+### [22 · A2A and Agent Interoperability Standards](../03-MODULES/22-a2a-interoperability/README.md)
 _advanced · 12 h_ · Learn how independent agents talk to each other with the Agent2Agent (A2A) protocol v1.0: agent cards and discovery, tasks, messages, parts and artifacts, streaming and push notifications, authentication, and how A2A complements MCP. Build an A2A server and client in Python, connect agents built on different frameworks, and learn adjacent standards such as Agent Skills and AGENTS.md and the open governance under the Linux Foundation.
 
-- **20.01** The interoperability problem and A2A's role: opaque agents, agent-to-agent delegation, A2A vs MCP, A2A vs in-process multi-agent, protocol layering, enterprise agent mesh
-- **20.02** Agent cards and discovery: agent card, well-known URL discovery, skills declared in cards, capabilities flags, security schemes in cards, card versioning
-- **20.03** Tasks, messages, parts and artifacts: task lifecycle states, messages and roles, text/file/data parts, artifacts, context IDs, input-required state
-- **20.04** Streaming and push notifications: streaming responses, task status updates, artifact updates, push notification webhooks, long-running tasks, reconnection
-- **20.05** Building an A2A server in Python: a2a-sdk server components, agent executor, task store, wrapping a LangGraph agent, error mapping, hosting with ASGI
-- **20.06** Building an A2A client and delegating work: client from agent card, sending messages, polling vs streaming, handling input-required, timeouts and retries, A2A agent as a tool
-- **20.07** Cross-framework interoperability: ADK agents over A2A, LangGraph agents over A2A, OpenAI Agents SDK as client, schema mismatches, capability negotiation, interop testing
-- **20.08** Authentication, authorization and trust: security schemes, OAuth / API keys / mTLS, per-skill authorization, delegated identity, trust boundaries between agents, audit trails
-- **20.09** A2A security threats: malicious agent cards, prompt injection across agents, data exfiltration via artifacts, impersonation, rate limiting and abuse, content validation
-- **20.10** Agent Skills and AGENTS.md: Agent Skills format, SKILL.md structure, progressive disclosure, AGENTS.md for repos, skills vs tools vs MCP, portability across agents
-- **20.11** Standards governance and the ecosystem: Linux Foundation A2A project, Agentic AI Foundation, spec evolution, SDK maturity, vendor adoption, tracking breaking changes
+- **22.01** The interoperability problem and A2A's role: opaque agents, agent-to-agent delegation, A2A vs MCP, A2A vs in-process multi-agent, protocol layering, enterprise agent mesh
+- **22.02** Agent cards and discovery: agent card, well-known URL discovery, skills declared in cards, capabilities flags, security schemes in cards, card versioning
+- **22.03** Tasks, messages, parts and artifacts: task lifecycle states, messages and roles, text/file/data parts, artifacts, context IDs, input-required state
+- **22.04** Streaming and push notifications: streaming responses, task status updates, artifact updates, push notification webhooks, long-running tasks, reconnection
+- **22.05** Building an A2A server in Python: a2a-sdk server components, agent executor, task store, wrapping a LangGraph agent, error mapping, hosting with ASGI
+- **22.06** Building an A2A client and delegating work: client from agent card, sending messages, polling vs streaming, handling input-required, timeouts and retries, A2A agent as a tool
+- **22.07** Cross-framework interoperability: ADK agents over A2A, LangGraph agents over A2A, OpenAI Agents SDK as client, schema mismatches, capability negotiation, interop testing
+- **22.08** Authentication, authorization and trust: security schemes, OAuth / API keys / mTLS, per-skill authorization, delegated identity, trust boundaries between agents, audit trails
+- **22.09** A2A security threats: malicious agent cards, prompt injection across agents, data exfiltration via artifacts, impersonation, rate limiting and abuse, content validation
+- **22.10** Agent Skills and AGENTS.md: Agent Skills format, SKILL.md structure, progressive disclosure, AGENTS.md for repos, skills vs tools vs MCP, portability across agents
+- **22.11** Standards governance and the ecosystem: Linux Foundation A2A project, Agentic AI Foundation, spec evolution, SDK maturity, vendor adoption, tracking breaking changes
 
-## Phase 6: Automation & Personal Agents (advanced, weeks 20-23)
+## Phase 6: Automation & Personal Agents (advanced, weeks 23-26)
 
 n8n, Python schedulers and durable workflows, browser/computer-use agents and personal assistants wired to real accounts.
 
-### [21 · Workflow Automation with n8n](../03-MODULES/21-n8n-workflow-automation/README.md)
+### [23 · Workflow Automation with n8n](../03-MODULES/23-n8n-workflow-automation/README.md)
 _intermediate · 14 h_ · Use n8n 2.x as a visual automation layer around your Python services: self-hosting with Docker, nodes, triggers and expressions, webhooks and schedules, credentials, the AI Agent node with tools and memory, native MCP connections for agents, Python code nodes and tools, calling your FastAPI services, error workflows, retries and idempotency, sub-workflows, queue mode and scaling, and versioning workflows as JSON in Git. Learn when n8n is the right tool and when Python-native automation is better.
 
-- **21.01** n8n concepts and self-hosting with Docker: workflows, nodes and executions, self-host vs cloud, docker compose setup, persistent volumes, encryption key, upgrading safely
-- **21.02** Nodes, items and expressions: items data model, expressions, data mapping, Set / IF / Switch / Merge nodes, pinned data for testing, binary data
-- **21.03** Triggers: webhooks, schedules and app events: Webhook node, test vs production URLs, Schedule trigger / cron, app triggers, webhook authentication, responding to webhooks
-- **21.04** Credentials and secrets: credential types, OAuth2 credentials, credential sharing and scope, environment variables, external secrets, least privilege
-- **21.05** LLM steps and the AI Agent node: chat model sub-nodes, AI Agent node, tool sub-nodes, memory sub-nodes, structured output parser, system prompts in n8n
-- **21.06** MCP and custom tools for n8n agents: connecting agents to MCP servers, MCP client tool, exposing workflows as MCP tools, HTTP Request tool, workflow-as-tool, tool descriptions
-- **21.07** Code nodes: JavaScript and Python: Code node, Python code node / tool, item iteration in code, sandbox limits, when to move code to a service, testing code nodes
-- **21.08** Calling your Python services: HTTP Request node, service authentication, contract-first APIs, timeouts, async callbacks, n8n as orchestrator, Python as logic
-- **21.09** Error handling, retries and idempotency: retry on fail, continue on fail, error workflows / Error Trigger, idempotency keys, dead-letter handling, alerting
-- **21.10** Sub-workflows, approvals and human-in-the-loop: Execute Workflow node, reusable sub-workflows, Wait node, approval via chat or form, resume webhooks, timeouts on approvals
-- **21.11** Scaling: queue mode and operations: queue mode with Redis, workers, execution data pruning, concurrency limits, monitoring executions, backups
-- **21.12** Versioning workflows as code: export/import JSON, workflows in Git, credential-free exports, environments (dev/prod), reviewing workflow diffs, n8n CLI
-- **21.13** n8n vs Python-native automation: visual vs code trade-offs, testability, team skills, cost and hosting, hybrid architectures, migration paths
+- **23.01** n8n concepts and self-hosting with Docker: workflows, nodes and executions, self-host vs cloud, docker compose setup, persistent volumes, encryption key, upgrading safely
+- **23.02** Nodes, items and expressions: items data model, expressions, data mapping, Set / IF / Switch / Merge nodes, pinned data for testing, binary data
+- **23.03** Triggers: webhooks, schedules and app events: Webhook node, test vs production URLs, Schedule trigger / cron, app triggers, webhook authentication, responding to webhooks
+- **23.04** Credentials and secrets: credential types, OAuth2 credentials, credential sharing and scope, environment variables, external secrets, least privilege
+- **23.05** LLM steps and the AI Agent node: chat model sub-nodes, AI Agent node, tool sub-nodes, memory sub-nodes, structured output parser, system prompts in n8n
+- **23.06** MCP and custom tools for n8n agents: connecting agents to MCP servers, MCP client tool, exposing workflows as MCP tools, HTTP Request tool, workflow-as-tool, tool descriptions
+- **23.07** Code nodes: JavaScript and Python: Code node, Python code node / tool, item iteration in code, sandbox limits, when to move code to a service, testing code nodes
+- **23.08** Calling your Python services: HTTP Request node, service authentication, contract-first APIs, timeouts, async callbacks, n8n as orchestrator, Python as logic
+- **23.09** Error handling, retries and idempotency: retry on fail, continue on fail, error workflows / Error Trigger, idempotency keys, dead-letter handling, alerting
+- **23.10** Sub-workflows, approvals and human-in-the-loop: Execute Workflow node, reusable sub-workflows, Wait node, approval via chat or form, resume webhooks, timeouts on approvals
+- **23.11** Scaling: queue mode and operations: queue mode with Redis, workers, execution data pruning, concurrency limits, monitoring executions, backups
+- **23.12** Versioning workflows as code: export/import JSON, workflows in Git, credential-free exports, environments (dev/prod), reviewing workflow diffs, n8n CLI
+- **23.13** n8n vs Python-native automation: visual vs code trade-offs, testability, team skills, cost and hosting, hybrid architectures, migration paths
 
-### [22 · Python Automation & Durable Workflows](../03-MODULES/22-python-automation-durable-workflows/README.md)
+### [24 · Python Automation & Durable Workflows](../03-MODULES/24-python-automation-durable-workflows/README.md)
 _advanced · 18 h_ · Build automations in plain Python that run on schedules, react to events, survive crashes and never do the same side effect twice. Covers schedulers, task queues, webhooks, idempotency, dead-letter queues and durable execution engines (Temporal, DBOS, Inngest, Prefect), plus provider background-execution APIs for long-running agent jobs.
 
-- **22.01** Automation mental model: triggers, jobs, side effects: trigger types (time, event, manual), job vs task vs workflow, side effect vs pure computation, at-most-once vs at-least-once vs exactly-once, failure domains
-- **22.02** Scheduling: cron, systemd timers and APScheduler: cron expressions, timezones and DST, APScheduler triggers (cron, interval, date), job stores, misfire grace time, max_instances / overlap prevention
-- **22.03** Task queues: Celery, RQ and arq: broker vs result backend, producers and workers, acks_late and visibility timeout, task routing and priorities, concurrency models (prefork, async), arq for asyncio
-- **22.04** Event-driven design and webhooks: webhook receivers, signature verification (HMAC), acknowledge fast, process async, event envelopes and schemas, replay and ordering, pub/sub vs queue
-- **22.05** Idempotency keys and deduplication: idempotency key design, dedupe store (Redis SETNX / DB unique constraint), natural vs synthetic keys, TTL windows, idempotent external APIs, outbox pattern
-- **22.06** Retries, backoff and dead-letter queues: transient vs permanent errors, exponential backoff with jitter, retry budgets, poison messages, dead-letter queue (DLQ), manual replay
-- **22.07** Durable execution concepts: workflow vs activity, event history and replay, determinism constraints, durable timers, signals and queries, checkpointing vs durable execution
-- **22.08** Temporal for AI agents (Python SDK): workers and task queues, @workflow.defn / @activity.defn, activity retries and timeouts, signals for human approval, LLM calls as activities, OpenAI Agents SDK integration with Temporal (verify current docs)
-- **22.09** Alternatives: DBOS, Inngest and Prefect: DBOS (Postgres-backed durable functions), Inngest (event-driven step functions), Prefect (flows, tasks, deployments), operational footprint, pricing/hosting model, lock-in trade-offs
-- **22.10** Long-running agent jobs and provider background execution: background / async model calls (OpenAI background mode, Gemini background=true — verify), polling vs webhooks, job handles and status, cancellation, storing results, timeouts and cost caps
-- **22.11** Observability and operations for jobs: structured job logs, run IDs and correlation IDs, metrics: success rate, latency, queue depth, alerting on stuck jobs, Flower / Temporal UI, runbooks
-- **22.12** Choosing the right engine: n8n vs Python vs durable workflows: decision matrix, complexity vs reliability, team skills, hybrid: n8n trigger + Python worker, migration paths, cost of operations
+- **24.01** Automation mental model: triggers, jobs, side effects: trigger types (time, event, manual), job vs task vs workflow, side effect vs pure computation, at-most-once vs at-least-once vs exactly-once, failure domains
+- **24.02** Scheduling: cron, systemd timers and APScheduler: cron expressions, timezones and DST, APScheduler triggers (cron, interval, date), job stores, misfire grace time, max_instances / overlap prevention
+- **24.03** Task queues: Celery, RQ and arq: broker vs result backend, producers and workers, acks_late and visibility timeout, task routing and priorities, concurrency models (prefork, async), arq for asyncio
+- **24.04** Event-driven design and webhooks: webhook receivers, signature verification (HMAC), acknowledge fast, process async, event envelopes and schemas, replay and ordering, pub/sub vs queue
+- **24.05** Idempotency keys and deduplication: idempotency key design, dedupe store (Redis SETNX / DB unique constraint), natural vs synthetic keys, TTL windows, idempotent external APIs, outbox pattern
+- **24.06** Retries, backoff and dead-letter queues: transient vs permanent errors, exponential backoff with jitter, retry budgets, poison messages, dead-letter queue (DLQ), manual replay
+- **24.07** Durable execution concepts: workflow vs activity, event history and replay, determinism constraints, durable timers, signals and queries, checkpointing vs durable execution
+- **24.08** Temporal for AI agents (Python SDK): workers and task queues, @workflow.defn / @activity.defn, activity retries and timeouts, signals for human approval, LLM calls as activities, OpenAI Agents SDK integration with Temporal (verify current docs)
+- **24.09** Alternatives: DBOS, Inngest and Prefect: DBOS (Postgres-backed durable functions), Inngest (event-driven step functions), Prefect (flows, tasks, deployments), operational footprint, pricing/hosting model, lock-in trade-offs
+- **24.10** Long-running agent jobs and provider background execution: background / async model calls (OpenAI background mode, Gemini background=true — verify), polling vs webhooks, job handles and status, cancellation, storing results, timeouts and cost caps
+- **24.11** Observability and operations for jobs: structured job logs, run IDs and correlation IDs, metrics: success rate, latency, queue depth, alerting on stuck jobs, Flower / Temporal UI, runbooks
+- **24.12** Choosing the right engine: n8n vs Python vs durable workflows: decision matrix, complexity vs reliability, team skills, hybrid: n8n trigger + Python worker, migration paths, cost of operations
 
-### [23 · Browser & Computer-Use Agents](../03-MODULES/23-browser-computer-use-agents/README.md)
+### [25 · Browser & Computer-Use Agents](../03-MODULES/25-browser-computer-use-agents/README.md)
 _advanced · 16 h_ · Agents that operate websites and desktop UIs: scripted Playwright automation first, then DOM-based and vision-based agents, Playwright MCP, the browser-use library and provider computer-use tools from OpenAI and Gemini. Covers auth and sessions, reliability, sandboxes, ethics and the safety rails that stop an agent from buying, sending or deleting things without consent.
 
-- **23.01** When to automate a UI (and when not to): API-first principle, RPA vs agentic browsing, cost and latency of UI agents, brittleness, ToS and legal limits
-- **23.02** Playwright fundamentals: browser, context, page, locators (role, text, test id), auto-waiting, assertions, async API, tracing and codegen
-- **23.03** Auth, sessions and secrets for browser automation: storage_state reuse, cookies and tokens, MFA handling patterns, secret injection (never in prompts), per-task browser contexts, session expiry
-- **23.04** DOM-based vs vision-based agents: accessibility tree snapshots, element indexing, screenshot + coordinates, set-of-marks prompting, hybrid approaches, token cost per step
-- **23.05** Building a minimal browser agent from scratch: observe-think-act loop, action schema (click, type, navigate, scroll), step budget, page state summarization, stop conditions
-- **23.06** Playwright MCP and browser-use: Playwright MCP server tools, connecting an MCP browser to an agent, browser-use Agent and controller, custom actions, model selection for browsing
-- **23.07** Provider computer-use tools (OpenAI and Gemini): computer use tool loop (screenshot → action → screenshot), action types and safety checks, OpenAI Responses API computer tool (verify current model support), Gemini computer use tool (verify current model support), pending safety acknowledgements, environment adapters
-- **23.08** Sandboxes and isolation: Docker browser containers, ephemeral VMs, managed browser/sandbox services, network egress allowlists, file system isolation, kill switches
-- **23.09** Reliability: waits, retries and verification: explicit post-conditions, verify-after-act, idempotent UI actions, retry with fresh observation, loop and stuck detection, screenshots as evidence
-- **23.10** Safety: confirmation gates and prompt injection from pages: irreversible-action classification (buy, send, delete, submit), human confirmation step, indirect prompt injection via page content, domain allowlists, credential exfiltration risks, audit trail
-- **23.11** Scraping ethics, robots.txt and rate limiting: robots.txt, terms of service, rate limiting and politeness, personal data in scraped content, caching, identifying user agents
-- **23.12** Evaluating web agents: task suites with ground truth, success rate and steps-to-success, cost and latency per task, failure taxonomy, replayable traces, regression runs
+- **25.01** When to automate a UI (and when not to): API-first principle, RPA vs agentic browsing, cost and latency of UI agents, brittleness, ToS and legal limits
+- **25.02** Playwright fundamentals: browser, context, page, locators (role, text, test id), auto-waiting, assertions, async API, tracing and codegen
+- **25.03** Auth, sessions and secrets for browser automation: storage_state reuse, cookies and tokens, MFA handling patterns, secret injection (never in prompts), per-task browser contexts, session expiry
+- **25.04** DOM-based vs vision-based agents: accessibility tree snapshots, element indexing, screenshot + coordinates, set-of-marks prompting, hybrid approaches, token cost per step
+- **25.05** Building a minimal browser agent from scratch: observe-think-act loop, action schema (click, type, navigate, scroll), step budget, page state summarization, stop conditions
+- **25.06** Playwright MCP and browser-use: Playwright MCP server tools, connecting an MCP browser to an agent, browser-use Agent and controller, custom actions, model selection for browsing
+- **25.07** Provider computer-use tools (OpenAI and Gemini): computer use tool loop (screenshot → action → screenshot), action types and safety checks, OpenAI Responses API computer tool (verify current model support), Gemini computer use tool (verify current model support), pending safety acknowledgements, environment adapters
+- **25.08** Sandboxes and isolation: Docker browser containers, ephemeral VMs, managed browser/sandbox services, network egress allowlists, file system isolation, kill switches
+- **25.09** Reliability: waits, retries and verification: explicit post-conditions, verify-after-act, idempotent UI actions, retry with fresh observation, loop and stuck detection, screenshots as evidence
+- **25.10** Safety: confirmation gates and prompt injection from pages: irreversible-action classification (buy, send, delete, submit), human confirmation step, indirect prompt injection via page content, domain allowlists, credential exfiltration risks, audit trail
+- **25.11** Scraping ethics, robots.txt and rate limiting: robots.txt, terms of service, rate limiting and politeness, personal data in scraped content, caching, identifying user agents
+- **25.12** Evaluating web agents: task suites with ground truth, success rate and steps-to-success, cost and latency per task, failure taxonomy, replayable traces, regression runs
 
-### [24 · Personal Agents & Integrations](../03-MODULES/24-personal-agents-integrations/README.md)
+### [26 · Personal Agents & Integrations](../03-MODULES/26-personal-agents-integrations/README.md)
 _advanced · 20 h_ · Design and build your own always-on personal agent: OAuth2 against Google and Microsoft APIs, Gmail/Calendar/Drive, Slack and Telegram bots, Notion and GitHub APIs, notifications, daily briefs, inbox triage and a personal knowledge base. Emphasizes least-privilege scopes, local-first privacy and running reliably 24/7.
 
-- **24.01** Personal agent architecture: channels (chat, voice, email), perception: connectors and webhooks, memory: profile, episodic, knowledge base, action tools with permission tiers, scheduler, approval inbox
-- **24.02** OAuth2 for personal and workspace APIs: authorization code flow with PKCE, access vs refresh tokens, scopes and consent screens, token storage and rotation, service accounts vs user consent, revocation
-- **24.03** Least privilege and permission scopes: read-only vs write scopes, per-tool scope mapping, capability tiers (auto, confirm, forbidden), scope creep, auditing granted scopes
-- **24.04** Email: Gmail / Outlook tools and inbox triage: message listing and search queries, thread vs message, labels/categories, drafts vs send, classification and priority scoring, summaries with links
-- **24.05** Calendar and scheduling tools: events, attendees, time zones, free/busy queries, conflict detection, natural-language time parsing, proposing vs booking, recurring events
-- **24.06** Files and knowledge: Drive, Notion and a personal knowledge base: file search and export, Notion databases and pages, incremental sync, personal RAG index, source links and freshness, privacy filtering
-- **24.07** Chat interfaces: Telegram and Slack bots: bot tokens and webhooks vs polling, message handlers, interactive buttons for approval, threading, user allowlists, rate limits
-- **24.08** Developer integrations: GitHub and task systems: GitHub REST vs GraphQL, issues, PRs, notifications, fine-grained personal access tokens, task capture from chat, MCP servers for GitHub/Notion
-- **24.09** Daily briefs and proactive notifications: scheduled agents, brief composition (calendar + email + tasks + news), notification channels, quiet hours, deduping alerts, personalization from memory
-- **24.10** Local-first privacy and data ownership: what leaves your machine, provider data retention settings, local models for sensitive steps, encryption at rest, redaction before LLM calls, data deletion
-- **24.11** Running 24/7: home server or cloud VM: process supervision (systemd, Docker restart policies), secrets on the host, backups of memory and tokens, health checks and uptime alerts, remote access (VPN/Tailscale-style), update strategy
-- **24.12** Hardening and evaluating your personal agent: approval coverage tests, prompt injection via emails/docs, usefulness metrics, weekly review loop, cost tracking, kill switch
+- **26.01** Personal agent architecture: channels (chat, voice, email), perception: connectors and webhooks, memory: profile, episodic, knowledge base, action tools with permission tiers, scheduler, approval inbox
+- **26.02** OAuth2 for personal and workspace APIs: authorization code flow with PKCE, access vs refresh tokens, scopes and consent screens, token storage and rotation, service accounts vs user consent, revocation
+- **26.03** Least privilege and permission scopes: read-only vs write scopes, per-tool scope mapping, capability tiers (auto, confirm, forbidden), scope creep, auditing granted scopes
+- **26.04** Email: Gmail / Outlook tools and inbox triage: message listing and search queries, thread vs message, labels/categories, drafts vs send, classification and priority scoring, summaries with links
+- **26.05** Calendar and scheduling tools: events, attendees, time zones, free/busy queries, conflict detection, natural-language time parsing, proposing vs booking, recurring events
+- **26.06** Files and knowledge: Drive, Notion and a personal knowledge base: file search and export, Notion databases and pages, incremental sync, personal RAG index, source links and freshness, privacy filtering
+- **26.07** Chat interfaces: Telegram and Slack bots: bot tokens and webhooks vs polling, message handlers, interactive buttons for approval, threading, user allowlists, rate limits
+- **26.08** Developer integrations: GitHub and task systems: GitHub REST vs GraphQL, issues, PRs, notifications, fine-grained personal access tokens, task capture from chat, MCP servers for GitHub/Notion
+- **26.09** Daily briefs and proactive notifications: scheduled agents, brief composition (calendar + email + tasks + news), push channels: Pushover, ntfy, Telegram, notification channels, quiet hours, deduping alerts, personalization from memory
+- **26.10** Local-first privacy and data ownership: what leaves your machine, provider data retention settings, local models for sensitive steps, encryption at rest, redaction before LLM calls, data deletion
+- **26.11** Running 24/7: home server or cloud VM: process supervision (systemd, Docker restart policies), secrets on the host, backups of memory and tokens, health checks and uptime alerts, remote access (VPN/Tailscale-style), update strategy
+- **26.12** Hardening and evaluating your personal agent: approval coverage tests, prompt injection via emails/docs, usefulness metrics, weekly review loop, cost tracking, kill switch
+- **26.13** Ambient agents: event-driven assistants that act in the background: ambient vs chat-triggered agents, event sources (new email, calendar change, webhook), notify / question / review interaction patterns, agent inbox for approvals, learning from human edits
 
-## Phase 7: Multimodal & Voice (advanced, weeks 24-25)
+## Phase 7: Multimodal & Voice (advanced, weeks 27-28)
 
 Vision, documents, audio, image generation and real-time voice agents.
 
-### [25 · Multimodal AI: Vision, Documents, Audio & Video](../03-MODULES/25-multimodal/README.md)
+### [27 · Multimodal AI: Vision, Documents, Audio & Video](../03-MODULES/27-multimodal/README.md)
 _advanced · 16 h_ · Work with images, PDFs, audio and video as first-class inputs and outputs: native vision vs OCR, document understanding, transcription, video understanding, image generation and editing, multimodal embeddings and structured extraction from media, with attention to media resolution, token cost and safety.
 
-- **25.01** How multimodal models see and hear: image patches/tokens, audio and video tokenization, context cost per modality, native multimodal vs pipeline, modality limits per model
-- **25.02** Image understanding: inline bytes vs URLs vs file uploads, media resolution / detail settings, multi-image prompts, grounding and bounding boxes, chart and screenshot reading
-- **25.03** Document and PDF understanding: native PDF input, layout and table extraction, OCR vs native vision trade-offs, page chunking for long docs, Docling-style parsing, citations to page numbers
-- **25.04** Multimodal structured extraction: Pydantic schemas for media, field-level confidence, validation and repair loops, human review queue, batch processing
-- **25.05** Audio understanding and transcription: speech-to-text models, diarization, timestamps, language detection, audio Q&A vs transcription, chunking long audio
-- **25.06** Video understanding: frame sampling, video via Files API, timestamp-referenced answers, screen-recording analysis, cost control for long videos
-- **25.07** Image generation and editing: text-to-image, instruction-based editing, reference images and consistency, Gemini image models (Nano Banana family — verify) and OpenAI image models, provenance/watermarks, content policies
-- **25.08** Multimodal embeddings and retrieval: shared embedding spaces, image/text cross-retrieval, multimodal embedding models (verify current IDs), indexing images and PDFs, hybrid with captions
-- **25.09** Multimodal RAG: page-image retrieval, caption + image dual indexing, figure and table grounding, answer with image citations, evaluation of multimodal RAG
-- **25.10** Cost, latency and preprocessing: resizing and cropping, media resolution knobs, caching uploaded files, batch APIs for media, when to downsample audio/video
-- **25.11** Safety and privacy for media: PII in screenshots (names, emails, serials), redaction/blurring, prompt injection inside images, generated-content policies, consent for recordings
+- **27.01** How multimodal models see and hear: image patches/tokens, audio and video tokenization, context cost per modality, native multimodal vs pipeline, modality limits per model
+- **27.02** Image understanding: inline bytes vs URLs vs file uploads, media resolution / detail settings, multi-image prompts, grounding and bounding boxes, chart and screenshot reading
+- **27.03** Document and PDF understanding: native PDF input, layout and table extraction, OCR vs native vision trade-offs, page chunking for long docs, Docling-style parsing, citations to page numbers
+- **27.04** Multimodal structured extraction: Pydantic schemas for media, field-level confidence, validation and repair loops, human review queue, batch processing
+- **27.05** Audio understanding and transcription: speech-to-text models, diarization, timestamps, language detection, audio Q&A vs transcription, chunking long audio
+- **27.06** Video understanding: frame sampling, video via Files API, timestamp-referenced answers, screen-recording analysis, cost control for long videos
+- **27.07** Image generation and editing: text-to-image, instruction-based editing, reference images and consistency, Gemini image models (Nano Banana family — verify) and OpenAI image models, provenance/watermarks, content policies
+- **27.08** Multimodal embeddings and retrieval: shared embedding spaces, image/text cross-retrieval, multimodal embedding models (verify current IDs), indexing images and PDFs, hybrid with captions
+- **27.09** Multimodal RAG: page-image retrieval, caption + image dual indexing, figure and table grounding, answer with image citations, evaluation of multimodal RAG
+- **27.10** Cost, latency and preprocessing: resizing and cropping, media resolution knobs, caching uploaded files, batch APIs for media, when to downsample audio/video
+- **27.11** Safety and privacy for media: PII in screenshots (names, emails, serials), redaction/blurring, prompt injection inside images, generated-content policies, consent for recordings
 
-### [26 · Voice Agents & Realtime Systems](../03-MODULES/26-voice-agents/README.md)
+### [28 · Voice Agents & Realtime Systems](../03-MODULES/28-voice-agents/README.md)
 _advanced · 24 h_ · Build voice-first assistants: audio fundamentals, cascaded STT→LLM→TTS vs speech-to-speech models, OpenAI Realtime API and Gemini Live API, voice activity detection and turn-taking, barge-in and cancellation, WebRTC vs WebSocket transports, LiveKit Agents and Pipecat, tool calls in voice, latency budgets, telephony and voice UX evaluation.
 
-- **26.01** Audio fundamentals for engineers: PCM and sample formats (int16, float32), sample rate (16k, 24k, 48k), channels and frames, codecs (Opus, μ-law), resampling, buffers and jitter
-- **26.02** Voice architectures: cascade vs speech-to-speech: STT → LLM → TTS cascade, native speech-to-speech models, half-duplex vs full-duplex, control vs naturalness trade-off, cost per minute
-- **26.03** Push-to-talk baseline (cascaded): record → transcribe → respond → speak, streaming STT, streaming TTS, sentence chunking for TTS, time-to-first-audio
-- **26.04** VAD, turn detection and endpointing: energy vs model-based VAD, silence thresholds, semantic turn detection, server VAD vs client VAD, false endpoints, tuning for accents/noise
-- **26.05** Barge-in, interruption and cancellation: detecting user speech during playback, cancelling LLM generation and TTS, truncating conversation state to what was heard, echo cancellation, asyncio task cancellation
-- **26.06** OpenAI Realtime API: session configuration, WebRTC vs WebSocket connection, input/output audio events, server VAD settings, function calling in realtime sessions, ephemeral client keys
-- **26.07** Gemini Live API: Live sessions and models (verify current IDs), audio/video streaming input, tool use in Live, session management and resumption, ephemeral tokens, transcription of input/output
-- **26.08** Transports: WebRTC, WebSockets and telephony: WebRTC media vs data channels, WebSocket audio streaming, NAT/TURN basics, SIP and PSTN bridges, browser vs native clients, network jitter
-- **26.09** Frameworks: LiveKit Agents and Pipecat: rooms, participants, tracks (LiveKit), agent sessions and plugins, Pipecat pipelines and frames, swappable STT/LLM/TTS providers, turn-detection plugins, deployment workers
-- **26.10** Tools, confirmations and LangGraph behind a voice front-end: filler speech during tool calls, spoken confirmations for risky actions, voice-friendly tool results, delegating to a LangGraph backend, timeouts and graceful errors
-- **26.11** Latency budgets and performance: end-to-end latency breakdown, time-to-first-token / first-audio, regional endpoints, model size vs latency, pre-warming and connection reuse, measurement tooling
-- **26.12** Voice UX, safety and evaluation: persona and speaking style, handling silence and misrecognition, voice spoofing and consent, PII in audio, scripted conversation tests, MOS-style subjective ratings
+- **28.01** Audio fundamentals for engineers: PCM and sample formats (int16, float32), sample rate (16k, 24k, 48k), channels and frames, codecs (Opus, μ-law), resampling, buffers and jitter
+- **28.02** Voice architectures: cascade vs speech-to-speech: STT → LLM → TTS cascade, native speech-to-speech models, half-duplex vs full-duplex, control vs naturalness trade-off, cost per minute
+- **28.03** Push-to-talk baseline (cascaded): record → transcribe → respond → speak, streaming STT, streaming TTS, sentence chunking for TTS, time-to-first-audio
+- **28.04** VAD, turn detection and endpointing: energy vs model-based VAD, silence thresholds, semantic turn detection, server VAD vs client VAD, false endpoints, tuning for accents/noise
+- **28.05** Barge-in, interruption and cancellation: detecting user speech during playback, cancelling LLM generation and TTS, truncating conversation state to what was heard, echo cancellation, asyncio task cancellation
+- **28.06** OpenAI Realtime API: session configuration, WebRTC vs WebSocket connection, input/output audio events, server VAD settings, function calling in realtime sessions, ephemeral client keys
+- **28.07** Gemini Live API: Live sessions and models (verify current IDs), audio/video streaming input, tool use in Live, session management and resumption, ephemeral tokens, transcription of input/output
+- **28.08** Transports: WebRTC, WebSockets and telephony: WebRTC media vs data channels, WebSocket audio streaming, NAT/TURN basics, SIP and PSTN bridges, browser vs native clients, network jitter
+- **28.09** Frameworks: LiveKit Agents and Pipecat: rooms, participants, tracks (LiveKit), agent sessions and plugins, Pipecat pipelines and frames, swappable STT/LLM/TTS providers, turn-detection plugins, deployment workers
+- **28.10** Tools, confirmations and LangGraph behind a voice front-end: filler speech during tool calls, spoken confirmations for risky actions, voice-friendly tool results, delegating to a LangGraph backend, timeouts and graceful errors
+- **28.11** Latency budgets and performance: end-to-end latency breakdown, time-to-first-token / first-audio, regional endpoints, model size vs latency, pre-warming and connection reuse, measurement tooling
+- **28.12** Voice UX, safety and evaluation: persona and speaking style, handling silence and misrecognition, voice spoofing and consent, PII in audio, scripted conversation tests, MOS-style subjective ratings
 
-## Phase 8: Production Engineering (expert, weeks 26-30)
+## Phase 8: Production Engineering (expert, weeks 29-36)
 
-Evals, observability, security and guardrails, APIs and deployment, and cost/performance.
+Evals, observability, security and guardrails, APIs, full-stack AI products, cloud deployment with IaC, and cost/performance.
 
-### [27 · Evaluation & Testing of LLM Systems](../03-MODULES/27-evaluation-testing/README.md)
+### [29 · Evaluation & Testing of LLM Systems](../03-MODULES/29-evaluation-testing/README.md)
 _advanced · 18 h_ · Make LLM systems measurable: golden datasets, deterministic tests vs LLM-as-judge, rubric design, RAG metrics with Ragas, agent trajectory and tool-call evals, DeepEval and promptfoo, regression evals in CI, red-team sets, online evals from production traces, human review loops and basic statistics so you know when a change is really better.
 
-- **27.01** Why evals: the testing pyramid for LLM apps: unit vs integration vs eval, non-determinism, offline vs online evals, eval-driven development, what to measure (quality, safety, cost, latency)
-- **27.02** Golden datasets: sourcing examples (real, synthetic, adversarial), labeling guidelines, coverage and stratification, dataset versioning, train/eval leakage, synthetic data generation
-- **27.03** Deterministic checks and mocked tests: schema validation, exact/regex/contains assertions, mocked LLM responses, snapshot tests, property-based tests, fast feedback
-- **27.04** LLM-as-judge and rubric design: pointwise vs pairwise judging, rubrics with anchors, judge bias (position, verbosity, self-preference), judge calibration against humans, structured judge outputs, cost of judging
-- **27.05** RAG evaluation with Ragas: context precision/recall, faithfulness, answer relevancy, retrieval hit rate and MRR, component vs end-to-end evals
-- **27.06** Agent and tool-call evaluation: final-outcome vs trajectory evals, tool selection accuracy, argument correctness, step efficiency, safety violations, simulated environments
-- **27.07** Eval frameworks: DeepEval and promptfoo: DeepEval metrics and test cases, promptfoo configs and providers, assertions and graders, matrix comparisons across models/prompts, reports
-- **27.08** Regression evals in CI: eval as a CI job, thresholds and quality gates, caching responses, cost control in CI, flaky eval handling, PR comments with results
-- **27.09** Red-team and safety eval sets: prompt injection cases, jailbreak attempts, data exfiltration probes, harmful action probes, automated red-teaming, severity scoring
-- **27.10** Online evals and production feedback: sampling production traces, user feedback signals, online judges, turning failures into dataset items, A/B tests, guarding privacy
-- **27.11** Human review loops: annotation queues, inter-annotator agreement, review UIs, escalation criteria, cost of human review
-- **27.12** Statistics for evals: sample size, confidence intervals, bootstrap, paired comparisons, variance from non-determinism, practical vs statistical significance
+- **29.01** Why evals: the testing pyramid for LLM apps: unit vs integration vs eval, non-determinism, offline vs online evals, eval-driven development, what to measure (quality, safety, cost, latency)
+- **29.02** Error analysis: read traces and build a failure taxonomy: reading 50-100 real traces, open coding then axial coding, failure categories and counts, prioritizing by frequency and impact, turning categories into evals
+- **29.03** Golden datasets: sourcing examples (real, synthetic, adversarial), labeling guidelines, coverage and stratification, dataset versioning, train/eval leakage, synthetic data generation
+- **29.04** Deterministic checks and mocked tests: schema validation, exact/regex/contains assertions, mocked LLM responses, snapshot tests, property-based tests, fast feedback
+- **29.05** LLM-as-judge and rubric design: pointwise vs pairwise judging, rubrics with anchors, judge bias (position, verbosity, self-preference), judge calibration against humans, structured judge outputs, cost of judging
+- **29.06** RAG evaluation with Ragas: context precision/recall, faithfulness, answer relevancy, retrieval hit rate and MRR, component vs end-to-end evals
+- **29.07** Agent and tool-call evaluation: final-outcome vs trajectory evals, tool selection accuracy, argument correctness, step efficiency, safety violations, simulated environments
+- **29.08** Eval frameworks: DeepEval and promptfoo: DeepEval metrics and test cases, promptfoo configs and providers, assertions and graders, matrix comparisons across models/prompts, reports
+- **29.09** Regression evals in CI: eval as a CI job, thresholds and quality gates, caching responses, cost control in CI, flaky eval handling, PR comments with results
+- **29.10** Red-team and safety eval sets: prompt injection cases, jailbreak attempts, data exfiltration probes, harmful action probes, automated red-teaming, severity scoring
+- **29.11** Online evals and production feedback: sampling production traces, user feedback signals, online judges, turning failures into dataset items, A/B tests, guarding privacy
+- **29.12** Human review loops: annotation queues, inter-annotator agreement, review UIs, escalation criteria, cost of human review
+- **29.13** Statistics for evals: sample size, confidence intervals, bootstrap, paired comparisons, variance from non-determinism, practical vs statistical significance
 
-### [28 · Observability & LLMOps](../03-MODULES/28-observability-llmops/README.md)
+### [30 · Observability & LLMOps](../03-MODULES/30-observability-llmops/README.md)
 _advanced · 14 h_ · See inside your AI systems in production: traces and spans for LLM calls and agent steps, OpenTelemetry GenAI semantic conventions, LangSmith, Langfuse and Arize Phoenix, safe logging with PII redaction, cost and token dashboards, latency SLOs, prompt version management, feedback capture, drift monitoring and incident response.
 
-- **28.01** Observability fundamentals for AI systems: logs vs metrics vs traces, what's different about LLM apps, trace, span, attributes, events, correlation IDs, sampling
-- **28.02** Structured logging done right: JSON logs, context propagation, log levels, request IDs, avoiding secrets in logs, log retention
-- **28.03** OpenTelemetry and GenAI semantic conventions: OTel SDK and exporters, auto vs manual instrumentation, GenAI semantic conventions (model, tokens, operation), OTLP, vendor-neutral pipelines
-- **28.04** LangSmith tracing: tracing LangChain/LangGraph runs, run trees, metadata and tags, datasets from traces, online evaluators, project organization
-- **28.05** Langfuse and Arize Phoenix: self-hosted vs cloud, observations and generations, prompt management, scores and feedback, Phoenix for local trace exploration, OTel compatibility
-- **28.06** Safe prompt/response logging and PII redaction: redaction before export, hashing identifiers, field-level masking, retention windows, access control on traces, compliance requirements
-- **28.07** Cost, token and latency dashboards: token accounting per request/user/feature, cost attribution, p50/p95/p99 latency, time-to-first-token, error rates, budgets
-- **28.08** SLOs and alerting: SLIs and SLOs for AI (latency, success, quality), error budgets, alert fatigue, quality alerts from online evals, on-call basics
-- **28.09** Prompt and config version management: prompt registries, versioned prompts linked to traces, rollout and rollback, feature flags, model version pinning
-- **28.10** Feedback capture: explicit (thumbs, ratings) vs implicit feedback, attaching feedback to traces, feedback-driven datasets, bias in feedback
-- **28.11** Drift and quality monitoring: input distribution drift, provider model changes, retrieval corpus drift, quality trend monitoring, canary prompts
-- **28.12** Incident response for AI systems: detect, triage, mitigate, learn, kill switches and fallbacks, trace-driven root cause analysis, blameless postmortems, runbooks
+- **30.01** Observability fundamentals for AI systems: logs vs metrics vs traces, what's different about LLM apps, trace, span, attributes, events, correlation IDs, sampling
+- **30.02** Structured logging done right: JSON logs, context propagation, log levels, request IDs, avoiding secrets in logs, log retention
+- **30.03** OpenTelemetry and GenAI semantic conventions: OTel SDK and exporters, auto vs manual instrumentation, GenAI semantic conventions (model, tokens, operation), OTLP, vendor-neutral pipelines
+- **30.04** LangSmith tracing: tracing LangChain/LangGraph runs, run trees, metadata and tags, datasets from traces, online evaluators, project organization
+- **30.05** Langfuse and Arize Phoenix: self-hosted vs cloud, observations and generations, prompt management, scores and feedback, Phoenix for local trace exploration, OTel compatibility
+- **30.06** Safe prompt/response logging and PII redaction: redaction before export, hashing identifiers, field-level masking, retention windows, access control on traces, compliance requirements
+- **30.07** Cost, token and latency dashboards: token accounting per request/user/feature, cost attribution, p50/p95/p99 latency, time-to-first-token, error rates, budgets
+- **30.08** SLOs and alerting: SLIs and SLOs for AI (latency, success, quality), error budgets, alert fatigue, quality alerts from online evals, on-call basics
+- **30.09** Prompt and config version management: prompt registries, versioned prompts linked to traces, rollout and rollback, feature flags, model version pinning
+- **30.10** Feedback capture: explicit (thumbs, ratings) vs implicit feedback, attaching feedback to traces, feedback-driven datasets, bias in feedback
+- **30.11** Drift and quality monitoring: input distribution drift, provider model changes, retrieval corpus drift, quality trend monitoring, canary prompts
+- **30.12** Incident response for AI systems: detect, triage, mitigate, learn, kill switches and fallbacks, trace-driven root cause analysis, blameless postmortems, runbooks
 
-### [29 · Security, Guardrails & Governance](../03-MODULES/29-security-guardrails-governance/README.md)
+### [31 · Security, Guardrails & Governance](../03-MODULES/31-security-guardrails-governance/README.md)
 _advanced · 18 h_ · Secure agentic systems end to end: OWASP Top 10 for LLM applications and agentic threats, direct and indirect prompt injection, least-privilege tool design, sandboxed code execution, input/output guardrails, PII and secrets handling, provider data controls, MCP security, audit logging, threat modeling and governance frameworks such as the EU AI Act and NIST AI RMF.
 
-- **29.01** Threat landscape: OWASP Top 10 for LLM apps and agentic threats: prompt injection, sensitive information disclosure, excessive agency, insecure output handling, supply chain risks, OWASP agentic AI threat categories
-- **29.02** Threat modeling agentic systems: assets, actors, trust boundaries, data-flow diagrams, STRIDE applied to agents, attack trees, risk scoring
-- **29.03** Prompt injection: direct and indirect: direct jailbreaks, indirect injection via documents, emails, web pages, tool results, instruction hierarchy, spotlighting/delimiting untrusted content, why detection alone is insufficient
-- **29.04** Least-privilege tools and permission design: capability tiers (read, write, destructive), scoped credentials per tool, human-in-the-loop approvals, parameter allowlists, dual-LLM / plan-then-execute isolation patterns, rate limits
-- **29.05** Sandboxing code and tool execution: container isolation, no-network sandboxes, resource limits (CPU, memory, time), filesystem isolation, managed code-execution sandboxes, escaping risks
-- **29.06** Input and output guardrails: input classifiers, output validation and schema enforcement, Guardrails AI validators, NeMo Guardrails rails, Llama Guard / moderation APIs, latency/cost of guardrails
-- **29.07** PII and secrets handling: PII detection (Presidio), redaction and tokenization, secrets never in prompts, secret scanning in repos, memory and vector store hygiene, right to deletion
-- **29.08** Provider data controls and retention: API data usage policies, zero/limited retention options, stateful vs stateless APIs (e.g. Gemini store=false, OpenAI store settings — verify), regional processing, enterprise agreements
-- **29.09** MCP and supply-chain security: trusting MCP servers, tool description poisoning, OAuth for MCP, pinning and reviewing dependencies, SBOMs, third-party agent skills/plugins
-- **29.10** Audit logging and accountability: immutable audit trails, who/what/when/why for agent actions, approval records, tamper evidence, retention, audit queries
-- **29.11** AI governance: policies, EU AI Act and NIST AI RMF awareness: risk classification, NIST AI RMF functions (govern, map, measure, manage), EU AI Act obligations overview, model cards and system cards, acceptable use policies, human oversight requirements
-- **29.12** Security testing and continuous red-teaming: automated attack suites, security evals in CI, bug bounty mindset, regression on fixed vulnerabilities, incident handling for AI security events
+- **31.01** Threat landscape: OWASP Top 10 for LLM apps and agentic threats: prompt injection, sensitive information disclosure, excessive agency, insecure output handling, supply chain risks, OWASP agentic AI threat categories
+- **31.02** Threat modeling agentic systems: assets, actors, trust boundaries, data-flow diagrams, STRIDE applied to agents, attack trees, risk scoring
+- **31.03** Prompt injection: direct and indirect: direct jailbreaks, indirect injection via documents, emails, web pages, tool results, instruction hierarchy, spotlighting/delimiting untrusted content, why detection alone is insufficient
+- **31.04** Least-privilege tools and permission design: capability tiers (read, write, destructive), scoped credentials per tool, human-in-the-loop approvals, parameter allowlists, dual-LLM / plan-then-execute isolation patterns, rate limits
+- **31.05** Sandboxing code and tool execution: container isolation, no-network sandboxes, resource limits (CPU, memory, time), filesystem isolation, managed code-execution sandboxes, escaping risks
+- **31.06** Input and output guardrails: input classifiers, output validation and schema enforcement, Guardrails AI validators, NeMo Guardrails rails, Llama Guard / moderation APIs, latency/cost of guardrails
+- **31.07** PII and secrets handling: PII detection (Presidio), redaction and tokenization, secrets never in prompts, secret scanning in repos, memory and vector store hygiene, right to deletion
+- **31.08** Provider data controls and retention: API data usage policies, zero/limited retention options, stateful vs stateless APIs (e.g. Gemini store=false, OpenAI store settings — verify), regional processing, enterprise agreements
+- **31.09** MCP and supply-chain security: trusting MCP servers, tool description poisoning, OAuth for MCP, pinning and reviewing dependencies, SBOMs, third-party agent skills/plugins
+- **31.10** Audit logging and accountability: immutable audit trails, who/what/when/why for agent actions, approval records, tamper evidence, retention, audit queries
+- **31.11** AI governance: policies, EU AI Act and NIST AI RMF awareness: risk classification, NIST AI RMF functions (govern, map, measure, manage), EU AI Act obligations overview, model cards and system cards, acceptable use policies, human oversight requirements
+- **31.12** Security testing and continuous red-teaming: automated attack suites, security evals in CI, bug bounty mindset, regression on fixed vulnerabilities, incident handling for AI security events
 
-### [30 · Backend APIs & Deployment for Agents](../03-MODULES/30-backend-apis-deployment/README.md)
+### [32 · Backend APIs & Deployment for Agents](../03-MODULES/32-backend-apis-deployment/README.md)
 _advanced · 22 h_ · Ship agents as real services: FastAPI endpoints, streaming over SSE and WebSockets, authentication, background tasks, Postgres with pgvector, Redis, Docker and docker compose, per-environment config, CI/CD with GitHub Actions, cloud deployment options (Cloud Run, Fly.io, Render, a VM) and LangSmith-hosted deployment, plus scaling, health checks, multi-tenancy isolation and secrets management.
 
-- **30.01** Service design for agents: sync vs streaming vs async-job endpoints, request/response contracts, thread/session IDs, idempotent endpoints, API versioning
-- **30.02** FastAPI fundamentals for AI services: routers and dependencies, Pydantic request/response models, async endpoints, lifespan events (client pools), error handling, OpenAPI docs
-- **30.03** Streaming: SSE and WebSockets: Server-Sent Events, streaming tokens and agent events, WebSockets for bidirectional sessions, backpressure, client disconnect handling, proxy buffering issues
-- **30.04** Authentication and authorization: API keys, JWT validation, OAuth2/OIDC with an identity provider, scopes and roles, per-user tool permissions, rate limiting
-- **30.05** Persistence: Postgres, pgvector and Redis: schema design for runs, messages, approvals, migrations (Alembic), pgvector indexes, LangGraph Postgres checkpointer and store, Redis for caching/queues/rate limits, connection pooling
-- **30.06** Background tasks and long-running runs: FastAPI BackgroundTasks limits, job queues for runs, run status polling and webhooks, cancellation, human-approval resumes via API
-- **30.07** Docker and docker compose: multi-stage Dockerfiles, uv in containers, non-root users, compose services, networks, volumes, health checks, image size and caching
-- **30.08** Configuration and secrets management: 12-factor config, pydantic-settings per environment, secret managers (cloud, Vault-style, Doppler-style), secret rotation, never baking secrets into images
-- **30.09** CI/CD with GitHub Actions: lint/type/test pipelines, eval gates, building and pushing images, environments and approvals, deploy on tag, rollback
-- **30.10** Deploying to the cloud: serverless containers (Cloud Run), app platforms (Fly.io, Render), plain VM with compose, managed agent hosting (LangSmith deployment — verify), cost and cold starts, regions and data residency
-- **30.11** Scaling, concurrency and reliability: worker processes vs async concurrency, horizontal scaling and stateless APIs, provider rate limits as the real bottleneck, timeouts and circuit breakers, graceful shutdown, load testing
-- **30.12** Multi-tenancy and isolation: tenant IDs on every record, row-level security, per-tenant vector namespaces, per-tenant API keys and budgets, log/trace isolation, cross-tenant leak tests
-- **30.13** Health checks, runbooks and operations: liveness vs readiness, dependency checks (DB, provider), backups and restore drills, zero-downtime deploys, operational runbooks
+- **32.01** Service design for agents: sync vs streaming vs async-job endpoints, request/response contracts, thread/session IDs, idempotent endpoints, API versioning
+- **32.02** FastAPI fundamentals for AI services: routers and dependencies, Pydantic request/response models, async endpoints, lifespan events (client pools), error handling, OpenAPI docs
+- **32.03** Streaming: SSE and WebSockets: Server-Sent Events, streaming tokens and agent events, WebSockets for bidirectional sessions, backpressure, client disconnect handling, proxy buffering issues
+- **32.04** Authentication and authorization: API keys, JWT validation, OAuth2/OIDC with an identity provider, scopes and roles, per-user tool permissions, rate limiting
+- **32.05** Persistence: Postgres, pgvector and Redis: schema design for runs, messages, approvals, migrations (Alembic), pgvector indexes, LangGraph Postgres checkpointer and store, Redis for caching/queues/rate limits, connection pooling
+- **32.06** Background tasks and long-running runs: FastAPI BackgroundTasks limits, job queues for runs, run status polling and webhooks, cancellation, human-approval resumes via API
+- **32.07** Docker and docker compose: multi-stage Dockerfiles, uv in containers, non-root users, compose services, networks, volumes, health checks, image size and caching
+- **32.08** Configuration and secrets management: 12-factor config, pydantic-settings per environment, secret managers (cloud, Vault-style, Doppler-style), secret rotation, never baking secrets into images
+- **32.09** CI/CD with GitHub Actions: lint/type/test pipelines, eval gates, building and pushing images, environments and approvals, deploy on tag, rollback
+- **32.10** Deploying to the cloud: serverless containers (Cloud Run), app platforms (Fly.io, Render), plain VM with compose, managed agent hosting (LangSmith deployment — verify), cost and cold starts, regions and data residency
+- **32.11** Scaling, concurrency and reliability: worker processes vs async concurrency, horizontal scaling and stateless APIs, provider rate limits as the real bottleneck, timeouts and circuit breakers, graceful shutdown, load testing
+- **32.12** Multi-tenancy and isolation: tenant IDs on every record, row-level security, per-tenant vector namespaces, per-tenant API keys and budgets, log/trace isolation, cross-tenant leak tests
+- **32.13** Health checks, runbooks and operations: liveness vs readiness, dependency checks (DB, provider), backups and restore drills, zero-downtime deploys, operational runbooks
 
-### [31 · Performance & Cost Optimization](../03-MODULES/31-performance-cost-optimization/README.md)
+### [33 · Full-Stack AI Products: Frontend, Auth, Billing and Shipping](../03-MODULES/33-full-stack-ai-products/README.md)
+_advanced · 18 h_ · Turn an agent into a product people can sign in to and use. Go from Gradio/Streamlit prototypes to a Next.js frontend talking to a FastAPI agent backend with streaming, add authentication and per-user data, gate premium features behind subscriptions, deploy the frontend and backend, and add the product basics: onboarding, feedback, usage limits and analytics. Coding agents are used throughout to move fast, with review discipline.
+
+- **33.01** Prototype UIs: Gradio, Streamlit and Chainlit: chat components, state and sessions, file upload, auth options in prototype tools, deploying to Hugging Face Spaces or Render, when a prototype becomes a liability
+- **33.02** Frontend essentials for Python engineers: React components and state, Next.js App Router and server components, TypeScript basics, fetch and API routes, Tailwind for layout
+- **33.03** Streaming chat UIs for agents: SSE consumption in the browser, rendering tokens, tool calls and status, cancel and retry, markdown and code rendering, optimistic UI
+- **33.04** Human-in-the-loop in the UI: approval cards for interrupts, editing proposed actions, resuming threads, showing agent plans, undo and audit
+- **33.05** Authentication and per-user isolation: hosted auth providers (Clerk, Auth0), JWT verification in FastAPI (JWKS), user ids on threads, memory and files, organizations and roles, session expiry
+- **33.06** Subscriptions, plans and usage limits: plans and entitlements, Stripe or Clerk Billing checkout, webhooks for subscription state, metering tokens and runs, rate limits per plan, graceful limit messages
+- **33.07** Deploying the stack: Vercel, containers and environments: frontend on Vercel, backend as a container, preview vs production environments, environment variables and secrets, CORS and custom domains
+- **33.08** Files, uploads and documents in products: signed upload URLs, object storage, virus and type checks, per-user document RAG, deletion and retention
+- **33.09** Feedback, analytics and product iteration: thumbs up/down and comments, linking feedback to traces, product analytics events, privacy-safe logging, turning feedback into eval cases
+- **33.10** Building fast with coding agents, safely: Claude Code, Codex and Gemini CLI workflows, AGENTS.md and project rules, spec-first prompting, reviewing AI-written diffs, tests as guardrails
+- **33.11** Launch checklist for an AI product: onboarding and empty states, error and outage messages, terms, privacy and data handling notes, cost alarms, support channel
+
+### [34 · Cloud Deployment and Infrastructure as Code: AWS, Azure and GCP](../03-MODULES/34-cloud-deployment-iac/README.md)
+_expert · 24 h_ · Deploy agents to real cloud infrastructure, repeatably. Start with cloud accounts, IAM and budget alarms, then run agent APIs on serverless containers (AWS Lambda with container images, Azure Container Apps, Google Cloud Run), host frontends on object storage plus CDN, use managed model platforms (Bedrock, Vertex AI, Azure AI Foundry), describe everything in Terraform, and ship through GitHub Actions with OIDC (no long-lived keys). Finish with an event-driven multi-agent architecture on queues and a managed agent runtime (Bedrock AgentCore or Vertex AI Agent Engine).
+
+- **34.01** Cloud foundations: accounts, IAM and cost safety: root vs IAM users and roles, least-privilege policies, regions, budgets and billing alerts, tagging, CLI profiles
+- **34.02** Serverless containers on AWS: Lambda with container images: ECR repositories, Lambda container images, Lambda Web Adapter for FastAPI, Function URLs vs API Gateway, timeouts, memory and cold starts, streaming responses
+- **34.03** APIs, static hosting and CDN: API Gateway routes and auth, S3 static site hosting, CloudFront distributions and caching, custom domains and TLS, CORS
+- **34.04** Managed model platforms: Bedrock, Vertex AI and Azure AI Foundry: model access and quotas, cross-region inference profiles, IAM-based auth instead of API keys, data handling guarantees, pricing differences vs direct APIs
+- **34.05** Infrastructure as Code with Terraform: providers, resources and variables, state and remote backends with locking, modules, plan/apply/destroy, workspaces for environments, drift
+- **34.06** CI/CD to the cloud with GitHub Actions and OIDC: OIDC identity federation, IAM trust policies and subject claims, build, push and deploy jobs, environment protection rules, rollbacks
+- **34.07** Deploying to Azure Container Apps and Google Cloud Run: container registries per cloud, revisions and traffic splitting, scaling to zero, managed identities / service accounts, secrets managers
+- **34.08** Managed embeddings, vector storage and inference endpoints: SageMaker serverless inference endpoints, S3 Vectors and other managed vector stores, ingestion with Lambda, cost of embedding at scale, choosing managed vs self-hosted
+- **34.09** Event-driven multi-agent architecture on queues: SQS and dead-letter queues, Lambda workers per agent role, orchestrator vs choreography, idempotent consumers, Aurora Serverless / Data API for shared state, fan-out and fan-in
+- **34.10** Managed agent runtimes: Bedrock AgentCore and Vertex AI Agent Engine: what a managed runtime provides (sessions, identity, tools, observability), AgentCore with Strands or LangGraph, Agent Engine with ADK, code interpreter and browser tools, lock-in trade-offs
+- **34.11** Observability, security and cost in the cloud: CloudWatch / Cloud Logging and traces, exporting traces to Langfuse or LangSmith, network boundaries and private endpoints, secrets rotation, cost dashboards per agent
+
+### [35 · Performance & Cost Optimization](../03-MODULES/35-performance-cost-optimization/README.md)
 _expert · 14 h_ · Make agents fast and affordable without losing quality: token accounting, provider prompt caching (implicit and explicit), semantic caching, model routing and cascades, batch and flex inference, latency techniques (streaming, parallelism, speculative patterns), context budgeting and compaction, small and local models, an overview of fine-tuning and distillation, and budget guardrails with alerts.
 
-- **31.01** Token accounting and cost models: input vs output vs cached vs reasoning tokens, per-step agent token growth, cost per task, usage metadata parsing, pricing tables as config
-- **31.02** Prompt caching (provider-side): implicit vs explicit caching, cache-friendly prompt layout (static prefix first), cache hit metrics, TTL and storage costs, server-side conversation state and caching (e.g. previous_interaction_id — verify)
-- **31.03** Semantic and response caching: exact-match cache, embedding-similarity cache, similarity thresholds, cache invalidation, personalization and privacy in caches
-- **31.04** Model routing and cascades: task-based routing, difficulty classifiers, cheap-first cascades with escalation, confidence signals, fallbacks across providers, quality guardrails via evals
-- **31.05** Batch, flex and priority inference: batch APIs and discounts, flex/low-priority tiers, priority tiers for latency-critical paths, job orchestration for batches, result reconciliation
-- **31.06** Latency optimization: streaming for perceived latency, parallel tool calls and fan-out, speculative/prefetch patterns, reasoning effort / thinking level controls, connection reuse, regional endpoints
-- **31.07** Context budgeting and compaction: context budgets per component, summarization/compaction of history, tool-result truncation, retrieval top-k tuning, long-context vs RAG trade-offs
-- **31.08** Small and local models: open-weight models (e.g. Gemma family), Ollama serving, quantization, hardware limits, when local beats hosted (privacy, cost, offline)
-- **31.09** Fine-tuning and distillation overview: prompting vs RAG vs fine-tuning decision, supervised fine-tuning, distilling a large model into a small one, data requirements, evaluation and maintenance cost
-- **31.10** Cost guardrails, budgets and alerts: per-user/tenant budgets, max steps and max tokens per run, provider spend limits, anomaly alerts, graceful degradation when over budget
-- **31.11** Optimization workflow: measure, change, verify: baseline metrics, one change at a time, eval gate for quality, cost/latency/quality Pareto view, documenting trade-offs
+- **35.01** Token accounting and cost models: input vs output vs cached vs reasoning tokens, per-step agent token growth, cost per task, usage metadata parsing, pricing tables as config
+- **35.02** Prompt caching (provider-side): implicit vs explicit caching, cache-friendly prompt layout (static prefix first), cache hit metrics, TTL and storage costs, server-side conversation state and caching (e.g. previous_interaction_id — verify)
+- **35.03** Semantic and response caching: exact-match cache, embedding-similarity cache, similarity thresholds, cache invalidation, personalization and privacy in caches
+- **35.04** Model routing and cascades: task-based routing, difficulty classifiers, cheap-first cascades with escalation, confidence signals, fallbacks across providers, quality guardrails via evals
+- **35.05** Batch, flex and priority inference: batch APIs and discounts, flex/low-priority tiers, priority tiers for latency-critical paths, job orchestration for batches, result reconciliation
+- **35.06** Latency optimization: streaming for perceived latency, parallel tool calls and fan-out, speculative/prefetch patterns, reasoning effort / thinking level controls, connection reuse, regional endpoints
+- **35.07** Context budgeting and compaction: context budgets per component, summarization/compaction of history, tool-result truncation, retrieval top-k tuning, long-context vs RAG trade-offs
+- **35.08** Small and local models: open-weight models (e.g. Gemma family), Ollama serving, quantization, hardware limits, when local beats hosted (privacy, cost, offline)
+- **35.09** Distillation and when to revisit fine-tuning: prompting vs RAG vs fine-tuning decision, supervised fine-tuning, distilling a large model into a small one, data requirements, evaluation and maintenance cost, see module 13 for hands-on fine-tuning
+- **35.10** Cost guardrails, budgets and alerts: per-user/tenant budgets, max steps and max tokens per run, provider spend limits, anomaly alerts, graceful degradation when over budget
+- **35.11** Optimization workflow: measure, change, verify: baseline metrics, one change at a time, eval gate for quality, cost/latency/quality Pareto view, documenting trade-offs
 
-## Phase 9: Capstone (expert, weeks 31-34)
+## Phase 9: Capstone (expert, weeks 37-40)
 
 Build, evaluate, secure and ship your own production agent platform.
 
-### [32 · Capstone: Voice-First Personal Agent Platform (or MDM Ops Agent)](../03-MODULES/32-capstone/README.md)
+### [36 · Capstone: Voice-First Personal Agent Platform (or MDM Ops Agent)](../03-MODULES/36-capstone/README.md)
 _expert · 40 h_ · Integrate everything into one production-grade system. Default track: a voice-first personal agent platform. Alternative track: an MDM operations agent that ingests device logs, diagnoses issues with RAG, proposes remediations and executes them with approval. Both require a model router, LangGraph orchestration, MCP servers, an n8n automation, persistent memory, approvals, evals, observability, a threat model and a docker compose deployment with a runbook and demo.
 
-- **32.01** Milestone 1: Problem, users, scope and non-goals: user stories, success metrics, non-goals, track choice (personal vs MDM ops), risk register
-- **32.02** Milestone 2: Architecture and ADRs: component diagram, data contracts, sequence diagrams for key flows, architecture decision records, latency/cost budgets
-- **32.03** Milestone 3: Model gateway and router: provider adapters (OpenAI, Gemini, optional Ollama), routing policy, fallbacks, cost tracking, caching
-- **32.04** Milestone 4: LangGraph orchestration core: typed state, subgraphs per capability, checkpointing in Postgres, interrupts for approvals, streaming events
-- **32.05** Milestone 5: Tools and MCP servers: custom MCP server(s), third-party MCP servers on an allowlist, permission tiers, idempotent side effects, audit log
-- **32.06** Milestone 6: Knowledge, memory and personalization: RAG over approved sources, long-term user memory, memory write policies, user-controlled deletion, citations
-- **32.07** Milestone 7: Voice interface: realtime voice session, barge-in, spoken confirmations, fallback to text, latency budget
-- **32.08** Milestone 8: Automation and integrations: n8n workflow triggering the agent, scheduled jobs, webhooks, personal or enterprise integrations, idempotency
-- **32.09** Milestone 9: Evaluation and red-teaming: golden datasets per capability, trajectory evals, LLM judges calibrated to humans, red-team suite, CI gates
-- **32.10** Milestone 10: Security, threat model and governance: threat model, OWASP mapping, guardrails, PII redaction, system card
-- **32.11** Milestone 11: Observability and operations: tracing, cost/latency dashboards, SLOs and alerts, runbook, backup/restore
-- **32.12** Milestone 12: Deployment, demo and technical review: docker compose deployment, CI/CD, demo script, acceptance tests, trade-off defense
+- **36.01** Milestone 1: Problem, users, scope and non-goals: user stories, success metrics, non-goals, track choice (personal vs MDM ops), risk register
+- **36.02** Milestone 2: Architecture and ADRs: component diagram, data contracts, sequence diagrams for key flows, architecture decision records, latency/cost budgets
+- **36.03** Milestone 3: Model gateway and router: provider adapters (OpenAI, Gemini, optional Ollama), routing policy, fallbacks, cost tracking, caching
+- **36.04** Milestone 4: LangGraph orchestration core: typed state, subgraphs per capability, checkpointing in Postgres, interrupts for approvals, streaming events
+- **36.05** Milestone 5: Tools and MCP servers: custom MCP server(s), third-party MCP servers on an allowlist, permission tiers, idempotent side effects, audit log
+- **36.06** Milestone 6: Knowledge, memory and personalization: RAG over approved sources, long-term user memory, memory write policies, user-controlled deletion, citations
+- **36.07** Milestone 7: Voice interface: realtime voice session, barge-in, spoken confirmations, fallback to text, latency budget
+- **36.08** Milestone 8: Automation and integrations: n8n workflow triggering the agent, scheduled jobs, webhooks, personal or enterprise integrations, idempotency
+- **36.09** Milestone 9: Evaluation and red-teaming: golden datasets per capability, trajectory evals, LLM judges calibrated to humans, red-team suite, CI gates
+- **36.10** Milestone 10: Security, threat model and governance: threat model, OWASP mapping, guardrails, PII redaction, system card
+- **36.11** Milestone 11: Observability and operations: tracing, cost/latency dashboards, SLOs and alerts, runbook, backup/restore
+- **36.12** Milestone 12: Deployment, demo and technical review: docker compose deployment, CI/CD, demo script, acceptance tests, trade-off defense
+- **36.13** Milestone 13: Product layer and cloud deployment: sign-in and per-user data, streaming UI with approvals, plans and usage limits, Terraform-managed cloud deployment, OIDC CI/CD and budget alerts

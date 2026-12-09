@@ -1,6 +1,6 @@
 # Memory Layer
 
-`tpl-memory-layer` · category: **agents** · built in module `16-memory-state` · status: **planned**
+`tpl-memory-layer` · category: **agents** · built in module `18-memory-state` · status: **planned**
 
 Short-term trimming/summarization plus long-term semantic/episodic memory with write policies, namespaces per user and deletion support.
 

@@ -1,6 +1,6 @@
 # Eval Harness
 
-`tpl-eval-harness` · category: **ops** · built in module `27-evaluation-testing` · status: **planned**
+`tpl-eval-harness` · category: **ops** · built in module `29-evaluation-testing` · status: **planned**
 
 Dataset-driven evals: deterministic checks, LLM-as-judge rubrics, RAG metrics and agent trajectory checks, with a CI regression gate.
 

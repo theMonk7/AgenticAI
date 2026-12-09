@@ -3,7 +3,7 @@
   "id": "tpl-observability",
   "title": "Observability Kit",
   "category": "ops",
-  "builtIn": "28-observability-llmops",
+  "builtIn": "30-observability-llmops",
   "status": "planned",
   "description": "OpenTelemetry GenAI tracing plus Langfuse/LangSmith exporters, PII-safe logging, and cost and latency dashboards.",
   "pluginPoints": [

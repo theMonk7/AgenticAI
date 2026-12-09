@@ -1,6 +1,6 @@
 # Observability Kit
 
-`tpl-observability` · category: **ops** · built in module `28-observability-llmops` · status: **planned**
+`tpl-observability` · category: **ops** · built in module `30-observability-llmops` · status: **planned**
 
 OpenTelemetry GenAI tracing plus Langfuse/LangSmith exporters, PII-safe logging, and cost and latency dashboards.
 

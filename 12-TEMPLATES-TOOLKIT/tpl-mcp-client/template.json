@@ -3,7 +3,7 @@
   "id": "tpl-mcp-client",
   "title": "MCP Client Adapter",
   "category": "protocols",
-  "builtIn": "19-mcp",
+  "builtIn": "21-mcp",
   "status": "planned",
   "description": "Connect any agent (LangGraph, OpenAI, Gemini) to one or many MCP servers, with tool filtering and approval.",
   "pluginPoints": [

@@ -1,6 +1,6 @@
 # LangChain Agent
 
-`tpl-langchain-agent` · category: **agents** · built in module `13-langchain` · status: **planned**
+`tpl-langchain-agent` · category: **agents** · built in module `15-langchain` · status: **planned**
 
 create_agent with tools, structured output and middleware (summarization, PII redaction, HITL, model fallback).
 

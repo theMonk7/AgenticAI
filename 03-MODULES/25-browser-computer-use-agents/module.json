@@ -1,0 +1,261 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "25-browser-computer-use-agents",
+  "order": 25,
+  "title": "Browser & Computer-Use Agents",
+  "phase": 6,
+  "level": "advanced",
+  "estimatedHours": 16,
+  "contentStatus": "planned",
+  "summary": "Agents that operate websites and desktop UIs: scripted Playwright automation first, then DOM-based and vision-based agents, Playwright MCP, the browser-use library and provider computer-use tools from OpenAI and Gemini. Covers auth and sessions, reliability, sandboxes, ethics and the safety rails that stop an agent from buying, sending or deleting things without consent.",
+  "whyItMatters": "Many enterprise systems (admin consoles, legacy portals) have no API. Browser and computer-use agents unlock them, but they are slow, brittle and risky unless you design for verification, sandboxing and human confirmation.",
+  "prerequisites": [
+    "03-async-concurrency",
+    "08-tool-calling",
+    "14-agent-patterns-from-scratch",
+    "21-mcp"
+  ],
+  "outcomes": [
+    "Can write reliable Playwright scripts with proper locators, waits and assertions.",
+    "Can explain DOM/accessibility-tree vs screenshot/vision approaches and pick one per task.",
+    "Can wire a browser into an agent via Playwright MCP or browser-use and via a provider computer-use tool.",
+    "Can run browser agents in an isolated sandbox with session handling and confirmation gates.",
+    "Can evaluate a web agent's task success rate and failure modes."
+  ],
+  "tools": [
+    "Playwright for Python",
+    "Playwright MCP",
+    "browser-use",
+    "OpenAI computer use tool (Responses API)",
+    "Gemini computer use tool",
+    "Docker / managed browser sandboxes"
+  ],
+  "topics": [
+    {
+      "id": "25.01",
+      "title": "When to automate a UI (and when not to)",
+      "concepts": [
+        "API-first principle",
+        "RPA vs agentic browsing",
+        "cost and latency of UI agents",
+        "brittleness",
+        "ToS and legal limits"
+      ],
+      "whenToUse": "Before building a browser agent, to confirm there is no API, export or integration that does the job better.",
+      "build": "A decision checklist applied to three internal portals.",
+      "lesson": null
+    },
+    {
+      "id": "25.02",
+      "title": "Playwright fundamentals",
+      "concepts": [
+        "browser, context, page",
+        "locators (role, text, test id)",
+        "auto-waiting",
+        "assertions",
+        "async API",
+        "tracing and codegen"
+      ],
+      "whenToUse": "For any deterministic, repeatable browser flow — and as the execution layer under browser agents.",
+      "build": "A script that logs into a demo admin portal and exports a device list as CSV.",
+      "lesson": null
+    },
+    {
+      "id": "25.03",
+      "title": "Auth, sessions and secrets for browser automation",
+      "concepts": [
+        "storage_state reuse",
+        "cookies and tokens",
+        "MFA handling patterns",
+        "secret injection (never in prompts)",
+        "per-task browser contexts",
+        "session expiry"
+      ],
+      "whenToUse": "Whenever the target site requires login, which is almost always in enterprise settings.",
+      "build": "A reusable login fixture that saves and refreshes session state without exposing credentials to the LLM.",
+      "lesson": null
+    },
+    {
+      "id": "25.04",
+      "title": "DOM-based vs vision-based agents",
+      "concepts": [
+        "accessibility tree snapshots",
+        "element indexing",
+        "screenshot + coordinates",
+        "set-of-marks prompting",
+        "hybrid approaches",
+        "token cost per step"
+      ],
+      "whenToUse": "When choosing how the agent perceives a page: structured DOM for web apps, vision for canvas/desktop/legacy UIs.",
+      "build": "The same 'find device and read its status' task implemented once with DOM snapshots and once with screenshots; compare accuracy and cost.",
+      "lesson": null
+    },
+    {
+      "id": "25.05",
+      "title": "Building a minimal browser agent from scratch",
+      "concepts": [
+        "observe-think-act loop",
+        "action schema (click, type, navigate, scroll)",
+        "step budget",
+        "page state summarization",
+        "stop conditions"
+      ],
+      "whenToUse": "To understand what libraries like browser-use do under the hood before adopting them.",
+      "build": "A ~200-line agent loop that uses Playwright tools and an LLM to complete a simple form task.",
+      "lesson": null
+    },
+    {
+      "id": "25.06",
+      "title": "Playwright MCP and browser-use",
+      "concepts": [
+        "Playwright MCP server tools",
+        "connecting an MCP browser to an agent",
+        "browser-use Agent and controller",
+        "custom actions",
+        "model selection for browsing"
+      ],
+      "whenToUse": "When you want a production-tested browser toolset instead of maintaining your own action layer.",
+      "build": "A LangGraph or Agents-SDK agent that drives a browser via Playwright MCP to collect information from three pages.",
+      "lesson": null
+    },
+    {
+      "id": "25.07",
+      "title": "Provider computer-use tools (OpenAI and Gemini)",
+      "concepts": [
+        "computer use tool loop (screenshot → action → screenshot)",
+        "action types and safety checks",
+        "OpenAI Responses API computer tool (verify current model support)",
+        "Gemini computer use tool (verify current model support)",
+        "pending safety acknowledgements",
+        "environment adapters"
+      ],
+      "whenToUse": "When the UI is not a normal web page (desktop apps, remote desktops) or DOM access is unavailable.",
+      "build": "A computer-use loop in a sandboxed browser that completes a multi-step settings change, with every action logged.",
+      "lesson": null
+    },
+    {
+      "id": "25.08",
+      "title": "Sandboxes and isolation",
+      "concepts": [
+        "Docker browser containers",
+        "ephemeral VMs",
+        "managed browser/sandbox services",
+        "network egress allowlists",
+        "file system isolation",
+        "kill switches"
+      ],
+      "whenToUse": "Always for agents that act on UIs, and mandatory for anything touching untrusted sites.",
+      "build": "A Docker-based sandbox with an egress allowlist that runs your browser agent.",
+      "lesson": null
+    },
+    {
+      "id": "25.09",
+      "title": "Reliability: waits, retries and verification",
+      "concepts": [
+        "explicit post-conditions",
+        "verify-after-act",
+        "idempotent UI actions",
+        "retry with fresh observation",
+        "loop and stuck detection",
+        "screenshots as evidence"
+      ],
+      "whenToUse": "Whenever a browser agent runs unattended or its result feeds another system.",
+      "build": "Add post-condition checks and stuck-loop detection to your agent; measure success rate before and after.",
+      "lesson": null
+    },
+    {
+      "id": "25.10",
+      "title": "Safety: confirmation gates and prompt injection from pages",
+      "concepts": [
+        "irreversible-action classification (buy, send, delete, submit)",
+        "human confirmation step",
+        "indirect prompt injection via page content",
+        "domain allowlists",
+        "credential exfiltration risks",
+        "audit trail"
+      ],
+      "whenToUse": "Before any browser agent can submit forms, send messages or spend money.",
+      "build": "A confirmation middleware that pauses the agent and asks for approval before any classified-irreversible action.",
+      "lesson": null
+    },
+    {
+      "id": "25.11",
+      "title": "Scraping ethics, robots.txt and rate limiting",
+      "concepts": [
+        "robots.txt",
+        "terms of service",
+        "rate limiting and politeness",
+        "personal data in scraped content",
+        "caching",
+        "identifying user agents"
+      ],
+      "whenToUse": "Any time your agent reads sites you don't own.",
+      "build": "A polite fetch layer with robots.txt checks, rate limits and caching.",
+      "lesson": null
+    },
+    {
+      "id": "25.12",
+      "title": "Evaluating web agents",
+      "concepts": [
+        "task suites with ground truth",
+        "success rate and steps-to-success",
+        "cost and latency per task",
+        "failure taxonomy",
+        "replayable traces",
+        "regression runs"
+      ],
+      "whenToUse": "Before trusting a browser agent with real work, and after every model or prompt change.",
+      "build": "A 10-task eval suite for your browser agent with a results table.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "25.L1",
+      "title": "Scripted portal export",
+      "description": "Deterministic Playwright script with session reuse that exports a report from a demo admin console, with tracing enabled."
+    },
+    {
+      "id": "25.L2",
+      "title": "Browser agent with MCP",
+      "description": "Agent uses Playwright MCP to look up three devices in a portal and return structured status; includes step budget and verification."
+    },
+    {
+      "id": "25.L3",
+      "title": "Computer-use in a sandbox",
+      "description": "Run a provider computer-use loop inside a Docker sandbox with an egress allowlist and a confirmation gate on submit actions."
+    }
+  ],
+  "assignment": "Build a 'portal assistant' that, given a natural-language request ('find all devices in group X that failed check-in yesterday'), navigates a mock admin portal, extracts results into a Pydantic model and asks for confirmation before any change. Deliver an eval run over 10 tasks with success rate, cost and a failure taxonomy.",
+  "miniProject": {
+    "title": "Legacy Console Copilot",
+    "description": "A sandboxed browser agent that reads and (with approval) updates a legacy admin console that has no API; becomes tpl-browser-agent."
+  },
+  "templates": [
+    "tpl-browser-agent"
+  ],
+  "qualityGate": [
+    "Agent achieves at least 80% success on your 10-task eval suite.",
+    "No irreversible action can execute without an explicit human confirmation (proven by test).",
+    "Credentials never appear in prompts, traces or logs (verified by grep of traces).",
+    "Agent runs in an isolated sandbox with an egress allowlist."
+  ],
+  "references": [
+    {
+      "title": "Playwright for Python",
+      "url": "https://playwright.dev/python/"
+    },
+    {
+      "title": "OpenAI API docs",
+      "url": "https://platform.openai.com/docs"
+    },
+    {
+      "title": "Gemini API docs",
+      "url": "https://ai.google.dev/gemini-api/docs"
+    },
+    {
+      "title": "Docker docs",
+      "url": "https://docs.docker.com"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "id": "tpl-langgraph-hitl-workflow",
   "title": "Durable HITL Workflow",
   "category": "agents",
-  "builtIn": "15-langgraph-advanced",
+  "builtIn": "17-langgraph-advanced",
   "status": "planned",
   "description": "Checkpointed workflow with interrupt-for-approval, resume, idempotent side effects and Postgres/SQLite persistence.",
   "pluginPoints": [

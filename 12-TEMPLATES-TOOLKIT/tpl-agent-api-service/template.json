@@ -3,7 +3,7 @@
   "id": "tpl-agent-api-service",
   "title": "Agent API Service",
   "category": "deploy",
-  "builtIn": "30-backend-apis-deployment",
+  "builtIn": "32-backend-apis-deployment",
   "status": "planned",
   "description": "FastAPI service wrapping any agent, with SSE streaming, auth, thread/session ids, background jobs, health checks and OpenAPI.",
   "pluginPoints": [

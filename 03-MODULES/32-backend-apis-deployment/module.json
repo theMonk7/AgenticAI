@@ -1,0 +1,277 @@
+{
+  "schema": "agentic-course/module@1",
+  "id": "32-backend-apis-deployment",
+  "order": 32,
+  "title": "Backend APIs & Deployment for Agents",
+  "phase": 8,
+  "level": "advanced",
+  "estimatedHours": 22,
+  "contentStatus": "planned",
+  "summary": "Ship agents as real services: FastAPI endpoints, streaming over SSE and WebSockets, authentication, background tasks, Postgres with pgvector, Redis, Docker and docker compose, per-environment config, CI/CD with GitHub Actions, cloud deployment options (Cloud Run, Fly.io, Render, a VM) and LangSmith-hosted deployment, plus scaling, health checks, multi-tenancy isolation and secrets management.",
+  "whyItMatters": "An agent that only runs in a notebook helps no one. Production deployment adds auth, streaming, persistence, isolation and repeatable releases — the difference between a demo and a product.",
+  "prerequisites": [
+    "02-software-engineering-for-ai",
+    "03-async-concurrency",
+    "16-langgraph-core",
+    "17-langgraph-advanced",
+    "30-observability-llmops"
+  ],
+  "outcomes": [
+    "Can expose an agent through a FastAPI service with streaming responses.",
+    "Can secure endpoints with API keys, JWT or OAuth and isolate tenants.",
+    "Can persist state, checkpoints and vectors in Postgres/pgvector and Redis.",
+    "Can containerize and run the full stack with docker compose and deploy it via CI/CD.",
+    "Can operate the service with health checks, scaling and proper secrets management."
+  ],
+  "tools": [
+    "FastAPI",
+    "Uvicorn",
+    "Pydantic v2",
+    "PostgreSQL + pgvector",
+    "Redis",
+    "Docker / docker compose",
+    "GitHub Actions",
+    "LangGraph checkpointers (Postgres)",
+    "Cloud Run / Fly.io / Render / VM",
+    "LangSmith deployment (verify current naming)"
+  ],
+  "topics": [
+    {
+      "id": "32.01",
+      "title": "Service design for agents",
+      "concepts": [
+        "sync vs streaming vs async-job endpoints",
+        "request/response contracts",
+        "thread/session IDs",
+        "idempotent endpoints",
+        "API versioning"
+      ],
+      "whenToUse": "Before exposing any agent to another program or UI.",
+      "build": "An OpenAPI design for /chat, /runs, /runs/{id} and /approvals endpoints.",
+      "lesson": null
+    },
+    {
+      "id": "32.02",
+      "title": "FastAPI fundamentals for AI services",
+      "concepts": [
+        "routers and dependencies",
+        "Pydantic request/response models",
+        "async endpoints",
+        "lifespan events (client pools)",
+        "error handling",
+        "OpenAPI docs"
+      ],
+      "whenToUse": "As the default Python web framework for agent services.",
+      "build": "A FastAPI service wrapping your LangGraph agent with typed contracts.",
+      "lesson": null
+    },
+    {
+      "id": "32.03",
+      "title": "Streaming: SSE and WebSockets",
+      "concepts": [
+        "Server-Sent Events",
+        "streaming tokens and agent events",
+        "WebSockets for bidirectional sessions",
+        "backpressure",
+        "client disconnect handling",
+        "proxy buffering issues"
+      ],
+      "whenToUse": "When users should see tokens, steps and tool progress in real time.",
+      "build": "An SSE endpoint that streams LangGraph events (node start/end, tokens, tool calls) to a web client.",
+      "lesson": null
+    },
+    {
+      "id": "32.04",
+      "title": "Authentication and authorization",
+      "concepts": [
+        "API keys",
+        "JWT validation",
+        "OAuth2/OIDC with an identity provider",
+        "scopes and roles",
+        "per-user tool permissions",
+        "rate limiting"
+      ],
+      "whenToUse": "As soon as the service is reachable by anyone but you.",
+      "build": "JWT-based auth with role-based access to approval endpoints.",
+      "lesson": null
+    },
+    {
+      "id": "32.05",
+      "title": "Persistence: Postgres, pgvector and Redis",
+      "concepts": [
+        "schema design for runs, messages, approvals",
+        "migrations (Alembic)",
+        "pgvector indexes",
+        "LangGraph Postgres checkpointer and store",
+        "Redis for caching/queues/rate limits",
+        "connection pooling"
+      ],
+      "whenToUse": "When state must survive restarts and be shared across instances.",
+      "build": "Move checkpoints, memory and vectors from SQLite/in-memory to Postgres+pgvector with migrations.",
+      "lesson": null
+    },
+    {
+      "id": "32.06",
+      "title": "Background tasks and long-running runs",
+      "concepts": [
+        "FastAPI BackgroundTasks limits",
+        "job queues for runs",
+        "run status polling and webhooks",
+        "cancellation",
+        "human-approval resumes via API"
+      ],
+      "whenToUse": "When an agent run takes longer than a request timeout or waits for approval.",
+      "build": "A /runs API that starts a durable run, reports status and resumes after an approval call.",
+      "lesson": null
+    },
+    {
+      "id": "32.07",
+      "title": "Docker and docker compose",
+      "concepts": [
+        "multi-stage Dockerfiles",
+        "uv in containers",
+        "non-root users",
+        "compose services, networks, volumes",
+        "health checks",
+        "image size and caching"
+      ],
+      "whenToUse": "To make the stack reproducible on any machine.",
+      "build": "A docker compose stack: API, worker, Postgres, Redis and Langfuse.",
+      "lesson": null
+    },
+    {
+      "id": "32.08",
+      "title": "Configuration and secrets management",
+      "concepts": [
+        "12-factor config",
+        "pydantic-settings per environment",
+        "secret managers (cloud, Vault-style, Doppler-style)",
+        "secret rotation",
+        "never baking secrets into images"
+      ],
+      "whenToUse": "In every environment beyond your laptop.",
+      "build": "Environment-specific settings with secrets injected at runtime and a rotation procedure.",
+      "lesson": null
+    },
+    {
+      "id": "32.09",
+      "title": "CI/CD with GitHub Actions",
+      "concepts": [
+        "lint/type/test pipelines",
+        "eval gates",
+        "building and pushing images",
+        "environments and approvals",
+        "deploy on tag",
+        "rollback"
+      ],
+      "whenToUse": "To release safely and repeatedly.",
+      "build": "A pipeline: ruff + tests + evals → build image → deploy to staging → manual promote to prod.",
+      "lesson": null
+    },
+    {
+      "id": "32.10",
+      "title": "Deploying to the cloud",
+      "concepts": [
+        "serverless containers (Cloud Run)",
+        "app platforms (Fly.io, Render)",
+        "plain VM with compose",
+        "managed agent hosting (LangSmith deployment — verify)",
+        "cost and cold starts",
+        "regions and data residency"
+      ],
+      "whenToUse": "When choosing where your agent service will run.",
+      "build": "Deploy the stack to one cloud target and document the trade-offs versus two alternatives.",
+      "lesson": null
+    },
+    {
+      "id": "32.11",
+      "title": "Scaling, concurrency and reliability",
+      "concepts": [
+        "worker processes vs async concurrency",
+        "horizontal scaling and stateless APIs",
+        "provider rate limits as the real bottleneck",
+        "timeouts and circuit breakers",
+        "graceful shutdown",
+        "load testing"
+      ],
+      "whenToUse": "When moving from one user to many.",
+      "build": "A load test that finds your service's throughput limit and a fix for the first bottleneck.",
+      "lesson": null
+    },
+    {
+      "id": "32.12",
+      "title": "Multi-tenancy and isolation",
+      "concepts": [
+        "tenant IDs on every record",
+        "row-level security",
+        "per-tenant vector namespaces",
+        "per-tenant API keys and budgets",
+        "log/trace isolation",
+        "cross-tenant leak tests"
+      ],
+      "whenToUse": "When the service serves more than one team, customer or user with separate data.",
+      "build": "Tenant isolation across DB, vectors, memory and traces with automated leak tests.",
+      "lesson": null
+    },
+    {
+      "id": "32.13",
+      "title": "Health checks, runbooks and operations",
+      "concepts": [
+        "liveness vs readiness",
+        "dependency checks (DB, provider)",
+        "backups and restore drills",
+        "zero-downtime deploys",
+        "operational runbooks"
+      ],
+      "whenToUse": "Before calling a deployment production.",
+      "build": "Health endpoints, a backup/restore drill and a runbook for common failures.",
+      "lesson": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "32.L1",
+      "title": "Streaming agent API",
+      "description": "FastAPI service with SSE streaming of LangGraph events, JWT auth and typed contracts."
+    },
+    {
+      "id": "32.L2",
+      "title": "Compose stack with Postgres checkpointer",
+      "description": "API + worker + Postgres/pgvector + Redis in docker compose; kill the API mid-run and resume."
+    },
+    {
+      "id": "32.L3",
+      "title": "CI/CD to the cloud",
+      "description": "GitHub Actions pipeline with tests and eval gate that deploys to a cloud target."
+    }
+  ],
+  "assignment": "Productionize the ops agent: authenticated streaming API, durable runs with approval endpoints, Postgres/pgvector persistence, docker compose stack, CI/CD with eval gates, cloud deployment, tenant isolation tests, health checks and a runbook with a tested backup/restore.",
+  "miniProject": {
+    "title": "Agent API Service + Compose Stack",
+    "description": "A reusable FastAPI agent service and docker compose stack used by the capstone; becomes tpl-agent-api-service and tpl-docker-compose-stack."
+  },
+  "templates": [
+    "tpl-agent-api-service",
+    "tpl-docker-compose-stack"
+  ],
+  "qualityGate": [
+    "Service streams agent events and survives an API restart mid-run without losing state.",
+    "Unauthenticated and cross-tenant requests are rejected (automated tests).",
+    "One-command local stack (docker compose up) and one-click deploy via CI.",
+    "Backup and restore drill completed and documented."
+  ],
+  "references": [
+    {
+      "title": "FastAPI documentation",
+      "url": "https://fastapi.tiangolo.com"
+    },
+    {
+      "title": "Docker docs",
+      "url": "https://docs.docker.com"
+    },
+    {
+      "title": "LangSmith docs",
+      "url": "https://docs.smith.langchain.com"
+    }
+  ]
+}
