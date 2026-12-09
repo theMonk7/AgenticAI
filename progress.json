@@ -9,8 +9,8 @@
   },
   "topics": {
     "00.01": {
-      "status": "in-progress",
-      "updatedAt": "2026-12-09T13:00:00Z"
+      "status": "done",
+      "updatedAt": "2026-12-09T18:03:54.484Z"
     }
   },
   "labs": {},
@@ -49,6 +49,11 @@
       "at": "2026-12-09T17:58:42.743Z",
       "by": "dashboard",
       "event": "Checkpoint → 00.01"
+    },
+    {
+      "at": "2026-12-09T18:03:54.484Z",
+      "by": "dashboard",
+      "event": "00.01 → Done (How this course works: modules, lessons, checkpoints and the dashboard)"
     }
   ],
   "work": {},
