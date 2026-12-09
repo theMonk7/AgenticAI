@@ -23,6 +23,10 @@
     "00.04": {
       "status": "done",
       "updatedAt": "2026-12-09T19:03:45.897Z"
+    },
+    "00.05": {
+      "status": "done",
+      "updatedAt": "2026-12-09T19:05:17.822Z"
     }
   },
   "labs": {
@@ -91,6 +95,11 @@
       "at": "2026-12-09T19:03:45.897Z",
       "by": "dashboard",
       "event": "00.04 → Done (Editor setup: VS Code for Python and AI work)"
+    },
+    {
+      "at": "2026-12-09T19:05:17.822Z",
+      "by": "dashboard",
+      "event": "00.05 → Done (Git and GitHub workflow for this course)"
     }
   ],
   "work": {},
