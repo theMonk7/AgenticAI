@@ -15,6 +15,10 @@
     "00.02": {
       "status": "done",
       "updatedAt": "2026-12-09T18:15:22.669Z"
+    },
+    "00.03": {
+      "status": "done",
+      "updatedAt": "2026-12-09T18:39:37.101Z"
     }
   },
   "labs": {},
@@ -63,6 +67,11 @@
       "at": "2026-12-09T18:15:22.669Z",
       "by": "dashboard",
       "event": "00.02 → Done (Terminal, shell and macOS developer basics)"
+    },
+    {
+      "at": "2026-12-09T18:39:37.101Z",
+      "by": "dashboard",
+      "event": "00.03 → Done (Python toolchain with uv)"
     }
   ],
   "work": {},
