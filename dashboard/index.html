@@ -305,7 +305,7 @@ a.pc-after:hover{color:var(--accent)}
 .fl-check{width:26px;height:26px;border-radius:50%;background:var(--ok);color:var(--bg);display:grid;place-items:center;flex:none}
 .fl-check svg.i{width:15px;height:15px;stroke-width:2.6}
 .fl-acts{display:flex;gap:8px;flex-wrap:wrap}
-.prose .flash{animation:flash 1.6s ease-out}
+.flash{animation:flash 1.6s ease-out;border-radius:6px}
 @keyframes flash{0%{background:var(--tint)}100%{background:transparent}}
 @media (max-width:640px){ .finish{grid-template-columns:minmax(0,1fr)} }
 
@@ -876,14 +876,33 @@ async function render() {
   app.innerHTML = banner ? html.replace(/^<div class="page"([^>]*)>/, (m) => m + banner) : html;
   if (focused === "q") { const q = $("#q"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   if (app.dataset.route === location.hash) window.scrollTo(0, y);
-  else {
-    app.dataset.route = location.hash;
-    const sec = r.q.get("s"); const a = location.hash.split("#")[2] || (r.q.get("t") && "t-" + r.q.get("t"));
-    const el = sec ? app.querySelector(`[id^="sec-${CSS.escape(sec)}"]`) : a && document.getElementById(a);
-    if (el) { el.scrollIntoView({ block: sec || /^(lab-|lessons|practice|finish|mini-project|assignment)/.test(a || "") ? "start" : "center" }); if (sec) el.classList.add("flash"); }
-    else window.scrollTo(0, 0);
-  }
+  else { app.dataset.route = location.hash; if (!scrollToTarget(location.hash)) window.scrollTo(0, 0); }
 }
+
+/* Scroll to what a hash points at: ?s=<section> inside a lesson, ?t=<topic>, or a trailing #anchor.
+   Returns false when there is nothing to scroll to. */
+function scrollToTarget(hash) {
+  const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
+  const q = new URLSearchParams(query.split("#")[0]);
+  const sec = q.get("s"); const anchor = hash.split("#")[2] || (q.get("t") && "t-" + q.get("t"));
+  const app = $("#app");
+  const el = sec ? app.querySelector(`[id^="sec-${CSS.escape(sec)}"]`) : anchor && document.getElementById(anchor);
+  if (!el) return false;
+  el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: sec || /^(lab-|lessons|practice|finish|mini-project|assignment)/.test(anchor || "") ? "start" : "center" });
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");   // restart the highlight
+  return true;
+}
+
+// A link to the page you're already on doesn't fire "hashchange", so the browser would do nothing.
+// Catch those clicks and scroll to the target directly.
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#/"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const href = a.getAttribute("href");
+  if (href === location.hash) { e.preventDefault(); scrollToTarget(href); return; }
+  // same page, different section (e.g. "Jump to steps" while reading that lesson): scroll without a re-render
+  const strip = (h) => h.split("?")[0].split("#").slice(0, 2).join("#");
+  if (strip(href) === strip(location.hash) && /[?#]/.test(href.slice(2)) && scrollToTarget(href)) { e.preventDefault(); history.replaceState(null, "", href); $("#app").dataset.route = href; }
+});
 
 /* ---------- events ---------- */
 document.addEventListener("change", e => {

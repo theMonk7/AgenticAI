@@ -20,7 +20,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 SYSTEM = "You are a concise assistant. Answer in at most two sentences."
-DEFAULT_PROMPT = "What is mobile device management, and why would an AI agent help with it?"
+DEFAULT_PROMPT = (
+    "What is mobile device management, and why would an AI agent help with it?"
+)
 
 
 @dataclass
@@ -39,7 +41,9 @@ def find_repo_root(start: Path) -> Path:
     for folder in [start, *start.parents]:
         if (folder / "pyproject.toml").exists():
             return folder
-    raise SystemExit("pyproject.toml not found. Run lesson 00.03 first (uv init in the repo root).")
+    raise SystemExit(
+        "pyproject.toml not found. Run lesson 00.03 first (uv init in the repo root)."
+    )
 
 
 def load_models(root: Path) -> dict[str, dict[str, str]]:
@@ -60,13 +64,27 @@ def call_openai(model: str, prompt: str) -> Result:
             store=False,  # don't keep this response server-side; we don't need it later
         )
     except openai.AuthenticationError:
-        return Result("openai", model, False, "Authentication failed: check OPENAI_API_KEY in .env")
+        return Result(
+            "openai",
+            model,
+            False,
+            "Authentication failed: check OPENAI_API_KEY in .env",
+        )
     except openai.RateLimitError as e:
-        return Result("openai", model, False, f"Rate limited or out of credit: {e.message}")
+        return Result(
+            "openai", model, False, f"Rate limited or out of credit: {e.message}"
+        )
     except openai.NotFoundError:
-        return Result("openai", model, False, f"Model '{model}' not found: update config/models.toml")
+        return Result(
+            "openai",
+            model,
+            False,
+            f"Model '{model}' not found: update config/models.toml",
+        )
     except openai.APIConnectionError:
-        return Result("openai", model, False, "Network error: could not reach the OpenAI API")
+        return Result(
+            "openai", model, False, "Network error: could not reach the OpenAI API"
+        )
     except openai.APIStatusError as e:
         return Result("openai", model, False, f"API error {e.status_code}: {e.message}")
     elapsed = time.perf_counter() - start
@@ -104,17 +122,21 @@ def call_gemini(model: str, prompt: str) -> Result:
             input=prompt,
             store=False,  # opt out of server-side storage (default is to store)
         )
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         # The SDK raises an API error carrying an HTTP status. Its class name has changed between SDK
         # releases, so read the status defensively instead of depending on one exception type.
         code = getattr(e, "code", None) or getattr(e, "status_code", None)
         if code is None:
             raise  # not an API error (e.g. a bug in our code): let it surface with a full traceback
         hint = GEMINI_HINTS.get(code, "API error")
-        return Result("gemini", model, False, f"{code} {hint}: {getattr(e, 'message', e)}")
+        return Result(
+            "gemini", model, False, f"{code} {hint}: {getattr(e, 'message', e)}"
+        )
     elapsed = time.perf_counter() - start
 
-    usage = getattr(interaction, "usage", None)  # total_input_tokens, total_output_tokens, total_tokens
+    usage = getattr(
+        interaction, "usage", None
+    )  # total_input_tokens, total_output_tokens, total_tokens
     return Result(
         "gemini",
         model,
@@ -131,7 +153,9 @@ def print_report(results: list[Result]) -> None:
     print("-" * 54)
     for r in results:
         if r.ok:
-            print(f"{r.provider:<8} {r.model:<24} {r.input_tokens or '-':>6} {r.output_tokens or '-':>6} {r.seconds:>6.2f}")
+            print(
+                f"{r.provider:<8} {r.model:<24} {r.input_tokens or '-':>6} {r.output_tokens or '-':>6} {r.seconds:>6.2f}"
+            )
         else:
             print(f"{r.provider:<8} {r.model:<24} {'FAILED':>20}")
     for r in results:
@@ -139,29 +163,42 @@ def print_report(results: list[Result]) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Send the same prompt to OpenAI and Gemini.")
+    parser = argparse.ArgumentParser(
+        description="Send the same prompt to OpenAI and Gemini."
+    )
     parser.add_argument("--prompt", default=DEFAULT_PROMPT)
-    parser.add_argument("--tier", default="cheap", help="logical model name in config/models.toml")
-    parser.add_argument("--only", choices=["openai", "gemini"], help="call just one provider")
+    parser.add_argument(
+        "--tier", default="cheap", help="logical model name in config/models.toml"
+    )
+    parser.add_argument(
+        "--only", choices=["openai", "gemini"], help="call just one provider"
+    )
     args = parser.parse_args()
 
     root = find_repo_root(Path(__file__).resolve())
     load_dotenv(root / ".env")
     models = load_models(root)
 
-    calls = {"openai": (call_openai, "OPENAI_API_KEY"), "gemini": (call_gemini, "GEMINI_API_KEY")}
+    calls = {
+        "openai": (call_openai, "OPENAI_API_KEY"),
+        "gemini": (call_gemini, "GEMINI_API_KEY"),
+    }
     results: list[Result] = []
     for provider, (fn, key_name) in calls.items():
         if args.only and provider != args.only:
             continue
         model = models[provider][args.tier]
         if not os.getenv(key_name):
-            results.append(Result(provider, model, False, f"{key_name} is not set: add it to .env"))
+            results.append(
+                Result(provider, model, False, f"{key_name} is not set: add it to .env")
+            )
             continue
         results.append(fn(model, args.prompt))
 
     print_report(results)
-    return 0 if all(r.ok for r in results) else 1  # non-zero exit lets scripts and CI detect failure
+    return (
+        0 if all(r.ok for r in results) else 1
+    )  # non-zero exit lets scripts and CI detect failure
 
 
 if __name__ == "__main__":

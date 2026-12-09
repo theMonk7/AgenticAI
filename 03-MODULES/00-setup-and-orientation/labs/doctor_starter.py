@@ -24,8 +24,14 @@ def tool_version(tool: str) -> str | None:
     """Return the first line of `<tool> --version`, or None if the tool isn't on PATH."""
     if shutil.which(tool) is None:
         return None
-    out = subprocess.run([tool, "--version"], capture_output=True, text=True, timeout=10)
-    return (out.stdout or out.stderr).splitlines()[0] if (out.stdout or out.stderr) else "unknown version"
+    out = subprocess.run(
+        [tool, "--version"], capture_output=True, text=True, timeout=10
+    )
+    return (
+        (out.stdout or out.stderr).splitlines()[0]
+        if (out.stdout or out.stderr)
+        else "unknown version"
+    )
 
 
 def check_tools() -> list[Check]:

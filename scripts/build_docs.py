@@ -9,6 +9,7 @@
 
 JSON is the source of truth. Never hand-edit the generated files.
 """
+
 from __future__ import annotations
 
 import json
@@ -58,13 +59,18 @@ def module_readme(m: dict, phases: dict, tpls: dict) -> str:
     found = lesson_files(m["_dir"])
     ph = phases.get(m.get("phase"), {})
     L = [GEN, "", f"# {m['order']:02d} · {m['title']}", ""]
-    L.append(f"**Phase {m.get('phase')}: {ph.get('title', '')}** · Level: **{m.get('level', '')}** · "
-             f"Est. **{m.get('estimatedHours', '?')} h** · Content: `{m.get('contentStatus', 'planned')}`")
+    L.append(
+        f"**Phase {m.get('phase')}: {ph.get('title', '')}** · Level: **{m.get('level', '')}** · "
+        f"Est. **{m.get('estimatedHours', '?')} h** · Content: `{m.get('contentStatus', 'planned')}`"
+    )
     L += ["", m.get("summary", ""), ""]
     if m.get("whyItMatters"):
         L += [f"> **Why it matters:** {m['whyItMatters']}", ""]
     if m.get("prerequisites"):
-        L += ["**Prerequisites:** " + ", ".join(f"`{p}`" for p in m["prerequisites"]), ""]
+        L += [
+            "**Prerequisites:** " + ", ".join(f"`{p}`" for p in m["prerequisites"]),
+            "",
+        ]
     if m.get("outcomes"):
         L += ["## Outcomes", ""] + [f"- {o}" for o in m["outcomes"]] + [""]
     if m.get("tools"):
@@ -89,67 +95,129 @@ def module_readme(m: dict, phases: dict, tpls: dict) -> str:
         for l in m["labs"]:
             after = f" · _after {l['after']}_" if l.get("after") else ""
             g = l.get("guide") or {}
-            gl = found.get(g.get("lesson", ""), None) or next((t.get("lesson") for t in m.get("topics", []) if t["id"] == g.get("lesson")), None)
+            gl = found.get(g.get("lesson", ""), None) or next(
+                (
+                    t.get("lesson")
+                    for t in m.get("topics", [])
+                    if t["id"] == g.get("lesson")
+                ),
+                None,
+            )
             guide = f" · [instructions]({gl})" if gl else ""
-            L.append(f"- **{l['id']} {l['title']}**{after}{guide}: {l.get('description', '')}")
+            L.append(
+                f"- **{l['id']} {l['title']}**{after}{guide}: {l.get('description', '')}"
+            )
         L.append("")
     if m.get("assignment"):
         L += ["## Independent assignment", "", m["assignment"], ""]
     mp = m.get("miniProject")
     if mp:
-        L += ["## Mini-project", "", f"**{mp.get('title', '')}**: {mp.get('description', '')}", ""]
+        L += [
+            "## Mini-project",
+            "",
+            f"**{mp.get('title', '')}**: {mp.get('description', '')}",
+            "",
+        ]
         if mp.get("files"):
-            L += ["Files: " + ", ".join(f"[{f.split('/')[-1]}]({f})" for f in mp["files"]), ""]
+            L += [
+                "Files: "
+                + ", ".join(f"[{f.split('/')[-1]}]({f})" for f in mp["files"]),
+                "",
+            ]
     if m.get("templates"):
         L += ["## Reusable templates produced", ""]
         for tid in m["templates"]:
             t = tpls.get(tid)
-            L.append(f"- [`{tid}`](../../{MANIFEST['paths']['templates']}/{tid}/README.md)" + (f": {t['title']}" if t else ""))
+            L.append(
+                f"- [`{tid}`](../../{MANIFEST['paths']['templates']}/{tid}/README.md)"
+                + (f": {t['title']}" if t else "")
+            )
         L.append("")
     if m.get("qualityGate"):
-        L += ["## Quality gate (must pass before moving on)", ""] + [f"- [ ] {q}" for q in m["qualityGate"]] + [""]
+        L += (
+            ["## Quality gate (must pass before moving on)", ""]
+            + [f"- [ ] {q}" for q in m["qualityGate"]]
+            + [""]
+        )
     if m.get("references"):
-        L += ["## References", ""] + [f"- [{r['title']}]({r['url']})" for r in m["references"]] + [""]
-    L += ["## Folder conventions", "",
-          "- `lessons/MM.TT-slug.md`: one lesson per topic, following `02-LEARNING-CONTRACT/LESSON-TEMPLATE.md`",
-          "- `labs/`: lab instructions and starter code",
-          "- `code/`: runnable code written during the module", ""]
+        L += (
+            ["## References", ""]
+            + [f"- [{r['title']}]({r['url']})" for r in m["references"]]
+            + [""]
+        )
+    L += [
+        "## Folder conventions",
+        "",
+        "- `lessons/MM.TT-slug.md`: one lesson per topic, following `02-LEARNING-CONTRACT/LESSON-TEMPLATE.md`",
+        "- `labs/`: lab instructions and starter code",
+        "- `code/`: runnable code written during the module",
+        "",
+    ]
     return "\n".join(L)
 
 
 def syllabus(mods: list[dict], phases: dict) -> str:
     total_t = sum(len(m.get("topics", [])) for m in mods)
     total_h = sum(m.get("estimatedHours", 0) for m in mods)
-    L = [GEN.replace("module.json", "all module.json files"), "", "# Full syllabus", "",
-         f"{len(mods)} modules · {total_t} topics · ~{total_h} hours", ""]
+    L = [
+        GEN.replace("module.json", "all module.json files"),
+        "",
+        "# Full syllabus",
+        "",
+        f"{len(mods)} modules · {total_t} topics · ~{total_h} hours",
+        "",
+    ]
     cur = None
     for m in mods:
         if m.get("phase") != cur:
             cur = m.get("phase")
             ph = phases.get(cur, {})
-            L += [f"## Phase {cur}: {ph.get('title', '')} ({ph.get('level', '')}, weeks {ph.get('weeks', '')})", "",
-                  ph.get("description", ""), ""]
-        L.append(f"### [{m['order']:02d} · {m['title']}](../{MANIFEST['paths']['modules']}/{m['id']}/README.md)")
-        L.append(f"_{m.get('level')} · {m.get('estimatedHours')} h_ · {m.get('summary', '')}")
+            L += [
+                f"## Phase {cur}: {ph.get('title', '')} ({ph.get('level', '')}, weeks {ph.get('weeks', '')})",
+                "",
+                ph.get("description", ""),
+                "",
+            ]
+        L.append(
+            f"### [{m['order']:02d} · {m['title']}](../{MANIFEST['paths']['modules']}/{m['id']}/README.md)"
+        )
+        L.append(
+            f"_{m.get('level')} · {m.get('estimatedHours')} h_ · {m.get('summary', '')}"
+        )
         L.append("")
         for t in m.get("topics", []):
-            L.append(f"- **{t['id']}** {t['title']}: " + ", ".join(t.get("concepts", [])))
+            L.append(
+                f"- **{t['id']}** {t['title']}: " + ", ".join(t.get("concepts", []))
+            )
         L.append("")
     return "\n".join(L)
 
 
 def template_catalog(tpls: dict) -> str:
-    L = ["<!-- GENERATED by scripts/build_docs.py from template.json files. -->", "",
-         "# Reusable Templates Toolkit", "",
-         "Plug-and-play building blocks. Each one is built during the module listed and is designed to be copied into any project. "
-         "They have no hardcoded model IDs or secrets, can be swapped through config, and are tested with mocked LLMs.", "",
-         "| Template | Category | Built in | Status | What it does |", "|---|---|---|---|---|"]
+    L = [
+        "<!-- GENERATED by scripts/build_docs.py from template.json files. -->",
+        "",
+        "# Reusable Templates Toolkit",
+        "",
+        "Plug-and-play building blocks. Each one is built during the module listed and is designed to be copied into any project. "
+        "They have no hardcoded model IDs or secrets, can be swapped through config, and are tested with mocked LLMs.",
+        "",
+        "| Template | Category | Built in | Status | What it does |",
+        "|---|---|---|---|---|",
+    ]
     for t in tpls.values():
-        L.append(f"| [`{t['id']}`]({t['id']}/README.md) | {t['category']} | `{t['builtIn']}` | {t['status']} | {t['description']} |")
-    L += ["", "## How to reuse", "",
-          "1. Copy the template folder's `src/` into your project, or install the whole toolkit as a package.",
-          "2. Fill in `.env` / `config.yaml` from the example files.",
-          "3. Wire templates together through their interfaces. For example: `tpl-llm-gateway` + `tpl-tool-registry` + `tpl-langgraph-react` + `tpl-agent-api-service` gives you a deployable agent.", ""]
+        L.append(
+            f"| [`{t['id']}`]({t['id']}/README.md) | {t['category']} | `{t['builtIn']}` | {t['status']} | {t['description']} |"
+        )
+    L += [
+        "",
+        "## How to reuse",
+        "",
+        "1. Copy the template folder's `src/` into your project, or install the whole toolkit as a package.",
+        "2. Fill in `.env` / `config.yaml` from the example files.",
+        "3. Wire templates together through their interfaces. For example: `tpl-llm-gateway` + `tpl-tool-registry` + `tpl-langgraph-react` + `tpl-agent-api-service` gives you a deployable agent.",
+        "",
+    ]
     return "\n".join(L)
 
 
@@ -162,7 +230,9 @@ def main() -> None:
     (ROOT / "01-ROADMAP" / "SYLLABUS.md").write_text(syllabus(mods, phases))
     if tpls:
         (TPL_DIR / "README.md").write_text(template_catalog(tpls))
-    print(f"Built {len(mods)} module READMEs, syllabus, {len(tpls)} templates in catalog.")
+    print(
+        f"Built {len(mods)} module READMEs, syllabus, {len(tpls)} templates in catalog."
+    )
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ Checks module.json / template.json / progress.json structure, id/folder
 agreement, unique topic ids, prerequisite + template references, and that
 progress.json only references existing topics. Exits 1 on errors.
 """
+
 from __future__ import annotations
 
 import json
@@ -41,14 +42,18 @@ for f in sorted(tpl_dir.glob("*/template.json")):
     if not t:
         continue
     if t.get("id") != f.parent.name:
-        errors.append(f"{f.relative_to(ROOT)}: id '{t.get('id')}' != folder '{f.parent.name}'")
+        errors.append(
+            f"{f.relative_to(ROOT)}: id '{t.get('id')}' != folder '{f.parent.name}'"
+        )
     templates[t.get("id")] = t
 
 modules, topic_ids, lab_ids = {}, set(), set()
 for d in sorted(p for p in mod_dir.iterdir() if p.is_dir()):
     f = d / "module.json"
     if not f.exists():
-        warnings.append(f"{d.relative_to(ROOT)}: no module.json (dashboard will show it as a bare folder)")
+        warnings.append(
+            f"{d.relative_to(ROOT)}: no module.json (dashboard will show it as a bare folder)"
+        )
         continue
     m = load(f)
     if not m:
@@ -68,7 +73,9 @@ for d in sorted(p for p in mod_dir.iterdir() if p.is_dir()):
         if not re.fullmatch(r"\d{2}\.\d{2}", tid):
             errors.append(f"{rel}: bad topic id '{tid}'")
         elif not tid.startswith(f"{m.get('order', -1):02d}."):
-            errors.append(f"{rel}: topic {tid} does not match module order {m.get('order')}")
+            errors.append(
+                f"{rel}: topic {tid} does not match module order {m.get('order')}"
+            )
         if tid in topic_ids:
             errors.append(f"{rel}: duplicate topic id {tid}")
         topic_ids.add(tid)
@@ -78,13 +85,19 @@ for d in sorted(p for p in mod_dir.iterdir() if p.is_dir()):
     for lab in m.get("labs", []):
         lab_ids.add(lab.get("id"))
         if lab.get("after") and lab["after"] not in mod_topics:
-            errors.append(f"{rel}: lab {lab.get('id')} 'after' topic {lab['after']} not in this module")
+            errors.append(
+                f"{rel}: lab {lab.get('id')} 'after' topic {lab['after']} not in this module"
+            )
         g = lab.get("guide") or {}
         if g.get("lesson") and g["lesson"] not in mod_topics:
-            errors.append(f"{rel}: lab {lab.get('id')} guide lesson {g['lesson']} not in this module")
+            errors.append(
+                f"{rel}: lab {lab.get('id')} guide lesson {g['lesson']} not in this module"
+            )
     mp = m.get("miniProject") or {}
     if mp.get("after") and mp["after"] not in mod_topics:
-        errors.append(f"{rel}: miniProject 'after' topic {mp['after']} not in this module")
+        errors.append(
+            f"{rel}: miniProject 'after' topic {mp['after']} not in this module"
+        )
     for f in mp.get("files", []):
         if not (d / f).exists():
             errors.append(f"{rel}: miniProject file missing: {f}")
@@ -115,6 +128,8 @@ for w in warnings:
     print("WARN ", w)
 for e in errors:
     print("ERROR", e)
-print(f"\n{len(modules)} modules · {len(topic_ids)} topics · {len(lab_ids)} labs · {len(templates)} templates · "
-      f"{len(errors)} errors · {len(warnings)} warnings")
+print(
+    f"\n{len(modules)} modules · {len(topic_ids)} topics · {len(lab_ids)} labs · {len(templates)} templates · "
+    f"{len(errors)} errors · {len(warnings)} warnings"
+)
 sys.exit(1 if errors else 0)

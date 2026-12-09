@@ -1,0 +1,16 @@
+[project]
+name = "agentic-course"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "google-genai>=3.8.0",
+    "openai>=3.66.0",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
