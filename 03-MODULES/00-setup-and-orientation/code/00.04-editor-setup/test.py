@@ -1,2 +1,5 @@
-x: int = 759
-print(x)
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
