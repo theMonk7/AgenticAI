@@ -39,6 +39,10 @@
     "00.08": {
       "status": "done",
       "updatedAt": "2026-12-12T06:28:15.808Z"
+    },
+    "00.09": {
+      "status": "done",
+      "updatedAt": "2026-12-19T19:24:15.970Z"
     }
   },
   "labs": {
@@ -145,6 +149,11 @@
       "at": "2026-12-12T06:28:43.094Z",
       "by": "dashboard",
       "event": "Lab 00.L2 → Done"
+    },
+    {
+      "at": "2026-12-19T19:24:15.970Z",
+      "by": "dashboard",
+      "event": "00.09 → Done (Optional: local models with Ollama)"
     }
   ],
   "work": {},
