@@ -1,0 +1,9 @@
+ticket_id,opened_at,site_tz,priority,device_id,requester_email,subject
+T-1001,2026-12-01 09:15,Asia/Kolkata,high,dev-001,ana@example.com,VPN fails after password reset
+T-1002,2026-12-01 14:40,Europe/London,medium,dev-002,ben@example.com,Outlook keeps asking for credentials
+T-1003,2026-12-02 08:05,America/New_York,low,dev-003,chen@example.com,Request a replacement keyboard
+T-1004,2026-12-02T10:30:00+05:30,Asia/Kolkata,urgent,dev-004,dia@example.com,Laptop lost at the airport
+T-1005,2026-12-03 17:20,Europe/London,critical,dev-005,eli@example.com,Printer jam on floor 3
+T-1006,2026-12-03 11:00,Mars/Olympus,high,dev-006,fay@example.com,Phone not enrolling
+T-1007,2026-12-04 09:00,America/New_York,medium,dev-007,gus@example.com,"Teams crashes on launch, again"
+T-1008,2026-12-04 13:45,Asia/Kolkata,high,dev-008,hana@example.com,Disk encryption not reporting

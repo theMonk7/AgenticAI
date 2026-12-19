@@ -154,6 +154,11 @@
       "at": "2026-12-19T19:24:15.970Z",
       "by": "dashboard",
       "event": "00.09 → Done (Optional: local models with Ollama)"
+    },
+    {
+      "at": "2026-12-20T12:00:00Z",
+      "by": "claude",
+      "event": "Module 01 prepared: 13 lessons with code and tests, 3 labs, assignment, mini-project starter, device-log data generator."
     }
   ],
   "work": {},

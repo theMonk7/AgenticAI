@@ -2,7 +2,7 @@
 
 # 01 · Python for AI Engineering (Intermediate Refresh)
 
-**Phase 1: Python & Engineering Foundations** · Level: **beginner** · Est. **14 h** · Content: `planned`
+**Phase 1: Python & Engineering Foundations** · Level: **beginner** · Est. **14 h** · Content: `complete`
 
 A fast but deep refresh of the Python features that every agent framework relies on: type hints, dataclasses and Pydantic v2 models, iterators and generators, decorators, context managers, exceptions, logging, file and JSON handling, HTTP with httpx, functools, and structural typing with Protocols. Each feature is tied to how it appears in LangChain, LangGraph, the OpenAI/Gemini SDKs and MCP.
 
@@ -20,11 +20,11 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 ## Tools
 
-`python 3.12/3.13`, `pydantic v2`, `httpx`, `uv`, `ruff`, `pytest`, `rich`
+`python 3.14`, `pydantic 2.14`, `httpx 0.28`, `uv`, `ruff`, `ty`, `pytest`, `rich (optional)`
 
 ## Topics
 
-### 01.01 Modern type hints and why AI frameworks depend on them · _lesson not written yet_
+### 01.01 Modern type hints and why AI frameworks depend on them · [lesson](lessons/01.01-type-hints.md)
 
 **Concepts:** built-in generics (list[str]) · Optional and union (X | None) · Literal · TypedDict · Annotated · type aliases · generics with TypeVar
 
@@ -32,7 +32,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** Type-annotate a small device-inventory module and make it pass a strict type check.
 
-### 01.02 Data containers: dataclasses, TypedDict and NamedTuple · _lesson not written yet_
+### 01.02 Data containers: dataclasses, TypedDict and NamedTuple · [lesson](lessons/01.02-data-containers.md)
 
 **Concepts:** @dataclass · field defaults and default_factory · frozen and slots · TypedDict for dict-shaped state · NamedTuple · equality and hashing
 
@@ -40,7 +40,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** Model a device log event three ways and compare ergonomics and performance.
 
-### 01.03 Pydantic v2 models as data contracts · _lesson not written yet_
+### 01.03 Pydantic v2 models as data contracts · [lesson](lessons/01.03-pydantic-contracts.md)
 
 **Concepts:** BaseModel · Field constraints · validators (field and model) · model_dump / model_validate · JSON Schema generation · strict vs lax mode · ConfigDict
 
@@ -48,7 +48,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** A validated `DeviceComplianceReport` model that parses messy JSON and emits its JSON Schema.
 
-### 01.04 Iterators, generators and lazy pipelines · _lesson not written yet_
+### 01.04 Iterators, generators and lazy pipelines · [lesson](lessons/01.04-generators.md)
 
 **Concepts:** iterator protocol · yield and generator functions · generator expressions · yield from · itertools · memory-efficient streaming
 
@@ -56,7 +56,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** A generator pipeline that reads a large MDM log file, filters errors and batches them in groups of 50.
 
-### 01.05 Functions as objects, closures and decorators · _lesson not written yet_
+### 01.05 Functions as objects, closures and decorators · [lesson](lessons/01.05-functions-closures-decorators.md)
 
 **Concepts:** first-class functions · closures · decorator syntax · functools.wraps · decorators with arguments · inspect.signature · how @tool decorators build schemas
 
@@ -64,7 +64,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** A `@register_tool` decorator that records a function's name, docstring and signature into a registry.
 
-### 01.06 Context managers and resource safety · _lesson not written yet_
+### 01.06 Context managers and resource safety · [lesson](lessons/01.06-context-managers.md)
 
 **Concepts:** with statement · __enter__/__exit__ · contextlib.contextmanager · ExitStack · async context managers preview · cleanup on exceptions
 
@@ -72,7 +72,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** A `timed_span` context manager that logs duration and errors for any code block.
 
-### 01.07 Exceptions and error design · _lesson not written yet_
+### 01.07 Exceptions and error design · [lesson](lessons/01.07-exceptions-error-design.md)
 
 **Concepts:** exception hierarchy · custom exception classes · raise from (chaining) · try/except/else/finally · ExceptionGroup · fail fast vs recover · errors as data for agents
 
@@ -80,7 +80,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** A small exception hierarchy (ProviderError, RateLimitError, ValidationFailed) used by an API client.
 
-### 01.08 Logging done right · _lesson not written yet_
+### 01.08 Logging done right · [lesson](lessons/01.08-logging-done-right.md)
 
 **Concepts:** logging module · loggers, handlers, formatters · log levels · structured/JSON logs · never log secrets or PII · rich for readable dev logs
 
@@ -88,7 +88,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** Configure JSON logging with a redaction filter that masks API keys and email addresses.
 
-### 01.09 Files, paths, JSON and serialization · _lesson not written yet_
+### 01.09 Files, paths, JSON and serialization · [lesson](lessons/01.09-files-paths-json.md)
 
 **Concepts:** pathlib · text vs binary IO · encoding (utf-8) · json / jsonl · csv · datetime and timezones · orjson for speed
 
@@ -96,7 +96,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** Convert a CSV of support tickets into validated JSONL records with timezone-aware timestamps.
 
-### 01.10 HTTP and REST APIs with httpx · _lesson not written yet_
+### 01.10 HTTP and REST APIs with httpx · [lesson](lessons/01.10-http-apis-with-httpx.md)
 
 **Concepts:** httpx.Client · headers and auth · timeouts · status codes and raise_for_status · query params and JSON bodies · pagination · streaming responses
 
@@ -104,7 +104,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** A typed client for a public REST API that paginates results and parses them into Pydantic models.
 
-### 01.11 functools, caching and useful standard library · _lesson not written yet_
+### 01.11 functools, caching and useful standard library · [lesson](lessons/01.11-functools-caching-stdlib.md)
 
 **Concepts:** lru_cache / cache · partial · singledispatch · collections (defaultdict, Counter, deque) · enum · dataclass vs enum for config
 
@@ -112,7 +112,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** Cache an expensive embedding-like function and measure hit rates.
 
-### 01.12 OOP, ABCs and Protocols (structural typing) · _lesson not written yet_
+### 01.12 OOP, ABCs and Protocols (structural typing) · [lesson](lessons/01.12-oop-abcs-protocols.md)
 
 **Concepts:** classes and composition over inheritance · abc.ABC and abstractmethod · typing.Protocol · duck typing · dunder methods · interfaces for swappable components
 
@@ -120,7 +120,7 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 **You will build:** Define a `ChatModel` Protocol and two fake implementations that a function can use interchangeably.
 
-### 01.13 Packaging and modules with uv · _lesson not written yet_
+### 01.13 Packaging and modules with uv · [lesson](lessons/01.13-packaging-modules-uv.md)
 
 **Concepts:** packages and __init__.py · src layout · absolute vs relative imports · entry points / scripts · editable installs · workspace members
 
@@ -130,17 +130,19 @@ A fast but deep refresh of the Python features that every agent framework relies
 
 ## Labs (do each one after the lesson it builds on)
 
-- **01.L1 Log stream processor**: Build a generator-based pipeline that parses a synthetic device log file, validates each record with Pydantic, and writes valid/invalid records to separate JSONL files.
-- **01.L2 Tool registry from decorators**: Write a decorator that registers functions as 'tools' and auto-generates a JSON Schema for their parameters from type hints, mirroring how LangChain's @tool works.
-- **01.L3 Typed API client**: Build an httpx-based client with timeouts, custom exceptions, JSON logging and Pydantic response models; test it against a public API.
+- **01.L1 Log stream processor** · _after 01.09_ · [instructions](lessons/01.09-files-paths-json.md): Build a generator-based pipeline that parses a synthetic device log file, validates each record with Pydantic, and writes valid/invalid records to separate JSONL files.
+- **01.L2 Tool registry from decorators** · _after 01.05_ · [instructions](lessons/01.05-functions-closures-decorators.md): Write a decorator that registers functions as 'tools' and auto-generates a JSON Schema for their parameters from type hints, mirroring how LangChain's @tool works.
+- **01.L3 Typed API client** · _after 01.10_ · [instructions](lessons/01.10-http-apis-with-httpx.md): Build an httpx-based client with timeouts, custom exceptions, JSON logging and Pydantic response models; test it against a public API.
 
 ## Independent assignment
 
-Refactor a provided messy script (untyped, print-debugging, bare excepts) into a typed, logged, tested package. Submit a short note explaining each design choice.
+Refactor labs/messy_ticket_report.py (a working but messy script with at least two real bugs) into a typed, logged, tested package in code/01.A-ticket-report/, and explain each design choice in DESIGN.md. Steps and rubric are in labs/README.md.
 
 ## Mini-project
 
 **Device log toolkit**: A small installable package that ingests MDM-style device logs, validates and summarises them (error counts per device, top failure reasons), exposes a CLI entry point, and has unit tests.
+
+Files: [README.md](labs/README.md), [README.md](labs/device_log_toolkit_starter/README.md), [make_device_logs.py](data/make_device_logs.py)
 
 ## Quality gate (must pass before moving on)
 

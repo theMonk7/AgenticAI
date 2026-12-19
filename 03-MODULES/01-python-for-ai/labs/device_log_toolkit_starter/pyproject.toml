@@ -1,0 +1,24 @@
+# Module 01 mini-project starter. Copy this folder to code/01.MP-device-log-toolkit first (see labs/README.md).
+# It is its own uv project with its own .venv, like the 01.13 example package.
+
+[project]
+name = "device-log-toolkit"
+version = "0.1.0"
+description = "Validate and summarise MDM device logs (Module 01 mini-project)"
+requires-python = ">=3.14"
+dependencies = ["pydantic>=2.14"]
+
+[project.scripts]
+devlog-toolkit = "device_log_toolkit.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+# Same backend as the 01.13 example. If `uv sync` complains about the version, run
+# `uv init --package` in a scratch folder and copy the [build-system] table it generates.
+requires = ["uv_build>=0.9"]
+build-backend = "uv_build"

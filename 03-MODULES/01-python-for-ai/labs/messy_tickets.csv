@@ -1,0 +1,13 @@
+ticket_id,opened_at,category,priority,reporter_email,subject
+T-2001,2026-12-01T08:15:00+00:00,access,2,ana@example.com,Locked out after password reset
+T-2002,2026-12-01T09:40:00+05:30,hardware,3,ben@example.com,Laptop battery swelling
+T-2003,2026-12-01T11:05:00-05:00,software,4,chen@example.com,Teams crashes on start
+T-2004,2026-12-02T07:30:00+00:00,access,1,dia@example.com,VPN down for whole site
+T-2005,2026-12-02T10:00:00+01:00,compliance,2,eli@example.com,Device flagged non-compliant
+T-2006,2026-12-02T13:20:00+00:00,software,3,fay@example.com,Outlook keeps asking for credentials
+T-2007,not-a-date,hardware,3,gus@example.com,Monitor flickers
+T-2008,2026-12-03T09:00:00+00:00,access,high,hal@example.com,Badge reader rejects card
+T-2009,2026-12-03T15:45:00+09:00,compliance,1,ivy@example.com,Encryption disabled on exec laptop
+T-2010,2026-12-04T06:10:00+00:00,,4,jay@example.com,Request second monitor
+T-2011,2026-12-04T12:00:00-08:00,software,2,kim@example.com,App install fails with error 1603
+T-2012,2026-12-05T08:30:00+00:00,hardware,4,lee@example.com,Keyboard missing keys

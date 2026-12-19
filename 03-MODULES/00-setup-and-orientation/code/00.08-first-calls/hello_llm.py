@@ -180,20 +180,24 @@ def main() -> int:
     models = load_models(root)
 
     calls = {
-        "openai": (call_openai, "OPENAI_API_KEY"),
+        # "openai": (call_openai, "OPENAI_API_KEY"),
         "gemini": (call_gemini, "GEMINI_API_KEY"),
     }
     results: list[Result] = []
     for provider, (fn, key_name) in calls.items():
         if args.only and provider != args.only:
             continue
+        print(models)
+        print(provider)
+        print(args)
         model = models[provider][args.tier]
+        print(f"The model used is {model} and tier is {args.tier}")
         if not os.getenv(key_name):
             results.append(
                 Result(provider, model, False, f"{key_name} is not set: add it to .env")
             )
             continue
-        results.append(fn(model, args.prompt))
+        # results.append(fn(model, args.prompt))
 
     print_report(results)
     return (

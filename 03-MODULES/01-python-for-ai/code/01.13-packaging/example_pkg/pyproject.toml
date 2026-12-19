@@ -1,0 +1,24 @@
+# A minimal installable package, built the way `uv init --package` lays things out.
+# It is an EXAMPLE: it has its own environment and is not part of the course workspace.
+# Try it:  cd 03-MODULES/01-python-for-ai/code/01.13-packaging/example_pkg && uv run devlog --help
+
+[project]
+name = "devlog-utils"                # distribution name (what you'd `pip install`)
+version = "0.1.0"
+description = "Small helpers for MDM-style device logs (Module 01 packaging example)"
+requires-python = ">=3.14"
+dependencies = []                    # runtime dependencies go here (uv add <pkg>)
+
+[project.scripts]
+devlog = "devlog_utils.cli:main"     # console command  =  "import.path:function"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]                # makes this folder pytest's root when you run `uv run pytest` here
+
+[build-system]
+# `uv init --package` writes a version range that matches your uv release; keep what it generates.
+requires = ["uv_build>=0.9"]
+build-backend = "uv_build"           # expects the code in src/<import_name>/, here src/devlog_utils/

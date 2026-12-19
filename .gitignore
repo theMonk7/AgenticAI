@@ -26,6 +26,14 @@ chroma/
 qdrant_storage/
 .langgraph_api/
 
+# Generated lesson data and lab outputs (regenerate with the module's data/ scripts)
+03-MODULES/*/data/*.jsonl
+03-MODULES/*/code/**/out/
+report.json
+
+# Leak-drill leftovers (lesson 00.07); never commit these
+leak_test.txt
+
 # OS / editors
 .DS_Store
 .idea/
